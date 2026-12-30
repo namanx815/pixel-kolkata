@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Project Lead"
+  short_description: "Coordinate the city build, file ownership and acceptance tests"
+  default_prompt: "Use $city-lead to coordinate the city build, file ownership and acceptance tests for this project."

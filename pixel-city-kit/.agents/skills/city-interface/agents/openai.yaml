@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · UI/UX Designer"
+  short_description: "Design responsive, accessible controls for local scripts"
+  default_prompt: "Use $city-interface to design responsive, accessible controls for local scripts for this project."

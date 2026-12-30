@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Traffic & Transport Engineer"
+  short_description: "Keep vehicles on mapped roads and verify transit overlays"
+  default_prompt: "Use $kolkata-mobility to trace a taxi across the Biswa Bangla Gate intersection and check whether the gallery hides it correctly."

@@ -1,0 +1,69 @@
+# Development guide
+
+Run the commands below from the repository root. The checked-in client is ready to serve. The files in `pixel-kolkata/dist/client/` and `pixel-kolkata/dist/server/` are the editable application source, with one bundled JavaScript exception described below.
+
+## Choose the right file
+
+| Change | Start here |
+| --- | --- |
+| Camera, labels, search and links | [app.js](../pixel-kolkata/dist/client/app.js) |
+| Map drawing, tile cache and workers | [city.js](../pixel-kolkata/dist/client/city.js), [tiles.js](../pixel-kolkata/dist/client/tiles.js), [tiles-worker.js](../pixel-kolkata/dist/client/tiles-worker.js) |
+| Buildings and street life | [structures.js](../pixel-kolkata/dist/client/structures.js), [street-art.js](../pixel-kolkata/dist/client/street-art.js), [vehicles.js](../pixel-kolkata/dist/client/vehicles.js) |
+| Transport | [rail-service.js](../pixel-kolkata/dist/client/rail-service.js), [metro.js](../pixel-kolkata/dist/client/metro.js), [elevated.js](../pixel-kolkata/dist/client/elevated.js), [crossings.js](../pixel-kolkata/dist/client/crossings.js) |
+| Weather and community | [live.js](../pixel-kolkata/dist/client/live.js), [Worker](../pixel-kolkata/dist/server/index.js), [migrations](../pixel-kolkata/drizzle/) |
+
+## Viewer build
+
+Edit [viewer.js](../pixel-kolkata/viewer.js). From the root, install the locked dependencies and regenerate `dist/client/viewer.bundle.js` with Node.js 20 and npm.
+
+```sh
+npm --prefix pixel-kolkata ci
+npm --prefix pixel-kolkata run build:viewer
+```
+
+Commit the source and regenerated bundle together. The client loads the existing compressed GLB models from [models](../pixel-kolkata/dist/client/models/). To change their geometry, inspect [the Blender generator](../map-tools/build_landmarks.py) first. It resets the Blender scene and writes model assets and local render files. Run it in a new background Blender process.
+
+## Local checks
+
+```sh
+python map-tools/check_project.py
+```
+
+This checks application syntax, both teams' workflow references, migrations in an empty in-memory SQLite database, landmarks, geometry cells, GLB headers, train timing, crossings and the portable city example.
+
+For optional geography, data generation and browser tooling, install [the Python dependencies](../map-tools/requirements.txt) in a virtual environment. Run the geographic checks against the included files.
+
+```sh
+python -m pip install -r map-tools/requirements.txt
+python map-tools/check_facilities_and_metro.py
+python map-tools/check_anchors.py
+```
+
+For browser checks, start [the static preview](../README.md#try-the-map-locally) on port 8794. The test uses installed Chrome through Playwright and intercepts API requests locally. Run each test in a separate invocation to avoid competing for the same browser resources.
+
+```sh
+python map-tools/check_moving_map.py bengal wait tunnel esplanade airport
+python map-tools/check_moving_map.py setu maa find howrah north gate
+python map-tools/check_moving_map.py network mobile station
+python map-tools/check_moving_map.py bengal mobile still night styles
+```
+
+## Worker and data privacy
+
+Use a Worker-compatible runtime with the static client bound as `ASSETS` and a development D1 database bound as `DB`. Apply [0000_city.sql](../pixel-kolkata/drizzle/0000_city.sql) and then [0001_feedback.sql](../pixel-kolkata/drizzle/0001_feedback.sql) to the empty development database. The original hosting project, environment values, database contents and deployment credentials are excluded from this repository.
+
+The Worker expects a trusted gateway to supply `oai-authenticated-user-id`. Strip any client-supplied version of this header before forwarding requests. If no trusted account integration is configured, leave it unset. The guest identifier is tied to local browser storage. Only use synthetic records for tests.
+
+## Map refresh
+
+The [map manifest](../pixel-kolkata/dist/client/data/map.json) records projection, snapshot and input checksum. Local coordinates are metres east and south of the origin. Keep original OSM IDs, English and Bengali labels, attribution and source evidence when updating data.
+
+The map compilers overwrite checked-in assets. Work on a branch with a clean checkout. A new extract may change object IDs and stop sequences. Review assumptions and adjust snapshot metadata before replacing any published data.
+
+1. Obtain the Eastern Zone PBF from the provider linked in the manifest and place it at `eastern-zone.osm.pbf`. Confirm its checksum and date. The raw regional extract is excluded from Git.
+2. For a full base-map rebuild, review `extract_city.py`, `compile_map.py` and `courtyards.py` in [map-tools](../map-tools/). The base compiler uses an earlier preset list. Preserve the current editorial entries in `places.json` and reconcile the results by ID. The scripts `verify_city.py` and `validate_places.py` also write output files.
+3. Run `extract_facilities.py`, `extract_streets.py` and `extract_crossings.py` on the same snapshot. Build the derived layers in order with `build_network.py`, `build_structures.py`, `build_streets.py` and `build_crossings.py`. Run each as `python map-tools/<script>`.
+4. Check the diff, transport tests and source offsets. Review tunnel portals, short connecting spans and station buildings in the browser. Regenerate affected previews with `python map-tools/build_previews.py <OSM-ID>` against the local preview.
+5. Keep the source attribution and ODbL notice with any redistributed map database. Review [the OpenStreetMap copyright guidance](https://www.openstreetmap.org/copyright) before redistribution.
+
+The separate [B.B.D. Bagh study](../examples/bbd-bagh/bbd-bagh-quality.md) includes its own input, Blender script and sample GeoJSON. It is independent of the city-wide generation path.

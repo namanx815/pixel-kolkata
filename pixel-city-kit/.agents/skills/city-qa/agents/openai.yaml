@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Quality Assurance Agent"
+  short_description: "Check geometry, assets, projection and user flows"
+  default_prompt: "Use $city-qa to check geometry, assets, projection and user flows for this project."

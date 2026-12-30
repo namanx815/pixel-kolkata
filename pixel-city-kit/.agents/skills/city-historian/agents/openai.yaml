@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Cultural Historian"
+  short_description: "Verify local history, names and translations"
+  default_prompt: "Use $city-historian to verify local history, names and translations for this project."

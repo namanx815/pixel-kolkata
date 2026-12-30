@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Geospatial Engineer"
+  short_description: "Verify local footprints, landmark anchors and source coverage"
+  default_prompt: "Use $city-geo-engineer to verify local footprints, landmark anchors and source coverage for this project."

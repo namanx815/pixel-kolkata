@@ -1,0 +1,451 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "w36165294",
+      "properties": {
+        "name": "Victoria Memorial",
+        "source_url": "https://www.openstreetmap.org/way/36165294",
+        "evidence_ids": [
+          "osm:w36165294"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3425438,
+          22.5449558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w325369042",
+      "properties": {
+        "name": "Howrah Bridge",
+        "source_url": "https://www.openstreetmap.org/way/325369042",
+        "evidence_ids": [
+          "osm:w325369042"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://en.wikipedia.org/wiki/Howrah_Bridge"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3468028,
+          22.5850858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "r3501020",
+      "properties": {
+        "name": "Eden Gardens",
+        "source_url": "https://www.openstreetmap.org/relation/3501020",
+        "evidence_ids": [
+          "osm:r3501020"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Eden_Gardens",
+        "previous_focus_id": "w102784449"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3433119,
+          22.5646054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "r5408972",
+      "properties": {
+        "name": "Writers’ Building",
+        "source_url": "https://www.openstreetmap.org/relation/5408972",
+        "evidence_ids": [
+          "osm:r5408972"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Writers%27_Building"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3496422,
+          22.5736265
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w656173035",
+      "properties": {
+        "name": "Park Street",
+        "source_url": "https://www.openstreetmap.org/way/656173035",
+        "evidence_ids": [
+          "osm:w656173035"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Park_Street,_Kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3518981,
+          22.5535976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w112025097",
+      "properties": {
+        "name": "St. Paul’s Cathedral",
+        "source_url": "https://www.openstreetmap.org/way/112025097",
+        "evidence_ids": [
+          "osm:w112025097"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/St._Paul%27s_Cathedral,_Kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3466083,
+          22.5442424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w213852696",
+      "properties": {
+        "name": "New Market",
+        "source_url": "https://www.openstreetmap.org/way/213852696",
+        "evidence_ids": [
+          "osm:w213852696"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/New_Market,_Kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3529677,
+          22.5602348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w291865633",
+      "properties": {
+        "name": "Dakshineswar",
+        "source_url": "https://www.openstreetmap.org/way/291865633",
+        "evidence_ids": [
+          "osm:w291865633"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3575379,
+          22.6548528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "r2900062",
+      "properties": {
+        "name": "Indian Museum",
+        "source_url": "https://www.openstreetmap.org/relation/2900062",
+        "evidence_ids": [
+          "osm:r2900062"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Indian_Museum"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3509646,
+          22.557616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w52097620",
+      "properties": {
+        "name": "Lal Dighi",
+        "source_url": "https://www.openstreetmap.org/way/52097620",
+        "evidence_ids": [
+          "osm:w52097620"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Lal_Dighi"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3491074,
+          22.5719559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w146081534",
+      "properties": {
+        "name": "Kalighat",
+        "source_url": "https://www.openstreetmap.org/way/146081534",
+        "evidence_ids": [
+          "osm:w146081534"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Kalighat_Kali_Temple"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3420284,
+          22.5202854
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "n2703679634",
+      "properties": {
+        "name": "College Street",
+        "source_url": "https://www.openstreetmap.org/node/2703679634",
+        "evidence_ids": [
+          "osm:n2703679634"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/kolkata/college-street.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3641793,
+          22.5772928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w28223030",
+      "properties": {
+        "name": "Salt Lake Stadium",
+        "source_url": "https://www.openstreetmap.org/way/28223030",
+        "evidence_ids": [
+          "osm:w28223030"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Salt_Lake_Stadium"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4090159,
+          22.5690392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w356008793",
+      "properties": {
+        "name": "Belur Math",
+        "source_url": "https://www.openstreetmap.org/way/356008793",
+        "evidence_ids": [
+          "osm:w356008793"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Belur_Math"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.35641,
+          22.6324038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w52153075",
+      "properties": {
+        "name": "Howrah Junction",
+        "source_url": "https://www.openstreetmap.org/way/52153075",
+        "evidence_ids": [
+          "osm:w52153075"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Howrah_railway_station"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3420576,
+          22.5823587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "n7029094686",
+      "properties": {
+        "name": "Jorasanko",
+        "source_url": "https://www.openstreetmap.org/node/7029094686",
+        "evidence_ids": [
+          "osm:n7029094686"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://en.wikipedia.org/wiki/Jorasanko_Thakur_Bari"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3590451,
+          22.5850045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w530538854",
+      "properties": {
+        "name": "Science City",
+        "source_url": "https://www.openstreetmap.org/way/530538854",
+        "evidence_ids": [
+          "osm:w530538854"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Science_City_Kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3959471,
+          22.5389597
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w469676019",
+      "properties": {
+        "name": "Prinsep Ghat",
+        "source_url": "https://www.openstreetmap.org/way/469676019",
+        "evidence_ids": [
+          "osm:w469676019"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://en.wikipedia.org/wiki/Prinsep_Ghat",
+        "previous_focus_id": "n1074604649"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3311474,
+          22.5552321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w573336195",
+      "properties": {
+        "name": "Marble Palace",
+        "source_url": "https://www.openstreetmap.org/way/573336195",
+        "evidence_ids": [
+          "osm:w573336195"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Marble_Palace_(Kolkata)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.360212,
+          22.5821239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "r17304258",
+      "properties": {
+        "name": "Biswa Bangla Gate",
+        "source_url": "https://www.openstreetmap.org/relation/17304258",
+        "evidence_ids": [
+          "osm:r17304258"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Biswa_Bangla_Gate",
+        "previous_focus_id": "n6914595709"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4718125,
+          22.5786383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "n6134509064",
+      "properties": {
+        "name": "Maidan",
+        "source_url": "https://www.openstreetmap.org/node/6134509064",
+        "evidence_ids": [
+          "osm:n6134509064"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://en.wikipedia.org/wiki/Maidan_(Kolkata)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3414741,
+          22.5505545
+        ]
+      }
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "licence": "ODbL 1.0"
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17202b">
+  <title>Pixel Kolkata · পিক্সেল কলকাতা</title>
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Explore Kolkata in pixel art, from the gardens of Victoria Memorial to the streets of North Kolkata.">
+  <link rel="preload" href="jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="hud.css">
+</head>
+<body>
+  <main aria-label="Interactive map of Kolkata">
+    <canvas id="map" tabindex="0" aria-label="Isometric Kolkata map. Drag to move. Use plus and minus to zoom, arrow keys to pan, or slash to search."></canvas>
+    <canvas id="motion" aria-hidden="true"></canvas>
+    <div id="tint"></div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div id="markers"></div>
+    <div id="pins"></div>
+    <div id="roadPins" hidden></div>
+    <div id="loading" role="status"><span>Pixel Kolkata</span><progress></progress></div>
+  </main>
+
+  <header>
+    <button id="brand" class="panel" title="Go to Victoria Memorial" aria-label="Pixel Kolkata home">
+      <canvas id="taxi" width="38" height="24" aria-hidden="true"></canvas>
+      <span>Pixel <b>Kolkata</b><small lang="bn">পিক্সেল কলকাতা</small></span>
+    </button>
+    <div class="panel" id="presence" hidden></div>
+    <div id="finder">
+      <form role="search" class="panel" id="search">
+        <i data-icon="search"></i>
+        <input id="query" autocomplete="off" spellcheck="false" placeholder="Search places, streets, coordinates" aria-label="Search Kolkata" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="results">
+        <kbd>/</kbd>
+        <button type="button" id="clear" title="Clear search" aria-label="Clear search" hidden><i data-icon="close"></i></button>
+      </form>
+      <div id="results" class="panel" role="listbox" hidden></div>
+    </div>
+    <nav class="panel" id="tools" aria-label="Map tools">
+      <button id="searchOpen" title="Search the map (/)" aria-label="Search the map"><i data-icon="search"></i></button>
+      <button id="illustrations" title="Switch to Base Map (L)" aria-pressed="true"><i data-icon="layers"></i><span id="artLabel">AI Art</span></button>
+      <button id="labels" title="Place and street names (N)" aria-label="Place and street names" aria-pressed="true"><i data-icon="tag"></i><span>Labels</span></button>
+      <button id="metro" title="Metro routes and stations (M)" aria-label="Metro routes and stations" aria-pressed="false"><i data-icon="metro"></i><span>Metro</span></button>
+      <button id="fullscreen" title="Full screen (F)" aria-label="Full screen"><i data-icon="full"></i></button>
+      <button id="language" title="English / বাংলা"><span>বাংলা</span></button>
+      <button id="share" title="Share this view" aria-label="Share this view"><i data-icon="share"></i><span>Share</span></button>
+      <button id="spot" title="Report a spot" aria-label="Report a spot"><i data-icon="flag"></i></button>
+      <button id="more" aria-label="Map settings and information" title="Map settings and information" aria-expanded="false"><i data-icon="more"></i></button>
+    </nav>
+    <aside id="settings" class="panel" hidden>
+      <button id="places" aria-pressed="true"><i data-icon="places"></i><span>Places</span><i data-icon="check"></i></button>
+      <button id="about"><i data-icon="info"></i>About the map</button>
+    </aside>
+  </header>
+  <div id="cityStatus">
+    <button id="conditions" class="panel" aria-controls="weatherBox" aria-expanded="false">
+      <i data-icon="sun"></i><span id="time"></span><span id="forecast">Kolkata</span><span id="wind"></span><small id="sunHours"></small>
+    </button>
+  </div>
+  <nav id="liveTools" class="panel" aria-label="Explore Kolkata">
+    <button id="modelButton" title="Explore 3D models"><i data-icon="cube"></i>3D</button>
+    <button id="traffic" aria-pressed="false"><i data-icon="car"></i>Traffic</button>
+    <button id="memories" aria-pressed="false"><i data-icon="heart"></i>Memories</button>
+  </nav>
+  <aside id="weatherBox" class="panel popup" hidden>
+    <div class="bar"><h2>Kolkata weather</h2><button aria-label="Close" class="shut"><i data-icon="close"></i></button></div>
+    <p id="reading"></p><p id="sunDetail"></p>
+    <label for="weatherMode">Map lighting and weather</label>
+    <select id="weatherMode">
+      <option value="auto">Follow Kolkata</option>
+      <option value="day">Sunny day</option>
+      <option value="overcast">Overcast</option>
+      <option value="rain">Monsoon rain</option>
+      <option value="fog">Morning mist</option>
+      <option value="sunset">Golden hour</option>
+      <option value="night">Night</option>
+    </select>
+    <a id="weatherCredit" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a>
+  </aside>
+  <aside id="trafficBox" class="panel popup drawer" hidden>
+    <div class="bar"><h2>Live traffic</h2><button aria-label="Close" class="shut"><i data-icon="close"></i></button></div>
+    <div id="reports"></div>
+    <button id="addReport" class="primary">Report road conditions</button>
+    <p>Waze traffic near this view · Coverage varies</p>
+    <div id="trafficMap"></div>
+    <div class="bar"><button id="syncTraffic">Recenter</button><a id="trafficLink" target="_blank" rel="noopener">Open in Waze</a></div>
+  </aside>
+  <dialog id="reportForm" class="panel">
+    <button class="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+    <h2>How’s the road?</h2>
+    <p>Share what you see here. Your report replaces your previous one and expires after 30 minutes.</p>
+    <div id="choices">
+      <button>Moving freely</button><button>Slow traffic</button>
+      <button>Standstill</button><button>Road closed</button>
+    </div>
+  </dialog>
+  <aside id="memoryBox" class="panel popup drawer" hidden>
+    <div class="bar"><h2>Community memories</h2><button class="shut" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="feed">
+      <button class="primary" id="addMemory"><i data-icon="pin"></i>Pin a memory</button>
+      <div id="posts" aria-live="polite"></div>
+      <button id="older" hidden>Show older memories</button>
+    </div>
+    <form id="composer" hidden>
+      <label>Place<input id="placeName" maxlength="80" required placeholder="Give this spot a name"></label>
+      <label>Memory<textarea id="story" rows="4" required maxlength="360" placeholder="What happened here?"></textarea></label>
+      <p>Public on this map. Leave out private details. You can delete your post in this browser.</p>
+      <div class="bar"><button type="button" id="discard">Cancel</button><button class="primary" id="post">Post memory</button></div>
+    </form>
+  </aside>
+  <div class="panel" id="pick" hidden>Tap a spot on the map <button id="cancelPick">Cancel</button></div>
+  <dialog id="viewer">
+    <div id="scene"></div>
+    <div class="bar panel" id="modelNav">
+      <button data-model="victoria">Victoria Memorial</button>
+      <button data-model="bbd-bagh">B.B.D. Bagh</button>
+    </div>
+    <button id="exitModel" class="dismiss panel" aria-label="Close 3D view"><i data-icon="close"></i></button>
+    <div id="modelNote" class="panel" role="status">Loading 3D model…</div>
+    <div class="panel" id="modelActions">
+      <button id="modelLight" title="Switch lighting" aria-label="Switch lighting"><i data-icon="moon"></i></button>
+      <button id="resetModel" aria-label="Reset view" title="Reset view"><i data-icon="fit"></i></button>
+      <button id="closer" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button id="farther" aria-label="Zoom out"><i data-icon="minus"></i></button>
+    </div>
+    <small>Illustrative 3D model · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></small>
+  </dialog>
+
+  <dialog class="panel" id="feedbackForm">
+    <button class="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+    <form id="sendFeedback"><h2>Report a spot</h2>
+      <label>What needs correcting here?<textarea id="spotNote" required maxlength="450" rows="4" placeholder="A building is misplaced, a name is wrong…"></textarea></label>
+      <p>Sent to the map owner with the selected location.</p><div id="feedbackError" role="alert"></div>
+      <button class="primary" id="sendSpot">Send report</button>
+    </form>
+  </dialog>
+  <article id="placeInfo" class="panel" hidden>
+    <button id="dismissInfo" aria-label="Hide landmark details"><i data-icon="close"></i></button>
+    <div class="eyebrow"><span id="placeNo"></span><span id="placeKind"></span></div>
+    <h2 id="placeTitle"></h2><p id="placeNote"></p>
+    <a id="learn" target="_blank" rel="noopener">Read more</a>
+  </article>
+  <aside id="mapControls" aria-label="Map navigation">
+    <button id="compass" class="panel" title="North and city overview" aria-label="North points to the upper left. Show entire city"><span>N</span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1L20 14H8Z" fill="#fe7858"/><path d="M14 27L20 14H8Z" fill="#fff3d5"/></svg></button>
+    <button id="overview" class="panel" title="Fit whole city (0)" aria-label="Fit whole city"><i data-icon="fit"></i></button>
+    <div class="panel">
+      <button id="plus" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button id="minus" title="Zoom out (-)" aria-label="Zoom out"><i data-icon="minus"></i></button>
+    </div>
+    <button id="locate" class="panel" title="Find my location" aria-label="Find my location"><i data-icon="locate"></i></button>
+  </aside>
+
+  <div class="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
+  <section id="metroPanel" class="panel" aria-label="Metro network" hidden>
+    <div id="metroLines" aria-label="Choose a line"></div>
+    <div id="metroJourney"><span id="metroStatus"></span><select id="metroStops" aria-label="Choose a metro station"></select></div>
+  </section>
+  <section id="dock" class="panel" aria-label="Featured places">
+    <button id="previous" title="Previous places" aria-label="Previous places"><i data-icon="left"></i></button>
+    <div id="strip"></div>
+    <button id="next" title="More places" aria-label="More places"><i data-icon="right"></i></button>
+  </section>
+  <dialog id="details" class="panel">
+    <button class="dismiss" aria-label="Close"><i data-icon="close"></i></button>
+    <h1>Pixel <b>Kolkata</b></h1>
+    <p>Pan across Kolkata, zoom down to a street, or jump to a landmark from the places strip. Search by name or enter latitude, longitude.</p>
+    <div class="shortcuts"><kbd>/</kbd> Search <kbd>0</kbd> Whole city <kbd>F</kbd> Full screen</div>
+    <p>Streets, water, tracks and building outlines come from December 2026 OpenStreetMap data. Individual building tags and campus boundaries guide the illustrations. Unrecorded heights, façades, roof details, trees and vehicles are artistic estimates. Eight landmark illustrations were generated with AI.</p>
+    <p>The network shows representative tracks between published passenger stops as of 30 December 2026. Colours and terminals are checked against <a href="https://mtp.indianrailways.gov.in/ministry/about-us" target="_blank" rel="noopener">Metro Railway Kolkata</a>. Check the operator for service changes. <a href="data/network.json" target="_blank" rel="noopener">Station and track sources</a> · <a href="data/structures.json" target="_blank" rel="noopener">Building evidence</a></p>
+    <p>Metro trains follow mapped tracks and stop at stations in both directions. Dashed lines mark tunnels. The trains disappear below ground and reappear at the next portal. Movement and countdowns are accelerated simulations. Check Metro Railway for real arrivals.</p>
+    <p>Find a bridge or flyover by name, such as Maa Flyover or Vidyasagar Setu. Decks follow mapped road segments. Heights, ramps, supports, station roofs, shopfronts and moving traffic are illustrated. <a href="data/crossings.json" target="_blank" rel="noopener">Bridge sources</a> · <a href="data/streets.json" target="_blank" rel="noopener">Street and rail sources</a></p>
+    <p>Traffic opens the live Waze map. Weather comes from Open-Meteo, with Kolkata airport observations from the Aviation Weather Center as a backup. Visitors count distinct accounts or guest browsers since the counter launched. “Here now” counts visitors active within 90 seconds.</p>
+    <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, ODbL 1.0, via <a href="https://download.geofabrik.de/asia/india/eastern-zone.html" target="_blank" rel="noopener">Geofabrik</a>. <a href="data/map.json" target="_blank" rel="noopener">Map data and sources</a></p>
+  </dialog>
+  <dialog id="copy" class="panel"><button class="dismiss" aria-label="Close"><i data-icon="close"></i></button><h2>Share this view</h2><input readonly aria-label="Link to map view"></dialog>
+  <output id="notice" class="panel" hidden></output>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

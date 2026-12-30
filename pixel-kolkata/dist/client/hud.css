@@ -1,0 +1,183 @@
+:root{--gap:18px;--shelf:60px;--panel:#12232be6;--ink:#10212a;--yellow:#ffd162;--muted:#afc4c6;--top:calc(var(--gap) + env(safe-area-inset-top))}
+body{background:#97c6c5}
+.panel,.tag{border:1px solid #1429338a;box-shadow:0 3px 11px #10191428,0 1px 0 #fff2 inset,0 2px 0 #0a1b2138}
+.panel{backdrop-filter:blur(13px);border-radius:17px}
+header{top:var(--top);align-items:center;gap:8px}
+#brand{height:59px;text-align:left;font-size:2rem;padding:0 15px;gap:12px;line-height:.84}
+#brand small{display:block;font:500 .78rem/1.2 system-ui;margin-top:3px;color:#d2ded9}
+#presence{font-size:.8rem;border-radius:18px;padding:8px 13px;background:#172c30e8}
+#presence:before{box-shadow:0 0 0 3px #8fe4a61c}
+#tools{position:fixed;left:var(--gap);top:50%;transform:translateY(-50%);padding:5px;height:auto;display:grid;gap:2px;border-radius:20px}
+#tools button,#tools #more{width:49px;height:40px;flex-direction:column;padding:0;gap:2px;border-radius:12px}
+#tools button span{display:none}
+#tools button:is(#language,#illustrations) span{display:block}
+#tools #language{font-size:.85rem}
+#language span{max-width:100%;overflow:hidden}
+#tools #illustrations{height:48px}
+#tools #illustrations span{font-size:.65rem;font-weight:650;white-space:nowrap;letter-spacing:-.25px}
+#tools #illustrations[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+#tools #illustrations[aria-pressed=false]{background:#f7eddc;color:var(--ink)}
+#tools #spot{border-top:1px solid #ffffff22}
+#tools button:hover{background-color:#ffffff20}
+#finder,#settings{position:fixed;inset:auto;top:calc(50% - 194px);left:calc(var(--gap) + 70px);width:min(360px,75vw);max-width:none}
+#finder:not(.expanded){display:none}
+#search{height:48px}
+#settings{top:auto;bottom:calc(50% - 196px);width:215px}
+#places[aria-pressed=false] [data-icon=check]{visibility:hidden}
+#cityStatus{left:auto;right:var(--gap);top:var(--top);z-index:5}
+#cityStatus #conditions{display:grid;grid-template-columns:auto auto auto auto;gap:3px 9px;align-items:center;padding:9px 16px;font-size:.9rem;border-radius:17px}
+#conditions i{grid-row:span 2}
+#conditions svg{width:27px;height:27px}
+#wind,#forecast{padding-left:10px;border-left:1px solid #fffa}
+#wind:empty{display:none}
+#sunHours{grid-column:2/-1;text-align:left;color:#cbdbd8;font-size:.77rem;font-variant-numeric:tabular-nums}
+#liveTools{top:calc(var(--top) + 66px);right:var(--gap);border-radius:26px}
+#liveTools button{border-radius:19px;padding:7px 11px;font-size:.84rem}
+.popup,.popup.drawer{top:calc(var(--top) + 121px);right:var(--gap);left:auto;max-height:calc(100dvh - var(--above) - var(--top) - 130px);overflow:auto;z-index:6}
+#placeInfo{position:absolute;bottom:calc(var(--above) + 23px);left:var(--gap);padding:16px 20px;width:303px;max-width:calc(100vw - 96px);line-height:1.4}
+#placeInfo .eyebrow{display:flex;gap:9px;align-items:center;color:var(--yellow);font-size:.69rem;letter-spacing:1.1px;text-transform:uppercase;font-weight:700}
+#placeNo{background:var(--yellow);color:#18272b;font-size:.74rem;letter-spacing:0;border-radius:6px;padding:2px 6px;font-weight:bold}
+#placeTitle{font-size:1.32rem;letter-spacing:-.45px;margin:7px 0 3px}
+#placeNote{font-size:.875rem;color:#e4ecea;margin:0 0 6px}
+#learn{font-size:.75rem;color:var(--yellow);text-underline-offset:3px}
+#dismissInfo{position:absolute;top:10px;right:11px;border-radius:18px;width:28px;height:28px}
+#dismissInfo svg{width:16px;height:16px}
+#mapControls{bottom:var(--above);gap:9px}
+#mapControls .panel{border-radius:24px}
+#mapControls #compass{position:relative;height:53px;flex-direction:column;gap:0}
+#compass svg{width:25px;height:25px;transform:rotate(-63.435deg)}
+#compass span{font-size:10px;font-weight:bold}
+.attribution{bottom:calc(var(--above) - 3px);border-radius:12px;font-size:11px;padding:3px 8px}
+#dock{border-radius:34px;padding:7px 8px;align-items:stretch}
+#dock>button{border-radius:50%}
+#strip{gap:4px}
+#dock .card{display:flex;align-items:center;width:max-content;gap:9px;box-shadow:none;border-radius:28px;padding:0 15px 0 10px;font-size:.91rem;white-space:nowrap}
+.card:before,.card:after{display:none}
+.card em{display:inline-grid;place-items:center;font:600 .73rem DM,sans-serif;font-variant-numeric:tabular-nums;color:#cddbd8;width:25px;height:25px;border-radius:50%;border:1px solid #aec7bd61}
+.card[aria-current=true]{background:var(--yellow);color:#112029;font-weight:700}
+.card[aria-current=true] em{background:#162830;color:var(--yellow);border-color:transparent}
+#dock .card[aria-current=true]:hover{background:#ffdc80}
+#dock .card[aria-current=true] span{padding:0}
+.tag.active{border-radius:16px;border:1px solid #422e19;box-shadow:0 3px 6px #15171842;font-size:.91rem;font-weight:650;padding:7px 12px}
+.tag.active:after{border-width:0 1px 1px 0}
+.tag.secondary{border-radius:10px;font-size:.78rem;background:#14313ccb}
+#sendFeedback textarea{display:block;margin-top:10px;width:100%;border-radius:9px;padding:10px;font:inherit;color:white;background:var(--ink);border:1px solid #98b8a5}
+#sendSpot{border-radius:12px;padding:9px 18px}
+#feedbackError{color:#ffb197}
+body:has(#pick:not([hidden])) #placeInfo,body:has(#finder.expanded) #placeInfo{display:none}
+#map[aria-busy=true]~#motion{visibility:hidden}
+#pick{z-index:4}
+@media(max-width:1000px),(max-height:840px){
+  #placeInfo{left:calc(var(--gap) + 70px);width:280px}
+  .attribution{left:calc(var(--gap) + 70px)}
+}
+@media(max-width:870px){
+  :root{--gap:12px;--shelf:54px}
+  #brand{font-size:1.75rem;padding:0 10px;gap:7px;height:52px}
+  #presence{position:absolute;left:0;top:58px;padding:6px 10px}
+  #liveTools{top:calc(var(--top) + 63px);max-width:none}
+  #cityStatus #conditions{padding:8px 12px;font-size:.83rem}
+  #tools button,#tools #more{width:42px;height:37px}
+  #placeInfo{left:calc(var(--gap) + 60px);padding:11px 14px;width:251px}
+  #placeNote{font-size:.8rem}
+  #placeTitle{font-size:1.1rem}
+  .attribution{left:var(--gap)}
+}
+@media(max-width:680px),(max-height:650px){
+  :root{--gap:10px;--shelf:48px}
+  #brand{height:48px;font-size:1.45rem;padding:0 9px;gap:7px;border-radius:14px}
+  #brand small{font-size:.66rem}
+  #taxi{width:31px;height:20px}
+  #presence{top:54px;font-size:.69rem;padding:6px 8px;gap:5px}
+  #cityStatus #conditions{display:flex;flex-wrap:wrap;width:max-content;max-width:calc(100vw - 192px);min-height:43px;padding:7px 10px;gap:5px;font-size:.78rem;border-radius:14px}
+  #time{display:inline}
+  #forecast{border:0;padding:0}
+  #sunHours,#wind{display:none}
+  #conditions svg{width:17px;height:17px}
+  #liveTools{top:calc(var(--top) + 51px);gap:2px;padding:4px}
+  #liveTools button{flex-direction:row;font-size:.72rem;gap:4px;padding:6px}
+  #liveTools svg{width:15px;height:15px}
+  #tools{display:flex;flex-direction:row;top:calc(var(--top) + 98px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - var(--gap)*2);gap:1px;padding:4px;justify-content:center;border-radius:24px}
+  #tools button,#tools #more{flex-shrink:1;min-width:0;width:min(9vw,41px);height:34px;padding:0}
+  #tools svg{height:17px;width:17px}
+  #tools #language{font-size:.7rem;width:min(10vw,43px)}
+  #tools #illustrations{height:34px;width:min(13vw,50px);gap:0}
+  #tools #illustrations span{font-size:9px}
+  #tools #spot{border:0}
+  #finder,#settings{top:calc(var(--top) + 148px);left:var(--gap);right:var(--gap);bottom:auto;width:auto;max-width:none}
+  #settings{left:auto}
+  #search{height:42px}
+  #results{max-height:calc(100dvh - 232px)}
+  .popup,.popup.drawer{top:calc(var(--top) + 148px);max-height:calc(100dvh - 165px - var(--gap));width:calc(100vw - 2 * var(--gap))}
+  #mapControls{bottom:calc(var(--above) + 25px);gap:6px}
+  #mapControls button,#mapControls div button{width:37px;height:37px}
+  #mapControls #compass{height:42px}
+  #mapControls #overview{display:none}
+  #placeInfo{bottom:calc(var(--above) + 21px);left:var(--gap);padding:10px 14px;max-width:calc(100vw - 70px);width:296px;border-radius:14px}
+  #placeInfo .eyebrow{font-size:.59rem}
+  #placeNo{font-size:.64rem}
+  #placeTitle{font-size:1rem;margin:3px 0}
+  #placeNote{font-size:.76rem;line-height:1.3;margin:0}
+  #learn{position:absolute;top:10px;right:46px;font-size:.66rem}
+  #dismissInfo{top:5px;right:6px}
+  .attribution{font-size:10px}
+  #dock{padding:5px}
+  #dock .card{font-size:.81rem;gap:6px}
+  .card em{width:22px;height:22px}
+  body:has(.popup:not([hidden])) #placeInfo{visibility:hidden}
+  #pick{bottom:calc(var(--above) + 30px)}
+}
+@media(max-width:435px){#liveTools svg{display:none}#time{font-size:.71rem}#liveTools button{font-size:.69rem}}
+@media(max-width:370px){#time{display:none}#liveTools button{padding-inline:4px}#brand{font-size:1.3rem}#presence{font-size:.63rem}#cityStatus #conditions{max-width:45vw}}
+@media(max-height:685px){#placeNote,#learn{display:none}#placeTitle{margin-bottom:0}#placeInfo{width:220px}}
+@media(max-height:530px){
+  #placeInfo,#presence,#compass{display:none}
+  #tools{top:var(--top)}
+  #cityStatus{display:none}
+  #liveTools{top:calc(var(--top) + 52px)}
+  #finder,#settings,.popup,.popup.drawer{top:68px;max-height:calc(100dvh - 80px)}
+  #finder{max-height:none}
+  #results{max-height:calc(100dvh - 125px)}
+  #brand{display:none}
+  #pick{bottom:40%}
+}
+
+#map[aria-busy=pan]~#motion,#map[aria-busy=pan]~#sky{visibility:hidden}
+#mapControls #compass svg{transform:rotate(-63.435deg)}
+#modelLight[aria-pressed=true]{color:var(--yellow)}
+@media(max-width:370px){#tools #language span{font-size:.64rem}}
+#map{image-rendering:auto}
+.metro-mode #dock,.metro-mode #placeInfo{display:none}
+body.metro-mode{--above:calc(var(--bottom) + 110px)}
+#metroPanel{position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(615px,calc(100% - var(--gap)*2));padding:7px 10px;border-radius:22px}
+#metroLines,#metroJourney{display:flex;align-items:center;gap:4px}
+#metroLines{overflow-x:auto;scrollbar-width:none}
+#metroLines button{font-size:.9rem;flex:1 0 auto;border-radius:18px;padding:9px 12px;white-space:nowrap;font-weight:650}
+#metroLines button:not(:first-child):before,.tag.station:before{content:'';width:11px;height:11px;border-radius:50%;background:var(--route);box-shadow:0 0 0 1px #162b35,0 0 0 2px #ffffffb0;flex:none}
+#metroLines button[aria-pressed=true]{background:#fff6de;color:#112b35}
+#metroJourney{justify-content:space-between;padding:5px 5px 0 10px;gap:10px}
+#metroStatus{font-size:.85rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#f5f0dd}
+#metroStops{font:inherit;font-size:.88rem;max-width:45%;min-height:34px;color:white;background:#25404c;border:1px solid #729598;border-radius:14px;padding:4px 8px}
+.tag.station,.tag.station.active{background:#152c39;color:#fff;border:1px solid #fff8;gap:8px}
+.tag.station.active{outline:2px solid var(--yellow)}
+.tag.station.active:after{background:#152c39}
+.tag.facility:before{content:attr(data-mark);display:grid;place-items:center;background:var(--mark);color:#fff;font-size:.8rem;min-width:19px;height:19px;border-radius:5px;font-weight:800}
+.tag.facility[data-kind=fuel]:before{background:var(--mark) center/15px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M2 18h11M4 18V3h7v15M4 9h7M11 10q3 0 3 3v1a2 2 0 0 0 4 0V8l-3-4M18 8h-2V6'/%3E%3C/svg%3E")}
+.tag.facility{max-width:min(80vw,430px);white-space:normal;overflow-wrap:anywhere}
+.tag.facility svg{display:none}
+.tag.station.active svg{display:none}
+@media(max-width:680px){
+  #metroPanel{padding:6px}
+  #metroLines button{font-size:.8rem;padding:9px 10px}
+  #metroStatus{font-size:.77rem;white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #metroJourney{padding:6px 4px 0}
+  #metroStops{font-size:.81rem;max-width:48%}
+}
+@media(max-width:505px){
+  #metroLines{gap:1px}
+  #metroLines button{flex:1 0 auto;flex-direction:column;gap:5px;font-size:.75rem;padding:5px 4px;border-radius:13px;min-height:43px}
+  #metroLines button:first-child{white-space:normal;max-width:54px}
+  #metroLines button:not(:first-child):before{height:6px;width:21px;border-radius:4px}
+  #metroStatus{font-size:.76rem}
+  body.metro-mode{--above:calc(var(--bottom) + 115px)}
+}

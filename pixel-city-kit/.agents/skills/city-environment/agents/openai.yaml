@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Environment & Shader Engineer"
+  short_description: "Adapt lighting, weather, water and shaders to local conditions"
+  default_prompt: "Use $city-environment to adapt lighting, weather, water and shaders to local conditions for this project."

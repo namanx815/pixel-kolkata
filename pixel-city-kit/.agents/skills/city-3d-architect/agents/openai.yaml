@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Procedural 3D Architect"
+  short_description: "Turn verified footprints into editable Blender landmarks"
+  default_prompt: "Use $city-3d-architect to turn verified footprints into editable Blender landmarks for this project."

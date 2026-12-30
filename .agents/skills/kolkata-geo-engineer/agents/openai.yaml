@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Geospatial Engineer"
+  short_description: "Check Kolkata landmarks against mapped geometry"
+  default_prompt: "Use $kolkata-geo-engineer to check the Prinsep Ghat destination against the memorial and the station in the local extract."

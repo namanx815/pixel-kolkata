@@ -1,0 +1,99 @@
+#motion,#sky,#tint,#pins {position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#tint {transition:background .6s}
+#cityStatus,#liveTools,.popup {position:absolute;top:calc(var(--gap) + 68px + env(safe-area-inset-top));z-index:2}
+#cityStatus {left:var(--gap);display:grid;gap:8px;justify-items:start;pointer-events:none;font-size:.875rem}
+#cityStatus>* {pointer-events:auto;padding:8px 12px;border-radius:10px}
+#cityStatus svg {color:var(--yellow);width:18px;height:18px}
+#conditions:hover,#exitModel:hover {background:var(--ink)}
+#forecast {padding-left:9px;border-left:1px solid #ffffff40}
+#presence {font-size:.81rem;display:flex;align-items:center;gap:7px;padding-block:6px;color:#e8e9dc}
+#presence::before {content:'';width:7px;height:7px;background:#8fe4a6;border-radius:50%}
+#liveTools {right:var(--gap);display:flex;gap:2px;align-items:center;padding:5px;border-radius:11px}
+#liveTools button {padding:8px 11px;font-size:.9rem;border-radius:7px}
+#liveTools button[aria-pressed=true],.primary,#modelNav [aria-pressed=true] {background:var(--yellow);color:#211e18}
+#modelButton {color:var(--yellow)}
+#liveTools svg {height:18px;width:18px}
+.popup {top:calc(var(--gap) + 118px + env(safe-area-inset-top));left:var(--gap);width:min(330px,calc(100% - 2 * var(--gap)));padding:16px;z-index:4}
+.popup h2 {margin:0;font-size:1.125rem}
+.popup p {font-size:.92rem;color:#d0d6df;line-height:1.5;margin:10px 0}
+.popup a,.popup #syncTraffic {color:var(--yellow);font-size:.875rem}
+.popup label {display:grid;gap:6px;margin:12px 0}
+.popup button {border-radius:7px;padding:6px 8px;font-size:.9rem}
+.popup .primary {padding:9px 12px}
+.popup .primary:hover {background:#ffe39c}
+.popup .shut {padding:4px}
+.popup .shut svg {height:18px;width:18px}
+.popup .bar,.bar {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.popup input,.popup textarea,.popup select {padding:10px 12px;border:1px solid #566170;background:#0e151e;color:#fff;font:1rem DM,system-ui;border-radius:8px;width:100%;resize:vertical;min-width:0}
+#weatherMode {margin-bottom:12px}
+.popup.drawer {left:auto;right:var(--gap);width:min(380px,calc(100% - 2 * var(--gap)));max-height:calc(100% - 148px - 2 * var(--gap));overflow:auto}
+#trafficMap, #trafficMap iframe {width:100%;height:clamp(285px,36vh,465px);border:0;border-radius:7px;overflow:hidden}
+#roadPins {position:absolute;inset:0;pointer-events:none}
+#roadPins button {position:absolute;pointer-events:auto;transform:translate(-50%,-100%);border:2px solid #fff;background:#952b32;color:white;border-radius:16px;padding:6px 12px;font-size:.84rem;white-space:nowrap;box-shadow:0 2px 5px #1e17245c}
+#roadPins .clear {background:#116345}
+#roadPins .slow {background:#974d0c}
+#choices {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#choices button {background:#ffffff16;padding:12px;border-radius:8px}
+#choices button:hover {background:var(--yellow);color:var(--ink)}
+#reports {max-height:125px;overflow:auto;margin-block:6px}
+#reports button {color:var(--yellow);padding-inline:0}
+#reports small {color:var(--muted)}
+#addReport {width:100%}
+#trafficMap {margin:12px 0}
+#posts article {border-top:1px solid #ffffff24;padding:10px 0 4px;margin-top:12px}
+#posts article button {padding:4px 0;text-align:left;color:var(--yellow);overflow-wrap:anywhere}
+#posts article p {white-space:pre-wrap;overflow-wrap:anywhere;color:white}
+#posts article small,#posts article .remove {color:#bdc5d2;font-size:.8125rem}
+#addMemory {width:100%;margin-top:12px}
+#pins button {pointer-events:auto;position:absolute;transform:translate(-50%,-100%);padding:8px;border:2px solid white;background:#bb3756;border-radius:50% 50% 50% 5px;box-shadow:0 3px 6px #35262985}
+#pins svg {width:16px;height:16px;fill:#fff}
+#pick,#modelNote {position:absolute;bottom:calc(var(--above) + 20px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;padding:13px 16px;width:max-content;max-width:92%;font-size:.94rem}
+#pick button {color:var(--yellow)}
+#map.picking {cursor:crosshair}
+body:has(#pick:not([hidden])) #markers {visibility:hidden}
+body:has(.drawer:not([hidden])) #mapControls {visibility:hidden}
+#notice {z-index:6}
+#viewer {padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;border:0;background:radial-gradient(ellipse at top,#cbe3e7,#7894a2);overflow:hidden;touch-action:none}
+#scene,#scene canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#viewer small {position:absolute;bottom:var(--gap);left:var(--gap);background:#19202ae0;color:#fff;border-radius:5px;padding:5px 9px;font-size:.75rem}
+#viewer a {color:inherit}
+#modelNav {position:absolute;top:var(--gap);left:var(--gap);padding:5px;gap:4px}
+#modelNav button {padding:9px 12px;border-radius:7px;font-size:.95rem}
+#modelActions {display:flex;position:absolute;bottom:var(--gap);right:var(--gap);overflow:hidden}
+#modelActions button,#exitModel {width:42px;height:42px}
+#modelNote {bottom:68px;pointer-events:none}
+#scene img {width:100%;height:100%;object-fit:contain}
+@media (max-width:850px){
+  #cityStatus,#liveTools {top:calc(var(--gap) + 58px + env(safe-area-inset-top))}
+  #liveTools button {font-size:.82rem;gap:5px;padding:7px}
+  .popup {top:calc(115px + env(safe-area-inset-top))}
+}
+@media (max-width:680px){
+  #cityStatus,#liveTools {top:calc(114px + env(safe-area-inset-top))}
+  #cityStatus {font-size:.78rem;gap:6px}
+  #presence {font-size:.76rem}
+  #cityStatus>* {padding:6px 8px;border-radius:8px}
+  #cityStatus svg {width:15px;height:15px}
+  #time {display:none}
+  #forecast {padding:0;border:0}
+  #liveTools {padding:4px;gap:2px;max-width:54%}
+  #liveTools button {padding:4px 5px;font-size:.75rem;gap:3px;flex-direction:column}
+  #liveTools svg {width:17px;height:17px}
+  .popup {top:calc(183px + env(safe-area-inset-top));max-height:calc(100% - 200px);overflow:auto}
+  .popup.drawer {top:calc(180px + env(safe-area-inset-top));max-height:calc(100% - 198px)}
+  #modelNav {padding:4px}
+  #modelNav button {font-size:.83rem;padding:8px 7px}
+  #exitModel {top:10px;right:10px;width:34px;height:34px}
+  #modelActions {bottom:50px}
+  #modelNote {bottom:110px}
+  #pick {bottom:calc(var(--above) + 26px)}
+  #notice {top:40%;bottom:auto}
+}
+@media(max-width:390px) {
+  #liveTools button {font-size:.73rem;padding-inline:3px}
+  #presence {font-size:.7rem}
+}
+@media(max-height:540px){
+  .popup,.popup.drawer {top:10px;max-height:calc(100% - 20px);z-index:9}
+  #presence {display:none}
+}

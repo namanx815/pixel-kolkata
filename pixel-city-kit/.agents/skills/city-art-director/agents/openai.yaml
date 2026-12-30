@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Pixel Art Director"
+  short_description: "Design regional pixel art that fits the mapped ground plane"
+  default_prompt: "Use $city-art-director to design regional pixel art that fits the mapped ground plane for this project."

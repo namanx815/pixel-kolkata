@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@NAME@@ · Pixel City</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; height:100vh; height:100dvh; display:grid; grid-template-rows:auto 1fr auto auto; color:#173f39; background:#f9f6ed; font:16px system-ui,sans-serif }
+header, nav, footer, .tools { display:flex; align-items:center; gap:8px }
+header { justify-content:space-between; border-bottom:1px solid #315c492b; padding:18px 4vw; background:#fffcf5 }
+header div { min-width:0 }
+h1 { margin:2px 0 0; font: bold clamp(24px, 4vw, 36px) Georgia,serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+small, .num { font: bold 12px ui-monospace,monospace; letter-spacing:.08em; color:#9f4427 }
+button,select { background:#fffcf5; color:inherit; border:1px solid #bdcbc1; font:600 15px system-ui,sans-serif; border-radius:24px; min-height:44px; padding:0 16px; cursor:pointer; flex:none }
+button:hover,select:hover { border-color:#226356; background:#eff3e8 }
+:focus-visible { outline:3px solid #d05c2e; outline-offset:2px }
+main { position:relative; overflow:hidden; touch-action:none; cursor:grab; background:radial-gradient(#97aa9940 .95px,transparent 1px) 0 0/18px 18px }
+main:active { cursor:grabbing }
+main:focus-visible { outline-offset:-4px }
+#map { width:100%; height:100%; display:block; position:absolute; pointer-events:none }
+.tools { position:absolute; right:16px; bottom:12px; cursor:default }
+.tools button { font-size:20px; padding:0; width:44px; box-shadow:0 2px 4px #18342a14 }
+#pins button { position:absolute; transform:translate(-50%,-108%); background:#16463d; color:white; box-shadow:0 3px 6px #18342a33; border:2px solid white; min-width:38px; min-height:38px; padding:0 6px }
+#pins button::after { content:""; position:absolute; width:3px; height:7px; left:calc(50% - 1.5px); bottom:-6px; background:inherit }
+#pins button[aria-pressed="true"],#pins button:hover { background:#b24a28; z-index:1 }
+nav { justify-content:safe center; overflow-x:auto; padding:12px 16px 8px; border-top:1px solid #315c492b }
+nav button { white-space:nowrap }
+.num { margin-right:8px }
+nav [aria-pressed="true"] { color:#fff; background:#16463d }
+nav [aria-pressed="true"] .num { color:#ffca92 }
+footer { justify-content:center; text-align:center; font-size:12px; padding:4px 12px max(12px,env(safe-area-inset-bottom)); overflow-wrap:anywhere }
+@media(max-width:560px) { header { padding:12px 14px } small { font-size:10px } select { padding:0 8px } .tools { right:10px } }
+</style>
+<header>
+  <div><small>PIXEL CITY &nbsp; / &nbsp; @@LABEL@@</small><h1 dir="auto">@@NAME@@</h1></div>
+  <select id="languages" aria-label="Landmark language"></select>
+</header>
+<main tabindex="0" aria-label="Map. Drag or use arrow keys to pan. Zoom with plus and minus. Escape resets the view.">
+  <svg id="map" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g>@@MAP@@</g></svg>
+  <div id="pins"></div>
+  <div class="tools">
+    <button id="reset" aria-label="Fit map" title="Fit map">⌂</button>
+    <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+    <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+  </div>
+</main>
+<nav aria-label="Landmarks"></nav>
+<footer>@@CREDIT@@</footer>
+<script type="application/json" id="profile">@@DATA@@</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const {languages, pins} = JSON.parse($("#profile").textContent);
+const main = $("main"), group = $("#map g"), menu = $("#languages");
+let cx = 600, cy = 395, zoom = 1, unit, active;
+const scale = () => unit * zoom;
+const pointers = new Map();
+for (const tag of languages) menu.add(new Option(tag.toUpperCase(), tag));
+menu.hidden = languages.length < 2;
+function draw() {
+  const s = scale(), dx = main.clientWidth/2 - cx*s, dy = main.clientHeight/2 - cy*s;
+  group.setAttribute("transform", "translate("+dx+" "+dy+") scale("+s+")");
+  for (const p of pins) {
+    p.marker.style.left = (dx + p.x*s)+"px";
+    p.marker.style.top = (dy + p.y*s)+"px";
+    for (const btn of [p.marker,p.tab]) btn.setAttribute("aria-pressed", String(active === p));
+  }
+}
+function fit() {
+  unit = Math.min((main.clientWidth-48)/1020, Math.max(40,main.clientHeight-112)/520);
+  draw();
+}
+function zoomAt(factor,x=0,y=0) {
+  const old = scale();
+  zoom = Math.max(.6, Math.min(24,zoom*factor));
+  cx += x*(1/old - 1/scale());
+  cy += y*(1/old - 1/scale());
+  draw();
+}
+function focusPlace() {
+  let slug;
+  try { slug = decodeURIComponent(location.hash.slice(1)) } catch {}
+  active = pins.find(p => p.slug === slug);
+  cx = active?.x ?? 600;
+  cy = active?.y ?? 395;
+  zoom = active ? Math.min(12, Math.max(2,1.7/unit)) : 1;
+  active?.tab.scrollIntoView({block:"nearest",inline:"center"});
+  draw();
+}
+for (const [i,p] of pins.entries()) {
+  p.marker = document.createElement("button");
+  p.tab = document.createElement("button");
+  p.marker.textContent = i+1;
+  p.marker.tabIndex = -1;
+  p.marker.onclick = p.tab.onclick = () => {
+    location.hash = encodeURIComponent(p.slug);
+    focusPlace();
+  };
+  $("#pins").append(p.marker);
+  $("nav").append(p.tab);
+}
+menu.onchange = () => pins.forEach((p,i) => {
+  const tag = Object.hasOwn(p.names, menu.value) ? menu.value : languages[0];
+  p.marker.title = p.names[tag];
+  p.marker.setAttribute("aria-label",p.names[tag]);
+  const n = document.createElement("span"), title = document.createElement("bdi");
+  n.className = "num";
+  n.textContent = String(i+1).padStart(2,"0");
+  title.textContent = p.names[tag];
+  title.lang = tag;
+  p.tab.replaceChildren(n,title);
+});
+menu.onchange();
+$("#reset").onclick = () => { location.hash = ""; focusPlace() };
+$("#in").onclick = () => zoomAt(1.5);
+$("#out").onclick = () => zoomAt(1/1.5);
+main.onwheel = e => {
+  e.preventDefault();
+  const box = main.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY*(e.deltaMode ? .04 : .002)),e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
+};
+main.onkeydown = e => {
+  const step = 48/scale();
+  switch(e.key) {
+    case "ArrowLeft": cx -= step; break;
+    case "ArrowRight": cx += step; break;
+    case "ArrowUp": cy -= step; break;
+    case "ArrowDown": cy += step; break;
+    case "+": case "=": zoomAt(1.5); break;
+    case "-": zoomAt(1/1.5); break;
+    case "Escape": $("#reset").click(); break;
+    default: return;
+  }
+  e.preventDefault();
+  draw();
+};
+function gesture() {
+  const [a,b=a] = pointers.values(), box = main.getBoundingClientRect();
+  return {x:(a.clientX+b.clientX)/2-box.left-box.width/2,y:(a.clientY+b.clientY)/2-box.top-box.height/2,
+          span:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+}
+main.onpointerdown = e => {
+  if (e.target.closest("button") || pointers.size >= 2) return;
+  main.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,e);
+};
+main.onpointermove = e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = gesture();
+  pointers.set(e.pointerId,e);
+  const now = gesture();
+  cx -= (now.x-prev.x)/scale();
+  cy -= (now.y-prev.y)/scale();
+  zoomAt(now.span/prev.span,now.x,now.y);
+};
+main.onlostpointercapture = main.onpointercancel = main.onpointerup = e => pointers.delete(e.pointerId);
+window.addEventListener("hashchange",focusPlace);
+new ResizeObserver(fit).observe(main);
+fit();
+focusPlace();
+</script>
+</html>

@@ -1,0 +1,54 @@
+# Pixel Kolkata · পিক্সেল কলকাতা
+
+<img align="right" src="pixel-kolkata/dist/client/previews/w325369042.webp" width="320" alt="An isometric view of Howrah Bridge crossing the Hooghly">
+
+Explore Kolkata in an isometric map with Bengali and English labels. Follow a train along five Metro lines, find a flyover by name, switch map styles or open a 3D landmark. The map uses OpenStreetMap geometry. Trains, traffic and arrival countdowns are simulated.
+
+[Explore the live map](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/) · [Bengal Chemical Metro](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#22.580193,88.401433,3.3000,n7976140066,metro) · [Maa Flyover](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#22.540450,88.381935,2.8000,w549861282)
+
+## Try the map locally
+
+Run the following commands with Python 3.11 or newer.
+
+```sh
+git clone https://github.com/namanx815/pixel-kolkata.git
+cd pixel-kolkata
+python -m http.server 8794 --bind 127.0.0.1 --directory pixel-kolkata/dist/client
+```
+
+Open [the local map](http://127.0.0.1:8794/) in a modern browser. Press **M** for the Metro, **/** to search and **L** to switch styles. The compiled map cells, model assets and viewer are included. The static preview runs without npm, Blender or a new map download. Weather, visitor counts and community features require the Worker described in the [development guide](docs/development.md).
+
+<br clear="right">
+
+## Project layout
+
+| Path | Contents |
+| --- | --- |
+| [pixel-kolkata/dist/client](pixel-kolkata/dist/client/) | Editable HTML, CSS and JavaScript, map workers, compressed data, previews and models |
+| [pixel-kolkata/viewer.js](pixel-kolkata/viewer.js) | Three.js source for the interactive 3D viewer |
+| [pixel-kolkata/dist/server](pixel-kolkata/dist/server/) | Worker API for weather, visits, memories, feedback and traffic |
+| [pixel-kolkata/drizzle](pixel-kolkata/drizzle/) | Database migrations without visitor or community records |
+| [map-tools](map-tools/) | Data extraction, route tracing, bridge geometry, Blender generation and validation |
+| [examples/bbd-bagh](examples/bbd-bagh/) | Early neighbourhood study with source geometry and quality notes |
+| [pixel-city-kit](pixel-city-kit/) | Portable city template, 11 agents, matching workflows and a fictional demo |
+| [AGENTS.md](AGENTS.md) | Kolkata team guide, [agent definitions](.codex/agents/) and [skills](.agents/skills/) |
+
+## Check a contribution
+
+Run these offline checks from the repository root with Python 3.11+ and Node.js 20+.
+
+```sh
+python map-tools/check_project.py
+```
+
+See [development and verification](docs/development.md) for viewer builds, geographic checks, local browser tests and data refreshes.
+
+## Build another city
+
+Start with the [Pixel City Kit guide](pixel-city-kit/README.md). Open that directory as its own project to use the city-neutral workflows. To generate the standalone starter archive, run `python map-tools/package_city_kit.py` from this repository's root.
+
+## Sources and credits
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under ODbL 1.0. The [map manifest](pixel-kolkata/dist/client/data/map.json) records the source snapshot, coordinates and limitations. The [Metro network](pixel-kolkata/dist/client/data/network.json), [street scenes](pixel-kolkata/dist/client/data/streets.json) and [crossing inventory](pixel-kolkata/dist/client/data/crossings.json) retain source references. Heights, architectural details and bridge profiles include artistic estimates.
+
+The client includes the licence notices for [Three.js](pixel-kolkata/dist/client/three-license.txt), [DM Sans](pixel-kolkata/dist/client/dmsans-license.txt) and [Jersey](pixel-kolkata/dist/client/jersey-license.txt). The optional [GeoProduct Engineer skill](https://github.com/Ppp2048/geoproduct-engineer-skill) is maintained separately.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Community & Backend Engineer"
+  short_description: "Keep visitor, memory and feedback data isolated and safe"
+  default_prompt: "Use $city-community to keep visitor, memory and feedback data isolated and safe for this project."

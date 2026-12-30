@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Paper Quay · Pixel City</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; height:100vh; height:100dvh; display:grid; grid-template-rows:auto 1fr auto auto; color:#173f39; background:#f9f6ed; font:16px system-ui,sans-serif }
+header, nav, footer, .tools { display:flex; align-items:center; gap:8px }
+header { justify-content:space-between; border-bottom:1px solid #315c492b; padding:18px 4vw; background:#fffcf5 }
+header div { min-width:0 }
+h1 { margin:2px 0 0; font: bold clamp(24px, 4vw, 36px) Georgia,serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+small, .num { font: bold 12px ui-monospace,monospace; letter-spacing:.08em; color:#9f4427 }
+button,select { background:#fffcf5; color:inherit; border:1px solid #bdcbc1; font:600 15px system-ui,sans-serif; border-radius:24px; min-height:44px; padding:0 16px; cursor:pointer; flex:none }
+button:hover,select:hover { border-color:#226356; background:#eff3e8 }
+:focus-visible { outline:3px solid #d05c2e; outline-offset:2px }
+main { position:relative; overflow:hidden; touch-action:none; cursor:grab; background:radial-gradient(#97aa9940 .95px,transparent 1px) 0 0/18px 18px }
+main:active { cursor:grabbing }
+main:focus-visible { outline-offset:-4px }
+#map { width:100%; height:100%; display:block; position:absolute; pointer-events:none }
+.tools { position:absolute; right:16px; bottom:12px; cursor:default }
+.tools button { font-size:20px; padding:0; width:44px; box-shadow:0 2px 4px #18342a14 }
+#pins button { position:absolute; transform:translate(-50%,-108%); background:#16463d; color:white; box-shadow:0 3px 6px #18342a33; border:2px solid white; min-width:38px; min-height:38px; padding:0 6px }
+#pins button::after { content:""; position:absolute; width:3px; height:7px; left:calc(50% - 1.5px); bottom:-6px; background:inherit }
+#pins button[aria-pressed="true"],#pins button:hover { background:#b24a28; z-index:1 }
+nav { justify-content:safe center; overflow-x:auto; padding:12px 16px 8px; border-top:1px solid #315c492b }
+nav button { white-space:nowrap }
+.num { margin-right:8px }
+nav [aria-pressed="true"] { color:#fff; background:#16463d }
+nav [aria-pressed="true"] .num { color:#ffca92 }
+footer { justify-content:center; text-align:center; font-size:12px; padding:4px 12px max(12px,env(safe-area-inset-bottom)); overflow-wrap:anywhere }
+@media(max-width:560px) { header { padding:12px 14px } small { font-size:10px } select { padding:0 8px } .tools { right:10px } }
+</style>
+<header>
+  <div><small>PIXEL CITY &nbsp; / &nbsp; FICTIONAL DEMO</small><h1 dir="auto">Paper Quay</h1></div>
+  <select id="languages" aria-label="Landmark language"></select>
+</header>
+<main tabindex="0" aria-label="Map. Drag or use arrow keys to pan. Zoom with plus and minus. Escape resets the view.">
+  <svg id="map" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g><path d="M462.22,655.00 L635.20,568.51 L313.37,407.60 L140.39,494.09 L462.22,655.00 Z" fill-rule="evenodd" fill="#99c985" stroke="#244944" stroke-width="1.3"/>
+<path d="M707.61,600.69 L788.07,560.46 L709.62,511.18 L651.29,441.79 L562.79,397.54 L448.14,374.41 L343.54,312.05 L261.08,353.29 L359.64,414.64 L480.32,444.81 L560.78,485.04 L605.03,555.43 L707.61,600.69 Z" fill-rule="evenodd" fill="#52bfbd" stroke="#244944" stroke-width="1.3"/>
+<path d="M532.62,330.16 L780.02,206.45 M1011.34,428.72 L568.82,207.46 M850.42,519.23 L761.92,432.74 L629.17,366.36 L492.39,330.16 L415.96,283.89 M263.09,585.61 L454.17,490.06 L514.51,459.89 L601.01,416.65 L906.74,263.78 M210.79,382.45 L295.27,438.77 L438.08,465.93 L534.63,514.20 L603.02,596.67 L645.26,621.81" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linejoin="round"/>
+<path d="M532.62,330.16 L780.02,206.45 M1011.34,428.72 L568.82,207.46 M850.42,519.23 L761.92,432.74 L629.17,366.36 L492.39,330.16 L415.96,283.89 M263.09,585.61 L454.17,490.06 L514.51,459.89 L601.01,416.65 L906.74,263.78 M210.79,382.45 L295.27,438.77 L438.08,465.93 L534.63,514.20 L603.02,596.67 L645.26,621.81" fill="none" stroke="#637073" stroke-width="9" stroke-linejoin="round"/>
+<polygon points="665.37,231.60 703.59,212.49 703.59,166.44 665.37,185.55" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="633.19,215.50 665.37,231.60 665.37,185.55 633.19,169.46" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M665.37,185.55 L703.59,166.44 L671.41,150.35 L633.19,169.46 L665.37,185.55 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="796.11,290.93 846.40,265.79 846.40,250.44 796.11,275.58" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="731.75,258.75 796.11,290.93 796.11,275.58 731.75,243.40" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M796.11,275.58 L846.40,250.44 L782.03,218.26 L731.75,243.40 L796.11,275.58 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="536.64,306.02 617.10,265.79 617.10,240.21 536.64,280.44" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="496.41,285.90 536.64,306.02 536.64,280.44 496.41,260.32" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M536.64,280.44 L617.10,240.21 L576.87,220.09 L496.41,260.32 L536.64,280.44 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="906.74,348.26 953.00,325.13 953.00,294.43 906.74,317.56" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="854.44,322.11 906.74,348.26 906.74,317.56 854.44,291.41" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M906.74,317.56 L953.00,294.43 L900.71,268.28 L854.44,291.41 L906.74,317.56 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="659.34,355.30 735.77,317.08 735.77,296.62 659.34,334.83" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="601.01,326.13 659.34,355.30 659.34,334.83 601.01,305.67" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M659.34,334.83 L735.77,296.62 L677.44,267.45 L601.01,305.67 L659.34,334.83 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="991.22,392.51 1059.61,358.32 1059.61,322.50 991.22,356.70" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="926.86,360.33 991.22,392.51 991.22,356.70 926.86,324.51" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M991.22,356.70 L1059.61,322.50 L995.24,290.32 L926.86,324.51 L991.22,356.70 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="836.34,443.80 914.79,404.58 914.79,358.53 836.34,397.75" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="737.78,394.52 836.34,443.80 836.34,397.75 737.78,348.47" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<clipPath id="court1"><path d="M828.30,373.62 L790.08,354.51 L828.30,335.40 L866.51,354.51 L828.30,373.62 Z"/></clipPath><g clip-path="url(#court1)"><path d="M828.30,373.62 L790.08,354.51 L828.30,335.40 L866.51,354.51 L828.30,373.62 Z" fill="#f6f1df"/>
+<polygon points="790.08,400.56 828.30,381.45 828.30,335.40 790.08,354.51" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="828.30,381.45 866.51,400.56 866.51,354.51 828.30,335.40" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+</g>
+<path d="M836.34,397.75 L914.79,358.53 L816.23,309.25 L737.78,348.47 L836.34,397.75 Z M828.30,373.62 L790.08,354.51 L828.30,335.40 L866.51,354.51 L828.30,373.62 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="269.12,534.31 351.59,493.08 351.59,431.68 269.12,472.92" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="200.73,500.12 269.12,534.31 269.12,472.92 200.73,438.72" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M269.12,472.92 L351.59,431.68 L283.20,397.49 L200.73,438.72 L269.12,472.92 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/>
+<polygon points="454.17,610.75 522.56,576.55 522.56,535.62 454.17,569.82" fill="#bd7259" stroke="#965642" stroke-width=".65"/>
+<polygon points="379.75,573.54 454.17,610.75 454.17,569.82 379.75,532.61" fill="#d9976f" stroke="#965642" stroke-width=".65"/>
+<path d="M454.17,569.82 L522.56,535.62 L448.14,498.41 L379.75,532.61 L454.17,569.82 Z" fill-rule="evenodd" fill="#f5c47f" stroke="#244944" stroke-width="1.3"/></g></svg>
+  <div id="pins"></div>
+  <div class="tools">
+    <button id="reset" aria-label="Fit map" title="Fit map">⌂</button>
+    <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+    <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+  </div>
+</main>
+<nav aria-label="Landmarks"></nav>
+<footer>Pixel City Kit · fictional example</footer>
+<script type="application/json" id="profile">{"languages": ["en", "es"], "pins": [{"x": 277.16723534298575, "y": 434.7014450709972, "names": {"en": "Paper Hall", "es": "Sal\u00f3n de Papel"}, "slug": "paper-hall"}, {"x": 560.7773276584936, "y": 436.7610282536691, "names": {"en": "Quay Bridge", "es": "Puente del Muelle"}, "slug": "quay-bridge"}, {"x": 798.1247808019688, "y": 370.59950245790293, "names": {"en": "Archive Court", "es": "Patio del Archivo"}, "slug": "archive-court"}]}</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const {languages, pins} = JSON.parse($("#profile").textContent);
+const main = $("main"), group = $("#map g"), menu = $("#languages");
+let cx = 600, cy = 395, zoom = 1, unit, active;
+const scale = () => unit * zoom;
+const pointers = new Map();
+for (const tag of languages) menu.add(new Option(tag.toUpperCase(), tag));
+menu.hidden = languages.length < 2;
+function draw() {
+  const s = scale(), dx = main.clientWidth/2 - cx*s, dy = main.clientHeight/2 - cy*s;
+  group.setAttribute("transform", "translate("+dx+" "+dy+") scale("+s+")");
+  for (const p of pins) {
+    p.marker.style.left = (dx + p.x*s)+"px";
+    p.marker.style.top = (dy + p.y*s)+"px";
+    for (const btn of [p.marker,p.tab]) btn.setAttribute("aria-pressed", String(active === p));
+  }
+}
+function fit() {
+  unit = Math.min((main.clientWidth-48)/1020, Math.max(40,main.clientHeight-112)/520);
+  draw();
+}
+function zoomAt(factor,x=0,y=0) {
+  const old = scale();
+  zoom = Math.max(.6, Math.min(24,zoom*factor));
+  cx += x*(1/old - 1/scale());
+  cy += y*(1/old - 1/scale());
+  draw();
+}
+function focusPlace() {
+  let slug;
+  try { slug = decodeURIComponent(location.hash.slice(1)) } catch {}
+  active = pins.find(p => p.slug === slug);
+  cx = active?.x ?? 600;
+  cy = active?.y ?? 395;
+  zoom = active ? Math.min(12, Math.max(2,1.7/unit)) : 1;
+  active?.tab.scrollIntoView({block:"nearest",inline:"center"});
+  draw();
+}
+for (const [i,p] of pins.entries()) {
+  p.marker = document.createElement("button");
+  p.tab = document.createElement("button");
+  p.marker.textContent = i+1;
+  p.marker.tabIndex = -1;
+  p.marker.onclick = p.tab.onclick = () => {
+    location.hash = encodeURIComponent(p.slug);
+    focusPlace();
+  };
+  $("#pins").append(p.marker);
+  $("nav").append(p.tab);
+}
+menu.onchange = () => pins.forEach((p,i) => {
+  const tag = Object.hasOwn(p.names, menu.value) ? menu.value : languages[0];
+  p.marker.title = p.names[tag];
+  p.marker.setAttribute("aria-label",p.names[tag]);
+  const n = document.createElement("span"), title = document.createElement("bdi");
+  n.className = "num";
+  n.textContent = String(i+1).padStart(2,"0");
+  title.textContent = p.names[tag];
+  title.lang = tag;
+  p.tab.replaceChildren(n,title);
+});
+menu.onchange();
+$("#reset").onclick = () => { location.hash = ""; focusPlace() };
+$("#in").onclick = () => zoomAt(1.5);
+$("#out").onclick = () => zoomAt(1/1.5);
+main.onwheel = e => {
+  e.preventDefault();
+  const box = main.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY*(e.deltaMode ? .04 : .002)),e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
+};
+main.onkeydown = e => {
+  const step = 48/scale();
+  switch(e.key) {
+    case "ArrowLeft": cx -= step; break;
+    case "ArrowRight": cx += step; break;
+    case "ArrowUp": cy -= step; break;
+    case "ArrowDown": cy += step; break;
+    case "+": case "=": zoomAt(1.5); break;
+    case "-": zoomAt(1/1.5); break;
+    case "Escape": $("#reset").click(); break;
+    default: return;
+  }
+  e.preventDefault();
+  draw();
+};
+function gesture() {
+  const [a,b=a] = pointers.values(), box = main.getBoundingClientRect();
+  return {x:(a.clientX+b.clientX)/2-box.left-box.width/2,y:(a.clientY+b.clientY)/2-box.top-box.height/2,
+          span:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+}
+main.onpointerdown = e => {
+  if (e.target.closest("button") || pointers.size >= 2) return;
+  main.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,e);
+};
+main.onpointermove = e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = gesture();
+  pointers.set(e.pointerId,e);
+  const now = gesture();
+  cx -= (now.x-prev.x)/scale();
+  cy -= (now.y-prev.y)/scale();
+  zoomAt(now.span/prev.span,now.x,now.y);
+};
+main.onlostpointercapture = main.onpointercancel = main.onpointerup = e => pointers.delete(e.pointerId);
+window.addEventListener("hashchange",focusPlace);
+new ResizeObserver(fit).observe(main);
+fit();
+focusPlace();
+</script>
+</html>

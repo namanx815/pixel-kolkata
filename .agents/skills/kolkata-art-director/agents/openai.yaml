@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Pixel Art Director"
+  short_description: "Keep Kolkata pixel art consistent across zoom levels"
+  default_prompt: "Use $kolkata-art-director to compare the Eden Gardens sprite with its footprint in AI Art and Base Map views."

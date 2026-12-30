@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Kolkata Cultural Historian"
+  short_description: "Verify local history and write English and Bengali notes"
+  default_prompt: "Use $kolkata-historian to check the English and Bengali notes for Writers’ Building against reliable historical sources."

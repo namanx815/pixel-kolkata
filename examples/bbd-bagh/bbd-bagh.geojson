@@ -1,0 +1,1703 @@
+{
+  "type": "FeatureCollection",
+  "bbox": [
+    88.3469389,
+    22.5701799,
+    88.3511534,
+    22.5747274
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/52097620",
+      "properties": {
+        "osm_id": "way/52097620",
+        "source_url": "https://www.openstreetmap.org/way/52097620",
+        "evidence_ids": [
+          "osm:way/52097620"
+        ],
+        "osm_tags": {
+          "name": "Lal Dighi",
+          "name:bn": "লালদীঘি",
+          "name:en": "Lal Dighi",
+          "natural": "water",
+          "water": "reservoir",
+          "wikidata": "Q6480048",
+          "wikimedia_commons": "Category:Lal Dighi, Kolkata",
+          "wikipedia": "en:Lal Dighi"
+        },
+        "feature_type": "water"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3481539,
+              22.5716256
+            ],
+            [
+              88.3497418,
+              22.5712293
+            ],
+            [
+              88.3500636,
+              22.5722795
+            ],
+            [
+              88.3485401,
+              22.5726757
+            ],
+            [
+              88.3481539,
+              22.5716256
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/205090786",
+      "properties": {
+        "osm_id": "way/205090786",
+        "source_url": "https://www.openstreetmap.org/way/205090786",
+        "evidence_ids": [
+          "osm:way/205090786"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3484428,
+              22.5713853
+            ],
+            [
+              88.348323,
+              22.5710667
+            ],
+            [
+              88.3491502,
+              22.5708085
+            ],
+            [
+              88.3492788,
+              22.5712068
+            ],
+            [
+              88.348601,
+              22.5714099
+            ],
+            [
+              88.3485757,
+              22.5713427
+            ],
+            [
+              88.3484428,
+              22.5713853
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469612",
+      "properties": {
+        "osm_id": "way/359469612",
+        "source_url": "https://www.openstreetmap.org/way/359469612",
+        "evidence_ids": [
+          "osm:way/359469612"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3500514,
+              22.5740681
+            ],
+            [
+              88.3500682,
+              22.5741272
+            ],
+            [
+              88.3501212,
+              22.5741144
+            ],
+            [
+              88.3502062,
+              22.5744143
+            ],
+            [
+              88.3502812,
+              22.5743962
+            ],
+            [
+              88.350274,
+              22.5743706
+            ],
+            [
+              88.3504313,
+              22.5743326
+            ],
+            [
+              88.3504386,
+              22.5743581
+            ],
+            [
+              88.3505143,
+              22.5743398
+            ],
+            [
+              88.3504267,
+              22.5740306
+            ],
+            [
+              88.3504545,
+              22.5740239
+            ],
+            [
+              88.3504403,
+              22.5739741
+            ],
+            [
+              88.3500514,
+              22.5740681
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469613",
+      "properties": {
+        "osm_id": "way/359469613",
+        "source_url": "https://www.openstreetmap.org/way/359469613",
+        "evidence_ids": [
+          "osm:way/359469613"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3469389,
+              22.5729901
+            ],
+            [
+              88.3470866,
+              22.5732106
+            ],
+            [
+              88.3471998,
+              22.573172
+            ],
+            [
+              88.3472678,
+              22.5732231
+            ],
+            [
+              88.3474835,
+              22.5731036
+            ],
+            [
+              88.3475058,
+              22.5731666
+            ],
+            [
+              88.3473833,
+              22.5732064
+            ],
+            [
+              88.3473966,
+              22.5732538
+            ],
+            [
+              88.3474342,
+              22.5734097
+            ],
+            [
+              88.3479909,
+              22.5732452
+            ],
+            [
+              88.347852,
+              22.5727865
+            ],
+            [
+              88.3478033,
+              22.5727046
+            ],
+            [
+              88.3477407,
+              22.5726323
+            ],
+            [
+              88.3477108,
+              22.5725901
+            ],
+            [
+              88.3476513,
+              22.5725563
+            ],
+            [
+              88.3474185,
+              22.5726636
+            ],
+            [
+              88.3474469,
+              22.5727085
+            ],
+            [
+              88.3470722,
+              22.572911
+            ],
+            [
+              88.3470438,
+              22.5728661
+            ],
+            [
+              88.3469648,
+              22.5729088
+            ],
+            [
+              88.3469979,
+              22.5729582
+            ],
+            [
+              88.3469389,
+              22.5729901
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469632",
+      "properties": {
+        "osm_id": "way/359469632",
+        "source_url": "https://www.openstreetmap.org/way/359469632",
+        "evidence_ids": [
+          "osm:way/359469632"
+        ],
+        "osm_tags": {
+          "building": "yes",
+          "name": "Collectorate Building"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3474395,
+              22.5734809
+            ],
+            [
+              88.3475759,
+              22.5738819
+            ],
+            [
+              88.348121,
+              22.5737238
+            ],
+            [
+              88.3479847,
+              22.5733228
+            ],
+            [
+              88.3474395,
+              22.5734809
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469703",
+      "properties": {
+        "osm_id": "way/359469703",
+        "source_url": "https://www.openstreetmap.org/way/359469703",
+        "evidence_ids": [
+          "osm:way/359469703"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3495565,
+              22.5744876
+            ],
+            [
+              88.3497699,
+              22.5744335
+            ],
+            [
+              88.3496767,
+              22.5741203
+            ],
+            [
+              88.3494633,
+              22.5741744
+            ],
+            [
+              88.3495565,
+              22.5744876
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469718",
+      "properties": {
+        "osm_id": "way/359469718",
+        "source_url": "https://www.openstreetmap.org/way/359469718",
+        "evidence_ids": [
+          "osm:way/359469718"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3495248,
+              22.5745346
+            ],
+            [
+              88.349426,
+              22.5741761
+            ],
+            [
+              88.3492231,
+              22.5742238
+            ],
+            [
+              88.3493219,
+              22.5745823
+            ],
+            [
+              88.3495248,
+              22.5745346
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469732",
+      "properties": {
+        "osm_id": "way/359469732",
+        "source_url": "https://www.openstreetmap.org/way/359469732",
+        "evidence_ids": [
+          "osm:way/359469732"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3488109,
+              22.5747274
+            ],
+            [
+              88.3492924,
+              22.574604
+            ],
+            [
+              88.3491814,
+              22.5742345
+            ],
+            [
+              88.3486999,
+              22.5743579
+            ],
+            [
+              88.3488109,
+              22.5747274
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469747",
+      "properties": {
+        "osm_id": "way/359469747",
+        "source_url": "https://www.openstreetmap.org/way/359469747",
+        "evidence_ids": [
+          "osm:way/359469747"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3507311,
+              22.5743496
+            ],
+            [
+              88.3506169,
+              22.5739134
+            ],
+            [
+              88.3505731,
+              22.5739009
+            ],
+            [
+              88.3504416,
+              22.5739281
+            ],
+            [
+              88.3505621,
+              22.5743874
+            ],
+            [
+              88.3507311,
+              22.5743496
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469748",
+      "properties": {
+        "osm_id": "way/359469748",
+        "source_url": "https://www.openstreetmap.org/way/359469748",
+        "evidence_ids": [
+          "osm:way/359469748"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3511002,
+              22.5742186
+            ],
+            [
+              88.3509949,
+              22.5739151
+            ],
+            [
+              88.3508198,
+              22.5738161
+            ],
+            [
+              88.3506647,
+              22.5738486
+            ],
+            [
+              88.3507926,
+              22.5742983
+            ],
+            [
+              88.3511002,
+              22.5742186
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469765",
+      "properties": {
+        "osm_id": "way/359469765",
+        "source_url": "https://www.openstreetmap.org/way/359469765",
+        "evidence_ids": [
+          "osm:way/359469765"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3498828,
+              22.5743668
+            ],
+            [
+              88.3501098,
+              22.5743162
+            ],
+            [
+              88.350034,
+              22.5740303
+            ],
+            [
+              88.3498804,
+              22.5740607
+            ],
+            [
+              88.3498428,
+              22.5740716
+            ],
+            [
+              88.3498202,
+              22.5741175
+            ],
+            [
+              88.3498828,
+              22.5743668
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/359469797",
+      "properties": {
+        "osm_id": "way/359469797",
+        "source_url": "https://www.openstreetmap.org/way/359469797",
+        "evidence_ids": [
+          "osm:way/359469797"
+        ],
+        "osm_tags": {
+          "building": "yes",
+          "name": "Reserve Bank Of India"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3474165,
+              22.5744602
+            ],
+            [
+              88.348306,
+              22.5742404
+            ],
+            [
+              88.3481513,
+              22.5737877
+            ],
+            [
+              88.3475292,
+              22.5739842
+            ],
+            [
+              88.3473918,
+              22.5736225
+            ],
+            [
+              88.3471894,
+              22.5736768
+            ],
+            [
+              88.3472846,
+              22.574095
+            ],
+            [
+              88.3474165,
+              22.5744602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227867",
+      "properties": {
+        "osm_id": "way/360227867",
+        "source_url": "https://www.openstreetmap.org/way/360227867",
+        "evidence_ids": [
+          "osm:way/360227867"
+        ],
+        "osm_tags": {
+          "building": "yes",
+          "name": "Hongkong House"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3474868,
+              22.5709979
+            ],
+            [
+              88.3480242,
+              22.5708378
+            ],
+            [
+              88.347904,
+              22.5704938
+            ],
+            [
+              88.3478087,
+              22.5705222
+            ],
+            [
+              88.3478202,
+              22.5705549
+            ],
+            [
+              88.3477258,
+              22.570583
+            ],
+            [
+              88.3477102,
+              22.5705383
+            ],
+            [
+              88.3475294,
+              22.5705922
+            ],
+            [
+              88.3475433,
+              22.5706322
+            ],
+            [
+              88.3473765,
+              22.5706819
+            ],
+            [
+              88.3474868,
+              22.5709979
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227899",
+      "properties": {
+        "osm_id": "way/360227899",
+        "source_url": "https://www.openstreetmap.org/way/360227899",
+        "evidence_ids": [
+          "osm:way/360227899"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3508587,
+              22.5718562
+            ],
+            [
+              88.3507852,
+              22.5716366
+            ],
+            [
+              88.3505853,
+              22.5716936
+            ],
+            [
+              88.3506588,
+              22.5719133
+            ],
+            [
+              88.3508587,
+              22.5718562
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227923",
+      "properties": {
+        "osm_id": "way/360227923",
+        "source_url": "https://www.openstreetmap.org/way/360227923",
+        "evidence_ids": [
+          "osm:way/360227923"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3483197,
+              22.5705703
+            ],
+            [
+              88.3483634,
+              22.5706819
+            ],
+            [
+              88.348554,
+              22.5706183
+            ],
+            [
+              88.3485103,
+              22.5705067
+            ],
+            [
+              88.3483197,
+              22.5705703
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227925",
+      "properties": {
+        "osm_id": "way/360227925",
+        "source_url": "https://www.openstreetmap.org/way/360227925",
+        "evidence_ids": [
+          "osm:way/360227925"
+        ],
+        "osm_tags": {
+          "building": "yes",
+          "name": "Paschim Banga Khadi O Shilpo Porisod"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3508928,
+              22.5726172
+            ],
+            [
+              88.3511534,
+              22.5725451
+            ],
+            [
+              88.3510471,
+              22.5722176
+            ],
+            [
+              88.3507866,
+              22.5722897
+            ],
+            [
+              88.3508928,
+              22.5726172
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227945",
+      "properties": {
+        "osm_id": "way/360227945",
+        "source_url": "https://www.openstreetmap.org/way/360227945",
+        "evidence_ids": [
+          "osm:way/360227945"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3483407,
+              22.5707634
+            ],
+            [
+              88.3482492,
+              22.5705108
+            ],
+            [
+              88.3480255,
+              22.5705799
+            ],
+            [
+              88.348117,
+              22.5708325
+            ],
+            [
+              88.3483407,
+              22.5707634
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360227964",
+      "properties": {
+        "osm_id": "way/360227964",
+        "source_url": "https://www.openstreetmap.org/way/360227964",
+        "evidence_ids": [
+          "osm:way/360227964"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3503581,
+              22.5710932
+            ],
+            [
+              88.350536,
+              22.5715996
+            ],
+            [
+              88.3509414,
+              22.5714688
+            ],
+            [
+              88.3508678,
+              22.5709406
+            ],
+            [
+              88.3503581,
+              22.5710932
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360228035",
+      "properties": {
+        "osm_id": "way/360228035",
+        "source_url": "https://www.openstreetmap.org/way/360228035",
+        "evidence_ids": [
+          "osm:way/360228035"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3510037,
+              22.5718217
+            ],
+            [
+              88.3509673,
+              22.5715009
+            ],
+            [
+              88.3509171,
+              22.5715493
+            ],
+            [
+              88.3508089,
+              22.5716427
+            ],
+            [
+              88.3508798,
+              22.5718546
+            ],
+            [
+              88.3510037,
+              22.5718217
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360228043",
+      "properties": {
+        "osm_id": "way/360228043",
+        "source_url": "https://www.openstreetmap.org/way/360228043",
+        "evidence_ids": [
+          "osm:way/360228043"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3507753,
+              22.5722736
+            ],
+            [
+              88.3510528,
+              22.5722046
+            ],
+            [
+              88.3510067,
+              22.5718411
+            ],
+            [
+              88.3508494,
+              22.5718853
+            ],
+            [
+              88.3508603,
+              22.5719185
+            ],
+            [
+              88.3506654,
+              22.5719733
+            ],
+            [
+              88.3507753,
+              22.5722736
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360228052",
+      "properties": {
+        "osm_id": "way/360228052",
+        "source_url": "https://www.openstreetmap.org/way/360228052",
+        "evidence_ids": [
+          "osm:way/360228052"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3502836,
+              22.5708696
+            ],
+            [
+              88.350905,
+              22.5706531
+            ],
+            [
+              88.3508783,
+              22.5704013
+            ],
+            [
+              88.3508227,
+              22.5702227
+            ],
+            [
+              88.3507945,
+              22.5701799
+            ],
+            [
+              88.3501064,
+              22.5703681
+            ],
+            [
+              88.3502836,
+              22.5708696
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360234442",
+      "properties": {
+        "osm_id": "way/360234442",
+        "source_url": "https://www.openstreetmap.org/way/360234442",
+        "evidence_ids": [
+          "osm:way/360234442"
+        ],
+        "osm_tags": {
+          "building": "commercial",
+          "building:colour": "#ba3b3b",
+          "name": "Royal Insurance Building"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3472463,
+              22.5725697
+            ],
+            [
+              88.3477052,
+              22.5723116
+            ],
+            [
+              88.3475568,
+              22.5718272
+            ],
+            [
+              88.3474608,
+              22.5718613
+            ],
+            [
+              88.3474706,
+              22.5719122
+            ],
+            [
+              88.3474106,
+              22.5719277
+            ],
+            [
+              88.3473665,
+              22.5719972
+            ],
+            [
+              88.3474875,
+              22.5723703
+            ],
+            [
+              88.3473651,
+              22.5724354
+            ],
+            [
+              88.3472927,
+              22.5723198
+            ],
+            [
+              88.3471257,
+              22.5723802
+            ],
+            [
+              88.3472463,
+              22.5725697
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360234447",
+      "properties": {
+        "osm_id": "way/360234447",
+        "source_url": "https://www.openstreetmap.org/way/360234447",
+        "evidence_ids": [
+          "osm:way/360234447"
+        ],
+        "osm_tags": {
+          "building": "yes",
+          "name": "Bank of Maharastra Zonal Office"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3475399,
+              22.5718119
+            ],
+            [
+              88.3474411,
+              22.5714611
+            ],
+            [
+              88.3471578,
+              22.5715291
+            ],
+            [
+              88.3472566,
+              22.5718799
+            ],
+            [
+              88.3475399,
+              22.5718119
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/363681621",
+      "properties": {
+        "osm_id": "way/363681621",
+        "source_url": "https://www.openstreetmap.org/way/363681621",
+        "evidence_ids": [
+          "osm:way/363681621"
+        ],
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "building": "church",
+          "denomination": "protestant",
+          "name": "Saint Andrew's Protestant Church",
+          "name:en": "Saint Andrew's Protestant Church",
+          "religion": "christian",
+          "wikidata": "Q22343101"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3509388,
+              22.5733782
+            ],
+            [
+              88.3510604,
+              22.5733408
+            ],
+            [
+              88.3510371,
+              22.5732762
+            ],
+            [
+              88.351079,
+              22.5732633
+            ],
+            [
+              88.3509469,
+              22.5728975
+            ],
+            [
+              88.3509112,
+              22.5729085
+            ],
+            [
+              88.350896,
+              22.5728662
+            ],
+            [
+              88.3507634,
+              22.572907
+            ],
+            [
+              88.350779,
+              22.5729501
+            ],
+            [
+              88.3507342,
+              22.5729639
+            ],
+            [
+              88.3508629,
+              22.5733204
+            ],
+            [
+              88.3509124,
+              22.5733052
+            ],
+            [
+              88.3509388,
+              22.5733782
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/363681624",
+      "properties": {
+        "osm_id": "way/363681624",
+        "source_url": "https://www.openstreetmap.org/way/363681624",
+        "evidence_ids": [
+          "osm:way/363681624"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3488256,
+              22.5740479
+            ],
+            [
+              88.348988,
+              22.5740006
+            ],
+            [
+              88.3489406,
+              22.573862
+            ],
+            [
+              88.3487783,
+              22.5739092
+            ],
+            [
+              88.3488256,
+              22.5740479
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/363681626",
+      "properties": {
+        "osm_id": "way/363681626",
+        "source_url": "https://www.openstreetmap.org/way/363681626",
+        "evidence_ids": [
+          "osm:way/363681626"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3497939,
+              22.5738238
+            ],
+            [
+              88.3499916,
+              22.573757
+            ],
+            [
+              88.3498814,
+              22.5734792
+            ],
+            [
+              88.3496838,
+              22.573546
+            ],
+            [
+              88.3497939,
+              22.5738238
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/363681645",
+      "properties": {
+        "osm_id": "way/363681645",
+        "source_url": "https://www.openstreetmap.org/way/363681645",
+        "evidence_ids": [
+          "osm:way/363681645"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3493094,
+              22.5739438
+            ],
+            [
+              88.3495029,
+              22.5738816
+            ],
+            [
+              88.349412,
+              22.5736404
+            ],
+            [
+              88.3492184,
+              22.5737026
+            ],
+            [
+              88.3493094,
+              22.5739438
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/363681653",
+      "properties": {
+        "osm_id": "way/363681653",
+        "source_url": "https://www.openstreetmap.org/way/363681653",
+        "evidence_ids": [
+          "osm:way/363681653"
+        ],
+        "osm_tags": {
+          "building": "yes"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3502975,
+              22.5737037
+            ],
+            [
+              88.3504374,
+              22.5736565
+            ],
+            [
+              88.3504413,
+              22.5734893
+            ],
+            [
+              88.3503832,
+              22.5733426
+            ],
+            [
+              88.3501815,
+              22.5734107
+            ],
+            [
+              88.3502975,
+              22.5737037
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "relation/5408972",
+      "properties": {
+        "osm_id": "relation/5408972",
+        "source_url": "https://www.openstreetmap.org/relation/5408972",
+        "evidence_ids": [
+          "osm:relation/5408972"
+        ],
+        "osm_tags": {
+          "addr:city": "Kolkata",
+          "addr:street": "BBD Bag North",
+          "alt_name": "Mahakaran",
+          "alt_name:bn": "রাইটার্স বিল্ডিং",
+          "alt_name:en": "Mahakaran",
+          "building": "yes",
+          "government": "administrative",
+          "name": "Writers' Building",
+          "name:bn": "মহাকরণ",
+          "name:en": "Writers' Building",
+          "office": "government",
+          "type": "multipolygon",
+          "wikidata": "Q985758",
+          "wikipedia": "en:Writers' Building"
+        },
+        "feature_type": "building",
+        "scene_height_m": 12,
+        "height_basis": "estimate",
+        "height_note": "Uniform visualization assumption; source height and floor count are missing."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.3485636,
+              22.5737514
+            ],
+            [
+              88.3505786,
+              22.5730324
+            ],
+            [
+              88.3507288,
+              22.573389
+            ],
+            [
+              88.3507137,
+              22.5737678
+            ],
+            [
+              88.3486929,
+              22.574226
+            ],
+            [
+              88.3485636,
+              22.5737514
+            ]
+          ],
+          [
+            [
+              88.3488033,
+              22.5741035
+            ],
+            [
+              88.3490385,
+              22.574038
+            ],
+            [
+              88.3489412,
+              22.5737403
+            ],
+            [
+              88.3487774,
+              22.573786
+            ],
+            [
+              88.3487287,
+              22.5738751
+            ],
+            [
+              88.3488033,
+              22.5741035
+            ]
+          ],
+          [
+            [
+              88.3492879,
+              22.5739813
+            ],
+            [
+              88.3495492,
+              22.5739005
+            ],
+            [
+              88.3494344,
+              22.5735842
+            ],
+            [
+              88.3491731,
+              22.573665
+            ],
+            [
+              88.3492879,
+              22.5739813
+            ]
+          ],
+          [
+            [
+              88.3497567,
+              22.5738868
+            ],
+            [
+              88.3500623,
+              22.5737857
+            ],
+            [
+              88.349916,
+              22.5734087
+            ],
+            [
+              88.3496104,
+              22.5735098
+            ],
+            [
+              88.3497567,
+              22.5738868
+            ]
+          ],
+          [
+            [
+              88.3501088,
+              22.5733451
+            ],
+            [
+              88.3502746,
+              22.5737541
+            ],
+            [
+              88.3504569,
+              22.5736956
+            ],
+            [
+              88.3504764,
+              22.5734574
+            ],
+            [
+              88.3503913,
+              22.5732475
+            ],
+            [
+              88.3501088,
+              22.5733451
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "source": {
+    "url": "https://overpass-api.de/api/interpreter",
+    "attribution": "© OpenStreetMap contributors",
+    "licence": "https://www.openstreetmap.org/copyright",
+    "snapshot_utc": "2026-12-29T10:23:38Z",
+    "raw_sha256": "e66a481bf9b97189f120014c1c0f37a1512f2e315fb2f1af2e952adca486cb67"
+  },
+  "query_bbox": [
+    88.34745,
+    22.57065,
+    88.35105,
+    22.57425
+  ]
+}

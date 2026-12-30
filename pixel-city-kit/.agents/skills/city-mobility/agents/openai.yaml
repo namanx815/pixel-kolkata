@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Traffic & Transport Engineer"
+  short_description: "Place vehicles on valid routes and resolve crossing depth"
+  default_prompt: "Use $city-mobility to place vehicles on valid routes and resolve crossing depth for this project."

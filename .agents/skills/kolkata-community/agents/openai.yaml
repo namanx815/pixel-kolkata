@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Community & Backend Engineer"
+  short_description: "Protect guest memories, reports and visitor data"
+  default_prompt: "Use $kolkata-community to verify that two guest browsers can read a memory while only its author can remove it in a local test database."

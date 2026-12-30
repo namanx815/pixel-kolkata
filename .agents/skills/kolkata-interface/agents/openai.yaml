@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · UI/UX Designer"
+  short_description: "Design accessible mobile and bilingual map controls"
+  default_prompt: "Use $kolkata-interface to check whether the Bengali landmark card or weather pill blocks the map on small phones."

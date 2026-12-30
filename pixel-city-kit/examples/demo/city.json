@@ -1,0 +1,20 @@
+{
+  "name": "Paper Quay",
+  "region": "Fictional district",
+  "scope": "Synthetic map for offline testing only",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "timeZone": "Etc/UTC",
+  "sources": [
+    {
+      "id": "demo",
+      "label": "Invented test geometry",
+      "url": "demo:paper-quay",
+      "license": "Synthetic fixture",
+      "attribution": "Pixel City Kit · fictional example",
+      "date": "2026-12-29"
+    }
+  ]
+}

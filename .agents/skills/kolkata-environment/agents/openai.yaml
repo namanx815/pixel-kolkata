@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Environment & Shader Engineer"
+  short_description: "Tune weather, water, PBR lighting and color grading"
+  default_prompt: "Use $kolkata-environment to check the Victoria Memorial night lighting, water highlights and bloom on a mobile viewport."

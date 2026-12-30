@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel City · Map Engine & Performance Engineer"
+  short_description: "Build deep zoom, stable fly-to and efficient map tiles"
+  default_prompt: "Use $city-render-engine to build deep zoom, stable fly-to and efficient map tiles for this project."

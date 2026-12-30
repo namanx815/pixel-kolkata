@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Procedural 3D Architect"
+  short_description: "Build Blender landmarks from verified footprints"
+  default_prompt: "Use $kolkata-3d-architect to review the Victoria Memorial dome proportions and propose a lighter mesh for distant views."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Quality Assurance Agent"
+  short_description: "Test map regressions, guest flows and rendering quality"
+  default_prompt: "Use $kolkata-qa to run a read-only release check and rank any reproducible problems by impact."

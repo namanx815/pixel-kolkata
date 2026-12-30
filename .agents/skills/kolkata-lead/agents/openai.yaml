@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Project Lead"
+  short_description: "Coordinate Pixel Kolkata specialists and integrate their work"
+  default_prompt: "Use $kolkata-lead to coordinate a map accuracy review of Biswa Bangla Gate with the geography, mobility and QA specialists."

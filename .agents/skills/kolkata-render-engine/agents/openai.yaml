@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kolkata · Map Engine & Performance Engineer"
+  short_description: "Profile map tiles, deep zoom and camera movement"
+  default_prompt: "Use $kolkata-render-engine to profile a cold jump from Victoria Memorial to Howrah Bridge and measure warm panning separately."

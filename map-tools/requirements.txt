@@ -1,0 +1,6 @@
+# Optional map compilation, geometry validation and browser QA.
+# The static client and check_project.py do not require these packages.
+osmium>=4.0,<5
+Pillow>=10,<13
+shapely>=2.0,<3
+playwright>=1.45,<2
