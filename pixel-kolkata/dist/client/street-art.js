@@ -1,4 +1,3 @@
-import {streetData} from './elevated.js';
 import {crossings} from './crossings.js';
 
 const awnings=['#ae4736','#2a6783','#308573','#d48128','#9c4752','#30798c'];
@@ -14,7 +13,7 @@ function poly(c,pts,color,edge='#453941',w=.15){
 }
 function patch(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function oval(c,x,y,a,b,color){c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=color;c.fill()}
-function person(c,x,y,seed,size=1){
+export function person(c,x,y,seed,size=1){
   c.save();c.translate(x,y);c.scale(size,size);
   oval(c,.45,.1,.92,.31,'#34243563');
   patch(c,-.31,-1.02,.26,1.09,'#32303e');patch(c,.1,-1.02,.26,1.12,'#363041');
@@ -34,60 +33,43 @@ function bike(c,x,y,seed){
   patch(c,-.9,-1.29,1.44,.6,awnings[seed%6]);patch(c,-.8,-1.43,.96,.26,pipe);
   patch(c,.42,-1.65,.44,.35,'#ffdd86');c.restore();
 }
-function stall(c,x,y,seed){
-  c.save();c.translate(x,y);
-  const color=awnings[seed%6];
-  poly(c,[-2,0,1.4,.45,3.5,-.3,.2,-1.5],'#372b3e64',null);
-  patch(c,-1.95,-1.42,3.8,1.49,'#53352c');
-  patch(c,-1.77,-1.18,3.45,.87,'#c69556');
-  for(const i of [-1.68,1.59]){
-    patch(c,i,-3.91,.16,3.6,'#342d37');oval(c,i,-.05,.38,.42,'#2a2731');
-  }
-  for(let j=0;j<10;j++)patch(c,-1.68+(j%5)*.68,-1.52-(j>4?.39:0),.52,.45,['#e6612c','#6d9e35','#eabe36'][j%3]);
-  poly(c,[-2.66,-3.66,-.9,-4.65,2.45,-4.15,1.27,-3.15],color);
-  for(let j=0;j<4;j++)ln(c,-.65+j*.87,-4.55+j*.115,-2.31+j*.98,-3.59+j*.127,'#ffeab1',.31);
-  ln(c,-2.64,-3.54,1.25,-3,'#623936',.26);
-  person(c,2.05,.16,seed+1);c.restore();
-}
-
-// Facade coordinates are measured along a real visible edge. No business
-// names or addresses are inferred from the decorative storefronts.
+// One sign per verified building association. Never infer a trade from a seed.
 export function frontage(c,face,o,s,main,mapped){
   let {x,y,endX:a,endY:b}=face;
   if(a<x){[a,x]=[x,a];[b,y]=[y,b]}
   const w=a-x,h=o.lift,seed=o.seed;
   if(w<2.4||s<.93)return;
   c.save();c.transform(1,(b-y)/w,0,1,x,y);
-  const shops=main && h>=3.2 && w>4.6 && (mapped || (seed%5===0 && w<41));
-  if(shops){
-    const n=Math.min(5,Math.max(1,Math.floor(w/6.8))),span=(w-.4)/n;
-    for(let j=0;j<n;j++){
-      const x=.2+j*span,col=awnings[(seed+j*11)%6],shut=(seed+j)%7===1;
-      patch(c,x,-3.3,span-.25,3.3,'#392f39');
-      if(shut){
-        patch(c,x+.18,-2.46,span-.6,2.41,'#868585');
-        for(let i=0;i<7;i++)patch(c,x+.21,-2.32+i*.33,span-.67,.11,'#4a4750');
-      }else{
-        patch(c,x+.23,-2.42,span-.68,2.28,'#243240');
-        for(let i=0;i<5;i++)for(let k=0;k<2;k++){
-          patch(c,x+.48+i*(span-1)/5,-1.93+k*.86,(span-1)*.15,.58,cloth[(seed+i+k+j)%6]);
-        }
-        patch(c,x+.16,-.95,span*.51,.92,'#9c6846');
-      }
-      patch(c,x+.07,-3.85,span-.39,1.16,col);
-      patch(c,x+.1,-3.84,span-.46,.13,'#ffebbb');
-      if(s>2){
-        c.font='bold .94px sans-serif';c.textAlign='center';c.fillStyle='#fff0c6';
-        const word=mapped?.[1]==='pharmacy'?'PHARMACY':mapped?.[1]==='confectionery'?'মিষ্টি':['চা','STORES','মিষ্টি','BAZAR','TEA','বাজার'][(seed+j)%6];
-        c.fillText(word,x+(span-.2)*.5,-2.92,span-.6);
-      }
-      if(!shut){
-        poly(c,[x,-2.66,x+span-.3,-2.66,x+span-.02,-1.81,x-.2,-1.81],col);
-        for(let k=0;k<8;k+=2)patch(c,x-.05+k*span/8,-2.5,span/9,.65,'#ffedbc');
-        patch(c,x-.17,-1.85,span+.09,.18,'#433640');
-        if(s>1.5 && (seed+j)%2===0)person(c,x+span*.69,.23,seed+j,.79);
-      }
+  if(main&&mapped&&h>=3.2&&w>4.6){
+    const [,kind,name,bn]=mapped;
+    const food=['cafe','tea','restaurant','fast_food','bakery','confectionery'].includes(kind);
+    const span=Math.min(w-.4,Math.max(5,Math.min(15,(name||bn).length*.59+1.7)));
+    c.save();c.translate((w-span)/2,0);
+    const col=kind==='pharmacy'?'#167964':food?'#a93829':'#265172';
+    patch(c,0,-3.2,span,3.2,'#372d31');
+    patch(c,.22,-2.25,span-.44,2.24,'#274054');
+    patch(c,.37,-2.13,span*.27,1.7,'#7395a0');
+    patch(c,span*.34,-2.21,.19,2.12,'#e0bd83');
+    if(food){
+      patch(c,span*.5,-.99,span*.48,.96,'#bb7943');
+      patch(c,span*.45,-1.16,span*.56,.19,'#ffe3ac');
+      for(let j=0;j<4;j++)patch(c,span*(.55+j*.1),-1.51,.24,.35,j%2?'#fbd483':'#fff1da');
+    }else if(kind==='pharmacy'){
+      patch(c,.6,-1.4,1.12,.31,'#fbfae9');patch(c,1.01,-1.81,.31,1.12,'#fbfae9');
     }
+    const signHeight=Math.min(3.75,h);
+    patch(c,-.05,-signHeight,span+.1,1.28,col);
+    patch(c,-.05,-signHeight,span+.1,.12,'#ffe2b2');
+    const word=name||bn;
+    if(word&&s>=2){
+      c.save();c.scale(.05,.05);c.font='bold 18px sans-serif';c.textAlign='center';c.fillStyle='#fff6de';
+      c.fillText(word,span*10,(-signHeight+.98)*20,(span-.5)*20);c.restore();
+    }
+    if(food){
+      poly(c,[-.11,-2.43,span,-2.43,span+.24,-1.94,-.27,-1.94],col);
+      for(let q=0;q<9;q+=2)patch(c,q*span/9,-2.38,span/9,.4,'#ffe8b8');
+    }
+    c.restore();
   }else{
     if(main && w>4.4){
       const a=.28+((seed%4)+1)*.11*(w-2.4);
@@ -177,11 +159,6 @@ export function streetside(c,area,objects,ground,hash,roads,layers){
   function add(x,y,draw){
     if(x>=l&&x<=r&&y>=t&&y<=b&&clear(x,y))objects.push({depth:y,draw});
   }
-  for(const [id,,x,y] of streetData.shops){
-    const u=(x+y)*Math.SQRT1_2,v=(y-x)*Math.SQRT1_2/2,seed=Number(id.slice(1));
-    if(u<l||u>r||v<t||v>b||!clear(u+2,v)||!clear(u-2,v))continue;
-    add(u,v,()=>stall(c,u,v,seed));
-  }
   for(const [kind,width] of roads)for(const f of layers[kind]){
     if(crossings.roads[f.id]||f.id==='w325369042')continue;
     const p=f.pts,seed=Number(f.id.slice(1));
@@ -195,24 +172,8 @@ export function streetside(c,area,objects,ground,hash,roads,layers){
         const side=h%2?1:-1;
         const [u,v]=at(j,side*(width*.5+3+hash(seed,h)*2));
         if(u<l||u>r||v<t||v>b||!clear(u,v))continue;
-        if(h%8===0 && clear(u+2,v)&&clear(u-2,v))add(u,v,()=>stall(c,u,v,h));
-        else if(h%4===1)add(u,v,()=>bike(c,u,v,h));
+        if(h%4===1)add(u,v,()=>bike(c,u,v,h));
         else add(u,v,()=>{person(c,u,v,h);if(h%3===0)person(c,u+.94,v-.76,h+1,.9)});
-      }
-      if(kind==='path'||len<27||seed%3===0)continue;
-      for(let j=3;j+23<len;j+=23){
-        const [u,v]=at(j,width*.5+2.94),[a,b]=at(j+23,width*.5+2.94);
-        if(!clear(u,v)||!clear(a,b))continue;
-        objects.push({depth:(v+b)/2,draw:()=>{
-          for(const [x,y] of [[u,v],[a,b]]){
-            ln(c,x,y,x,y-7.7,'#3b3940',.54);ln(c,x+.11,y,x+.11,y-7.7,'#9b8c74',.22);
-            ln(c,x-1.2,y-7.2,x+1.2,y-7.2,'#443943',.34);
-          }
-          for(const off of [-.91,0,.91]){
-            c.beginPath();c.moveTo(u+off,v-7.18);c.quadraticCurveTo((u+a)/2+off,(v+b)/2-4.38,a+off,b-7.18);
-            c.lineWidth=.115;c.strokeStyle='#39343d';c.stroke();
-          }
-        }});
       }
     }
   }

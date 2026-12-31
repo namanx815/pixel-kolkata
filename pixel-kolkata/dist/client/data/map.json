@@ -155,7 +155,7 @@
     "5_5.dat",
     "wide.dat"
   ],
-  "places.geojson": "21 featured map focus points and source links. English and Bengali display names are editorial.",
+  "places.geojson": "23 featured map focus points and source links. English and Bengali display names are editorial.",
   "search.dat": "[name, category, x, y, OSM ID, Bengali name, alternative name]. One representative feature per name and category. Street focus points are indicative.",
   "courtyards.json": "Interior rings by OSM relation identifier, flat x and y pairs.",
   "metro.dat": "Source tracks and station candidates. Includes non-passenger infrastructure. Retained for reproducibility.",
@@ -196,8 +196,8 @@
     "verifiability": "3 · stable OSM IDs and extract hash"
   },
   "landmark_review": {
-    "outline_or_way": 16,
-    "matching_place_index": 5,
+    "outline_or_way": 23,
+    "matching_place_index": 7,
     "scope": "Comparison against the local extract. Building checks use the overall outline, including courtyards. Street and area pins indicate a focus within the feature. Decorative models approximate actual geometry.",
     "changes": [
       "Eden Gardens now uses the outer stands",

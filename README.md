@@ -6,6 +6,8 @@ Explore Kolkata in an isometric map with Bengali and English labels. Follow a tr
 
 [Explore the live map](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/) · [Bengal Chemical Metro](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#22.580193,88.401433,3.3000,n7976140066,metro) · [Maa Flyover](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#22.540450,88.381935,2.8000,w549861282)
 
+Try [Lake Town Clock Tower](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#lake-town-clock-tower), [The 42](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#the-42), [Kole Market](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#kole-market) and [Eco Park’s Rose Garden](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#rose-garden). The clock shows Kolkata time. Buildings, planting and market scenes are illustrations. The [design references](pixel-kolkata/dist/client/data/design-sources.json) describe their sources and limitations.
+
 ## Try the map locally
 
 Run the following commands with Python 3.11 or newer.
@@ -26,7 +28,9 @@ Open [the local map](http://127.0.0.1:8794/) in a modern browser. Press **M** fo
 | --- | --- |
 | [pixel-kolkata/dist/client](pixel-kolkata/dist/client/) | Editable HTML, CSS and JavaScript, map workers, compressed data, previews and models |
 | [pixel-kolkata/viewer.js](pixel-kolkata/viewer.js) | Three.js source for the interactive 3D viewer |
-| [pixel-kolkata/dist/server](pixel-kolkata/dist/server/) | Worker API for weather, visits, memories, feedback and traffic |
+| [pixel-kolkata/deep-zoom.js](pixel-kolkata/deep-zoom.js) | OpenSeadragon integration for tile selection and navigation |
+| [pixel-kolkata/worker](pixel-kolkata/worker/) | Worker source for public sharing, moderation and the API |
+| [pixel-kolkata/dist/server](pixel-kolkata/dist/server/) | Compiled Worker API for weather, visits, memories, feedback and traffic |
 | [pixel-kolkata/drizzle](pixel-kolkata/drizzle/) | Database migrations without visitor or community records |
 | [map-tools](map-tools/) | Data extraction, route tracing, bridge geometry, Blender generation and validation |
 | [examples/bbd-bagh](examples/bbd-bagh/) | Early neighbourhood study with source geometry and quality notes |

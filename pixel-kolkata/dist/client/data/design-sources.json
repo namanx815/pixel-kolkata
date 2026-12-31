@@ -1,0 +1,231 @@
+{
+  "geometry": "© OpenStreetMap contributors, ODbL 1.0. See scenery.json for the extract date and method. IDs start with n for nodes, w for ways and r for relations.",
+  "limits": "These are original procedural illustrations. References guide the appearance and use of each place. Heights, floors, silhouettes, street furniture, plants and vendor positions are approximations. The map does not track people or confirm opening hours.",
+  "records": [
+    {
+      "ids": [
+        "w377331085"
+      ],
+      "description": "Four clock faces and reported 135-foot height. The dial uses Kolkata time.",
+      "references": [
+        "https://www.business-standard.com/article/beyond-business/kolkata-s-big-ben-115110601005_1.html"
+      ]
+    },
+    {
+      "ids": [
+        "w850238301"
+      ],
+      "description": "The 42 uses the façade consultant’s 268 m and OSM figure. Published height definitions differ.",
+      "references": [
+        "https://besconsultants.net/blogs/projects/the-42-at-chowringhee-kolkata",
+        "https://www.skyscrapercenter.com/city/kolkata"
+      ]
+    },
+    {
+      "ids": [
+        "w359065507"
+      ],
+      "description": "Tata Centre façade and recessed windows.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Tata_Centre_-_43_Chowringhee_Road_-_Kolkata_2013-01-05_2429.JPG"
+      ]
+    },
+    {
+      "ids": [
+        "w362952820"
+      ],
+      "description": "ITC Royal Bengal façade and stepped crown.",
+      "references": [
+        "https://nsearchives.nseindia.in/annual_reports/AR_29739_ITCHOTELS_2025_2026_A_9370927_11072026133005.pdf#page=2"
+      ]
+    },
+    {
+      "ids": [
+        "w193478074"
+      ],
+      "description": "Godrej Waterside paired glass wings and podium.",
+      "references": [
+        "https://www.godrejproperties.com/backoffice/data_content/projects/godrej_waterside_kolkata/ebrochure/Godrej_Waterside_Kolkata_Brochure1.pdf"
+      ]
+    },
+    {
+      "ids": [
+        "w193309444"
+      ],
+      "description": "Technopolis glass frontage.",
+      "references": [
+        "https://designaccord.in/landscape-projects-detail-TECHNOPOLIS.php"
+      ]
+    },
+    {
+      "ids": [
+        "w194273229"
+      ],
+      "description": "Infinity Benchmark office tower.",
+      "references": [
+        "https://www.infinityitpark.com/downloads/investors/IIPL_AR_2015_2016.pdf#page=2"
+      ]
+    },
+    {
+      "ids": [
+        "w238222423"
+      ],
+      "description": "South City Pinnacle office façade.",
+      "references": [
+        "https://properties.cityinfoservices.com/south-city-pinnacle-bidhannagar-kolkata/5cu7wmj/pjd"
+      ]
+    },
+    {
+      "ids": [
+        "w358878921",
+        "w358878924",
+        "w754855417"
+      ],
+      "description": "Mani Casadona separate towers within the campus outline.",
+      "references": [
+        "https://mani-group.com/commercial/mani-casadona"
+      ]
+    },
+    {
+      "ids": [
+        "w425988279",
+        "w425988281",
+        "w425988283",
+        "w425988284",
+        "w425988289",
+        "w425988287",
+        "w425988286"
+      ],
+      "description": "Urbana Phase I. Use two height groups. Floor counts and rooftop shapes are approximate.",
+      "references": [
+        "https://urbana.co.in/upload/Urbana%20News%20letter_FINAL.pdf#page=1",
+        "https://www.skyscrapercenter.com/complex/608"
+      ]
+    },
+    {
+      "ids": [
+        "w1158240745",
+        "w1158240716",
+        "w1158240742",
+        "w1158422519"
+      ],
+      "description": "Eco Park garden themes. Interior planting patterns are illustrative.",
+      "references": [
+        "https://ecoparknewtown.com/thematic/rosegarden",
+        "https://ecoparknewtown.com/assets/frontend/pdf/home-pdf/guide.pdf#page=1"
+      ]
+    },
+    {
+      "ids": [
+        "n11256960241",
+        "w211860847"
+      ],
+      "description": "Kole Market wholesale vegetables.",
+      "references": [
+        "https://calcuttachronicle.co.in/fresh-veggies-at-koley-market/"
+      ]
+    },
+    {
+      "ids": [
+        "r5403555"
+      ],
+      "description": "Gariahat Market sellers of leafy vegetables.",
+      "references": [
+        "https://thelocavore.in/2026/02/13/gariahat-bajaars-shaak-maashis-can-always-predict-my-dinner-menu/"
+      ]
+    },
+    {
+      "ids": [
+        "w156164648",
+        "n11264617757",
+        "r2117548"
+      ],
+      "description": "CK and AE markets.",
+      "references": [
+        "https://www.telegraphindia.com/west-bengal/cash-crunch-triggers-e-wallet-switch/cid/1472880"
+      ]
+    },
+    {
+      "ids": [
+        "w192074448"
+      ],
+      "description": "BJ Market.",
+      "references": [
+        "https://www.telegraphindia.com/west-bengal/market-soars-amp-sears/cid/1469902"
+      ]
+    },
+    {
+      "ids": [
+        "w237743333"
+      ],
+      "description": "Baguiati market area.",
+      "references": [
+        "https://www.telegraphindia.com/west-bengal/calcutta/hawkers-trigger-vip-road-snarls-in-kolkata/cid/1788888"
+      ]
+    },
+    {
+      "ids": [
+        "n11127999742",
+        "n11127999743"
+      ],
+      "description": "New Town owl pair.",
+      "references": [
+        "https://www.telegraphindia.com/west-bengal/owl-pair-hoot-for-finance-hub-symbol-of-wealth-sets-foot-before-investors/cid/1289005"
+      ]
+    },
+    {
+      "ids": [
+        "w1579993571"
+      ],
+      "description": "Matangini Hazra with flag.",
+      "references": [
+        "https://indianexpress.com/article/lifestyle/art-and-culture/matangini-hazra-flag-in-hand-the-73-year-old-walked-into-a-barrage-of-bullets-6304808/lite/"
+      ]
+    },
+    {
+      "ids": [
+        "n6083926871"
+      ],
+      "description": "Glorious Dead cenotaph and sentries.",
+      "references": [
+        "https://www.telegraphindia.com/my-kolkata/places/kolkatas-glorious-dead-war-memorial-cenotaph-is-a-tribute-to-british-and-anglo-indian-soldiers-lost-in-the-first-world-war/cid/1879569"
+      ]
+    },
+    {
+      "ids": [
+        "w469678553"
+      ],
+      "description": "Lascar Memorial and corner turrets.",
+      "references": [
+        "https://www.telegraphindia.com/my-kolkata/places/kolkatas-lascar-memorial-pays-tribute-the-long-forgotten-lascars-some-of-colonial-indias-original-seafarers/cid/1879951"
+      ]
+    },
+    {
+      "ids": [
+        "n10134807817"
+      ],
+      "description": "Gandhi statue at Mayo Road and Dufferin Road.",
+      "references": [
+        "https://www.telegraphindia.com/my-kolkata/news/mahatma-gandhi-statue-at-mayo-road-dufferin-road-crossing-to-get-back-glasses/cid/1859933"
+      ]
+    },
+    {
+      "ids": [
+        "n11809258769"
+      ],
+      "description": "Marx and Engels monument.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Marxengelskolkata_(9).JPG"
+      ]
+    },
+    {
+      "ids": [
+        "n9819158419"
+      ],
+      "description": "Queen Victoria seated figure.",
+      "references": [
+        "https://museumsofindia.gov.in/repository/record/vmh_kol-R1373-C2213-507"
+      ]
+    }
+  ]
+}

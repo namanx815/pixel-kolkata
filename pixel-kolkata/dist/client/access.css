@@ -1,0 +1,142 @@
+@font-face{font-family:Bengali;src:url(bengali.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0980-09FF}
+:root{font-family:DM,Bengali,system-ui,sans-serif;--panel:#122830;--yellow:#ffda76;--muted:#cedbd8;--shelf:62px}
+html:lang(bn),#brand small,.tag,#strip .card,#language span,#placeTitle,#placeNote,input,textarea,select{font-family:DM,Bengali,system-ui,sans-serif}
+.panel,body .tag:not(.active),#presence,.attribution{background:var(--panel);color:#fffaf0;backdrop-filter:none}
+.panel{box-shadow:0 2px 0 #071c25,0 6px 20px #101b2530}
+body .tag.active,#layers,#layers:hover:not(:disabled),#choices [aria-pressed=true],.primary:hover:not(:disabled){color:#122830;background:var(--yellow)}
+:focus-visible,#map:focus-visible{outline:3px solid #ffda76!important;outline-offset:2px;box-shadow:0 0 0 6px #102431!important}
+#map:focus-visible{outline-offset:-5px}
+button,select,.dismiss,#mapControls button,#mapControls div button,#tools #more,#tools button,#dismissInfo,#clear,#strip .card,#metroLines button,#dock>button{min-height:44px;min-width:44px}
+button:disabled{opacity:.6}
+#tools,#finder,#finder:not(.expanded){display:flex;position:relative;inset:auto;transform:none;margin:0}
+header{z-index:10;display:flex;gap:14px;flex-wrap:nowrap;align-items:center;justify-content:space-between}
+#brand{flex:none;height:56px;padding:0 17px}
+#brand small{letter-spacing:0}
+#tools{padding:5px;gap:4px;max-width:none;width:auto;flex-direction:row}
+#tools button,#tools #more{display:flex;flex:none;width:auto;min-width:44px;height:44px;flex-direction:row;gap:7px;font-size:.94rem;padding:0 13px;font-weight:650}
+#tools button span{display:inline}
+#tools #more{padding:0}
+#tools #layers[aria-expanded=true]{background:#f4bd4e}
+#finder,#finder:not(.expanded){order:0;flex:1 1 420px;max-width:485px;min-width:0;flex-direction:column}
+#search{width:100%;height:54px;padding-inline:16px 8px}
+#query{font-size:1rem;min-width:0}
+#query::placeholder,input::placeholder,textarea::placeholder{color:#c6d5d7}
+#search kbd{margin-right:6px}
+#settings,#layerMenu{position:absolute;inset:calc(100% + 10px) 0 auto auto;min-width:222px;width:max-content;padding:8px;max-height:calc(100dvh - 150px);overflow-y:auto;z-index:11}
+.menu button,#settings button{display:flex;justify-content:flex-start;gap:12px;width:100%;padding:10px 13px;border-radius:10px;text-align:left;font-weight:550}
+.menu [aria-pressed=true]{color:var(--yellow);background:#263e44}
+#layerMenu button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+#places i:last-child{display:none}
+#settings #presence{position:static;display:block;margin:5px 0 0;font-size:.84rem;text-align:center;width:auto}
+#suggest,#results{position:absolute;left:0;right:0;top:calc(100% + 8px);padding:8px;min-width:0;box-shadow:none}
+#suggest{border-radius:16px 16px 0 0;height:96px}
+#categories{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#categories button{padding-inline:10px;white-space:nowrap;font-size:.86rem;border-radius:10px;flex:none;background:#27444e}
+#searchTitle,#forget{color:var(--yellow);font-size:.84rem;padding:0 7px}
+#suggest .bar{height:42px}
+#results{top:calc(100% + 103px);max-height:min(54dvh,calc(100dvh - 250px));border-radius:0 0 16px 16px;overflow:auto}
+#results button{min-height:52px}
+#results [aria-selected=true]{background:#304d56}
+#results small{color:#cfdee0}
+#cityStatus{left:var(--gap);right:auto;top:calc(var(--top) + 67px);z-index:4}
+#cityStatus #conditions{display:flex;gap:9px;font-size:.85rem;min-height:44px;flex-wrap:nowrap;border-radius:22px;max-width:calc(100vw - 24px);padding:7px 13px}
+#conditions svg{width:18px;height:18px}
+#airShort{color:var(--yellow)}
+#airShort:empty{display:none}
+#hint,#mapFailure{position:absolute;z-index:7;display:flex;align-items:center;gap:10px;top:calc(var(--top) + 73px);left:50%;transform:translateX(-50%);padding:5px 12px 5px 18px;width:min(360px,90vw);font-size:.88rem;line-height:1.42}
+#hint{top:calc(var(--top) + 122px)}
+#mapFailure{top:38%;z-index:14}
+#hint button,#mapFailure button,#cardLanguage,#official,#withdraw,#retryWeather,#posts footer button,#posts .bar button{font-weight:650;white-space:nowrap;color:var(--yellow);padding:0 8px}
+#placeInfo{left:var(--gap);width:345px;padding:15px 17px 8px;max-width:calc(100vw - 82px);bottom:calc(var(--above) + 24px)}
+#placeArt{float:left;border-radius:11px;margin:0 12px 6px 0;object-fit:cover;image-rendering:pixelated}
+#placeTitle{padding-right:18px;font-size:1.16rem;margin-bottom:4px;line-height:1.25}
+#placeNote{font-size:.875rem;margin:0;color:#e4efeb}
+#dismissInfo{top:1px;right:2px}
+#learn,#cardLanguage{position:static;display:inline-flex;align-items:center;font-size:.84rem;min-height:44px;margin-right:8px}
+#dock{height:60px}
+.attribution{left:var(--gap);bottom:calc(var(--above) - 1px);z-index:7;max-width:calc(100% - 86px)}
+.popup,.popup.drawer{top:calc(var(--top) + 68px);bottom:auto;left:auto;right:var(--gap);max-height:calc(100dvh - var(--above) - var(--top) - 100px);overflow:auto;z-index:8}
+#weatherBox{left:var(--gap);right:auto;top:calc(var(--top) + 120px);max-height:calc(100dvh - var(--above) - var(--top) - 150px)}
+body:has(#weatherBox:not([hidden])) #placeInfo,body:has(.menu:not([hidden])) #hint,body:has(#finder.expanded) #hint{display:none}
+#details{position:fixed;margin:0 0 0 auto;inset:0 0 0 auto;overflow-y:auto;max-height:100dvh;height:100dvh;border-radius:20px 0 0 20px;width:min(455px,100vw);max-width:100vw;padding:32px 26px 42px}
+#details h1{font-size:1.75rem;line-height:1.2;margin:0 0 20px}
+#details h2{font-size:1.1rem;margin-top:25px;color:var(--yellow)}
+#details p,#permission p,#keys p,#timetables p{font-size:.94rem;line-height:1.6;color:#e1ece9}
+#details a,#timetables a{color:var(--yellow);text-underline-offset:3px}
+#timetables a{display:flex;align-items:center;min-height:44px}
+#official,#metroStops{flex:none}
+#metroJourney{display:flex;gap:9px;align-items:center}
+#metroStatus{flex:1;min-width:0}
+#metroPanel:before{content:'Metro · Not live';display:block;color:var(--yellow);font-size:.8rem;margin:0 8px 4px}
+.metro-mode .attribution{bottom:calc(var(--bottom) + 153px)}
+body.metro-mode{--above:calc(var(--bottom) + 155px)}
+#modelProgress,#modelRetry{position:absolute;top:calc(50% + 40px);left:50%;transform:translateX(-50%);accent-color:var(--yellow);padding:8px 16px}
+#modelRetry{top:calc(50% + 95px)}
+#modelProgress{width:230px;height:32px}
+#roadError{color:#ffbba4}
+#notice{z-index:20}
+#tint[data-atmosphere=fog]:after,#tint[data-atmosphere=haze]:after,#tint[data-atmosphere=rain]:after{content:'';position:absolute;inset:0;background:linear-gradient(12deg,#dde8f035,transparent 50%,#cdd8df4d)}
+.sr:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#accessiblePlaces:focus-within{position:fixed;left:12px;top:100px;z-index:25;background:var(--panel);padding:14px;max-height:60dvh;overflow:auto}
+@media(pointer:coarse){#help,#search kbd,.shortcuts{display:none!important}.tag,#pins button,#roadPins button{min-height:44px;min-width:44px}}
+@media(max-width:850px){
+  #tools #share span{display:none}
+  #tools #share{padding:0}
+  #brand{font-size:1.62rem;padding:0 11px;gap:6px}
+  #tools button{padding:0 9px}
+  header{gap:7px}
+}
+@media(max-width:680px){
+  :root{--shelf:58px}
+  header{flex-wrap:wrap}
+  #brand{font-size:clamp(1.27rem,5.8vw,1.65rem);height:50px;padding:0 10px}
+  #brand small{font-size:.72rem}
+  #taxi{width:30px}
+  #tools{height:50px;padding:2px;gap:1px}
+  #tools #layers{font-size:.83rem}
+  #finder,#finder:not(.expanded){order:3;flex:0 0 100%;max-width:none}
+  #search{height:47px}
+  #cityStatus{top:calc(var(--top) + 111px)}
+  #cityStatus #conditions{font-size:.78rem;gap:7px}
+  #time{display:block}
+  #hint{top:calc(var(--top) + 162px)}
+  body:has(#hint:not([hidden])) .tag.active{visibility:hidden}
+  #placeInfo .eyebrow{padding-right:30px}
+  #settings,#layerMenu{top:55px;max-height:calc(100dvh - 96px)}
+  #categories button{font-size:.79rem;padding-inline:8px}
+  #placeInfo{width:320px;max-width:calc(100vw - 72px);padding:11px 13px 5px}
+  #placeArt{width:59px;height:59px}
+  #placeTitle{font-size:1rem}
+  #placeNote{display:block;font-size:.8rem}
+  #learn,#cardLanguage{font-size:.8rem}
+  #dock{height:56px}
+  #metroJourney{display:grid;grid-template-columns:auto 1fr;gap:3px;padding-top:2px}
+  #metroStops{max-width:100%;width:100%}
+  #metroStatus{grid-row:2;grid-column:1/-1;min-height:19px}
+  #metroLines{overflow-x:auto}
+  #metroPanel:before{margin-bottom:0}
+  .metro-mode .attribution{bottom:calc(var(--bottom) + 160px)}
+  #weatherBox,.popup,.popup.drawer{top:calc(var(--top) + 112px);max-height:calc(100dvh - var(--above) - var(--top) - 142px)}
+  #conditions #forecast{max-width:45vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:365px){#taxi{display:none}#tools #layers i{display:none}#categories button{padding-inline:6px}}
+@media(max-height:600px){#cityStatus,#hint{display:none}#weatherBox,.popup,.popup.drawer{top:70px;max-height:calc(100dvh - 110px)}#placeInfo{max-height:38dvh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+#brand span:not([lang]){font-family:Jersey,Bengali,sans-serif}
+#learn{margin-left:0}
+body:has(#finder.expanded) #cityStatus{visibility:hidden}
+#mapControls .panel:hover,#conditions:hover,#more:hover,#brand:hover,#layers[aria-expanded=true]:hover{background-color:#25414a}
+#layers[aria-expanded=true]:hover{color:#fffaf0}
+body:has(#map[aria-busy="pan"]) :is(#motion,#sky){visibility:hidden}
+#scene canvas{image-rendering:pixelated}
+#mapControls button,.tag,.panel button,#layers,#dismissInfo,#exitModel,#previous,#next{touch-action:manipulation}
+@media(max-width:360px){#brand{padding-inline:7px}#tools #layers{padding-inline:6px}}
+/* Follow the selected shop down to its recorded position, even behind a roof. */
+.tag.active.business {white-space:normal;max-width:min(80vw,325px);overflow-wrap:anywhere;overflow:visible}
+.tag.active.business::before {
+  content:"";position:absolute;pointer-events:none;left:calc(50% - 8px);top:100%;
+  width:16px;height:calc(var(--stem) + 8px);
+  background:radial-gradient(circle at 50% var(--stem),#ffda74 0 3px,#102b35 3.5px 5px,#fff7dc 5.5px 7px,transparent 7.5px),
+    linear-gradient(to right,#102b35 1px,#ffe293 1px 3px,#102b35 3px) center top/4px var(--stem) no-repeat;
+}

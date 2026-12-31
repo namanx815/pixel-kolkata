@@ -6,6 +6,9 @@
 *.jpg binary
 *.gz binary
 pixel-kolkata/dist/client/viewer.bundle.js linguist-generated=true
+pixel-kolkata/dist/client/deep-zoom.bundle.js linguist-generated=true
+pixel-kolkata/dist/server/index.js linguist-generated=true
+pixel-kolkata/worker/area.js linguist-generated=true
 pixel-kolkata/dist/client/data/** linguist-generated=true
 pixel-kolkata/dist/client/models/** linguist-generated=true
 pixel-city-kit/examples/demo/preview.html linguist-generated=true

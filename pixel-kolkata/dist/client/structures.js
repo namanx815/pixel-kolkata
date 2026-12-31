@@ -1,8 +1,12 @@
+import {towers,drawTower} from './skyline.js';
 // All dimensions are metres in the same 2:1 frame as city.js.
 // OSM supplies ground rings and tagged heights. Architectural finishes and
 // inset rooftop assemblies are illustrations, not additional surveyed footprints.
 const response=await fetch('data/structures.json');
 export const {buildings,places:facilities}=await response.json();
+for(const [id,[type,height,levels]] of Object.entries(towers)){
+  buildings[id]={use:'office',...buildings[id],height,levels,design:type};
+}
 const styles={
   hospital:['#fff5de','#acd3d0','#f6f7eb','#247e8b','#8adde1',17],
   clinic:['#fbf4d4','#95c6ba','#e1ede1','#277570','#bbe7d1',9],
@@ -29,6 +33,7 @@ const variants={
 };
 const palette=(id,profile)=>variants[id]||styles[profile.use];
 export function heightOf(id,mapped,profile=buildings[id]){
+  if(towers[id])return towers[id][1];
   if(mapped||profile?.height)return Math.min(160,Math.abs(mapped||profile.height));
   if(profile?.parts?.length)return Math.min(...profile.parts.map(p=>p[1]));
   if(profile)return profile.within && profile.use==='hospital'?10:palette(id,profile)[5];
@@ -158,6 +163,7 @@ function volume(c,p,base,z,colors,type,scale,id,levels,holes=[]){
 }
 export function drawStructure(c,o,scale,holes){
   const {profile:p,pts,id,lift}=o,kind=p.use;
+  if(p.design&&scale>.64)return drawTower(c,o,scale,walls,ring);
   let colors=palette(id,p);
   const fit=holes.length?null:p.inset;
   if(kind==='fuel'){

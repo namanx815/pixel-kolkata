@@ -68,6 +68,19 @@ function build(kind,bearing){
       for(const x of [-4.83,3.7])line(p(x,y,.5),p(x,y,3.16),'#232e43',.32);
       line(p(front*L,-1.16,2.9),p(front*L,1.16,2.9),'#ffd966',.29);
     }
+    if(kind===4){
+      // Ambassador taxi. High bonnet, chrome bumpers, roof light and round lamps.
+      box(-.45,.35,.29,h,h+.29,'#212e44','#ffd451');
+      line(p(-L,y,.55),p(L,y,.55),'#ebe2c9',.12);
+      for(const end of [-1,1]){
+        line(p(end*L,-W,.59),p(end*L,W,.59),'#dbe0d5',.21);
+        line(p(end*L,-.48,.94),p(end*L,.48,.94),'#263445',.31);
+        for(const q of [-.72,.72]){
+          const [a,b]=p(end*L,q,1.02);
+          g.fillStyle=end===1?'#fff7be':'#ac301e';g.beginPath();g.arc(a,b,.18,0,2*Math.PI);g.fill();
+        }
+      }
+    }
     const axle=bus?3.92:auto?1.31:1.8;
     wheel(-axle,y,bus?.62:.45);
     wheel(axle,auto?0:y,bus?.62:.45);
@@ -77,7 +90,7 @@ function build(kind,bearing){
 }
 export function traffic(c,x,y,angle,seed,width=13,express=false){
   const id=Math.imul(seed^seed>>>16,0x45d9f3b)>>>0,k=id%20;
-  const kind=express?(k<3?id%2:4+id%4):width<6?(id%2?3:2):width>10&&k<4?id%2:k<9?2:k<11&&width<=10?3:k<16?4:5+id%3;
+  const kind=express?(k<3?id%2:k<14?4:5+id%3):width<6?(id%2?3:2):width>10&&k<4?id%2:k<9?2:k<11&&width<=10?3:k<18?4:5+id%3;
   const bearing=(Math.round(angle*16/Math.PI)+32)%32,key=kind*32+bearing;
   if(!atlas.has(key))atlas.set(key,build(kind,bearing));
   c.drawImage(atlas.get(key),x-half,y-half,2*half,2*half);

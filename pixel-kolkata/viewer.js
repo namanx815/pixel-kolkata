@@ -45,7 +45,12 @@ export function createViewer(parent) {
       void main(){
         vec3 c=texture2D(tDiffuse,uv0).rgb;
         float l=dot(c,vec3(.2126,.7152,.0722));
-        c=mix(vec3(l),c,1.15);
+        c=mix(vec3(l),c,1.08);
+        // Warm limestone and a narrow blue-grey ink edge match the street atlas.
+        vec3 edge=vec3(.018,.035,.055);
+        float contour=smoothstep(.12,.42,fwidth(l));
+        c=mix(c,edge,.35*contour);
+        c=mix(c,floor(c*31.+.5)/31.,.36);
         c*=mix(vec3(1.04,1.015,.97),vec3(.92,.99,1.12),night);
         c+=vec3(.002,.006,.008)*(1.-smoothstep(0.,.4,l));
         c*=1.-.19*dot(uv0-.5,uv0-.5);
@@ -113,7 +118,7 @@ export function createViewer(parent) {
     requestAnimationFrame(frame);
     if(!current||document.hidden||!parent.clientWidth)return;
     if(!dirty&&(reduced.matches||ms-last<(software?500:low?75:42)))return;
-    last=ms;dirty=false;clock.value=ms*.001;
+    last=ms;dirty=false;clock.value=reduced.matches?0:ms*.001;
     composer.render();
   }
   requestAnimationFrame(frame);
@@ -133,12 +138,30 @@ export function createViewer(parent) {
     camera.position.set(410,h+410*Math.sqrt(2/3),410);
     controls.target.set(0,h,0);camera.zoom=1;controls.update();resize();
   }
-  async function show(name){
+  function focusWriters(model){
+    const building=model.children.find(o=>o.name.includes('r5408972'));
+    if(!building)return;
+    const bounds=new T.Box3().setFromObject(building);
+    if(bounds.isEmpty())return;
+    bounds.getCenter(controls.target);
+    camera.position.copy(controls.target).add(new T.Vector3(108,192,430));
+    camera.zoom=Math.min((camera.right-camera.left)/278,(camera.top-camera.bottom)/154);
+    camera.updateProjectionMatrix();controls.update();dirty=true;
+  }
+  async function show(name,report=()=>{},writers=false){
     const request=++sequence;
     if(!models.has(name)){
       const [response,lights]=await Promise.all([fetch('./models/'+name+'.dat'),fetch('./models/'+name+'-lights.json').then(r=>r.ok?r.json():[])]);
       if(!response.ok)throw new Error('Model unavailable');
-      const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      const length=Number(response.headers.get('content-length'));
+      let read=0;
+      const meter=new TransformStream({transform(chunk,controller){
+        read+=chunk.byteLength;
+        report(14+Math.min(70,length?70*read/length:70*read/(read+300000)));
+        controller.enqueue(chunk);
+      }});
+      const bytes=await new Response(response.body.pipeThrough(meter).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      report(90);
       const {scene:model}=await new GLTFLoader().parseAsync(bytes,'');
       model.traverse(mesh=>{
         if(!mesh.isMesh)return;
@@ -155,6 +178,8 @@ export function createViewer(parent) {
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate=true;
     lighting();reset();
+    if(writers&&name==='bbd-bagh')focusWriters(models.get(name));
+    report(100);
   }
   new ResizeObserver(resize).observe(parent);
   return {show,reset,zoom(f){camera.zoom=T.MathUtils.clamp(camera.zoom*f,.24,12);camera.updateProjectionMatrix();dirty=true},toggleLight(){night=!night;lighting()}};

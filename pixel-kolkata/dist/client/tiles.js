@@ -1,26 +1,33 @@
+import {visibleTiles,tileBox,prepareDraw} from './deep-zoom.bundle.js';
 import {project,unproject} from './city.js';
 const size=512,margin=64;
 // Bound the backing store on large displays. Use even tile dimensions for exact seam alignment.
-export const density=()=>Math.max(1,Math.min(2,devicePixelRatio||1,Math.sqrt(3400000/(innerWidth*innerHeight))));
+export const density=()=>Math.min(1,1440/innerWidth,1080/innerHeight);
 export function cityTiles(places,ready,fail){
   const cache=new Map(),pending=new Set();
   const pool=[];
-  const previews=new Map();
+  const previews=new Map(),recent=new Set();
+  window.addEventListener('offline-cache-ready',()=>navigator.serviceWorker.controller?.postMessage([...recent]));
+  const starter=new Image();starter.src='start.webp';starter.onload=ready;
   let preview;
   function focus(p,at){
     if(!p?.note){preview=undefined;return}
     if(!previews.has(p.id)){
       const image=new Image();
       image.decoding='async';
-      image.src='previews/'+p.id+'.webp';
+      if(p===places[0]){
+        image.fetchPriority='low';
+        image.src='start.webp';
+      }else image.src='previews/'+p.id+'.webp';
       image.onload=ready;
       previews.set(p.id,image);
       if(previews.size>5)previews.delete(previews.keys().next().value);
     }
-    preview={...at,z:p.z*.62,image:previews.get(p.id)};
+    preview={...at,v:at.previewV??at.v,z:p.z*.62,image:previews.get(p.id),home:p===places[0]};
   }
-  let wants=[],last=[],next=[],fadeStart=0,style=true,flipping=false;
-  const atlas=new Image();atlas.src='overview.webp';
+  let wants=[],last=[],next=[],fadeStart=0,style=true,flipping=false,coverage;
+  const atlas=new Image();
+  atlas.onerror=()=>fail('City overview unavailable');
   atlas.onload=()=>ready();
   const roadMask=document.createElement('canvas'),mask=roadMask.getContext('2d');
   const motion={roads:roadMask,vehicles:[],lights:[],deckIds:[]};
@@ -35,11 +42,12 @@ export function cityTiles(places,ready,fail){
       pending.add(item.key);slot.busy=true;slot.worker.postMessage(item);
     }
   };
-  for(let i=0;i<Math.min(3,Math.max(1,(navigator.hardwareConcurrency||4)-2));i++){
+  for(let i=0;i<Math.min(innerWidth<=680?2:3,Math.max(1,(navigator.hardwareConcurrency||4)-2));i++){
     const worker=new Worker(new URL('./tiles-worker.js',import.meta.url),{type:'module'});
     const slot={worker,busy:true};pool.push(slot);
     worker.onerror=e=>fail(e.message);
     worker.onmessage=({data:d})=>{
+      if(d.geometry){recent.add('/'+d.geometry);return}
       slot.busy=false;
       if(d.ready){worker.postMessage({places});schedule();return}
       pending.delete(d.key);
@@ -50,23 +58,25 @@ export function cityTiles(places,ready,fail){
   }
   function request(view,center,art){
     const [cx,cy]=center;
-    const z=view.z<.31?0:Math.max(.3125,Math.min(12,1.25*2**(Math.round(Math.log2(view.z/1.25)*2)/2)));
-    const q=Math.max(1,Math.min(2,Math.round(density()*4)/4));
+    const range=view.z<.31?null:visibleTiles(view,center);
+    const z=range?.z||0;
+    const q=1;
+    if(!atlas.src&&(!z||view.z<.6||last.length&&last[0].z!==z))atlas.src='overview.webp';
     if(style!==art){flipping=true;fadeStart=0;style=art}
     const focusX=view.u*z/size,focusY=view.v*z/size;
-    const keyRange=[art,z,q,Math.floor(focusX-cx*z/view.z/size),Math.floor(focusX+(innerWidth-cx)*z/view.z/size),
-      Math.floor(focusY-cy*z/view.z/size),Math.floor(focusY+(innerHeight-cy)*z/view.z/size)].join('/');
+    const keyRange=[art,z,q,range?.left,range?.right,range?.up,range?.down].join('/');
     if(lastRequest===keyRange && next.length && next.every(t=>cache.has(t.key)||pending.has(t.key)))return;
     lastRequest=keyRange;
     const tiles=[];
-    if(z)for(let i=Math.floor(focusX-cx*z/view.z/size);i<=Math.floor(focusX+(innerWidth-cx)*z/view.z/size);i++)
-    for(let j=Math.floor(focusY-cy*z/view.z/size);j<=Math.floor(focusY+(innerHeight-cy)*z/view.z/size);j++){
+    if(range)for(let i=range.left;i<=range.right;i++)
+    for(let j=range.up;j<=range.down;j++){
       const key=[+art,z,i,j,q].join('/');
-      tiles.push({key,i,j,z,art,size,margin,q,d:Math.hypot(i+.5-focusX,j+.5-focusY)});
+      tiles.push({level:range.level,key,i,j,z,art,size,margin,q,d:Math.hypot(i+.5-focusX,j+.5-focusY)});
     }
     tiles.sort((a,b)=>a.d-b.d);
     if(next.length&&next.every(a=>cache.has(a.key))&&next[0]?.art===style&&!flipping)last=next;
     next=tiles;wants=tiles;
+    coverage=range;
     keySet.clear();
     for(const tile of [...last,...next])keySet.add(tile.key);
     for(const [key,item] of cache){
@@ -77,11 +87,20 @@ export function cityTiles(places,ready,fail){
   }
   function draw(ctx,view,center,external){
     const [cx,cy]=center;
+    prepareDraw(view,center);
     const complete=next.every(a=>cache.has(a.key));
     const fallback=!complete||view.z<.31||flipping||!next.length||next[0].z/view.z>1.25||next[0].z/view.z<.8||!next.some(a=>Math.floor(view.u*a.z/size)===a.i&&Math.floor(view.v*a.z/size)===a.j);
+    // During a warm drag the cached grid often covers the whole canvas.
+    // Avoid repainting the overview and preview underneath opaque tiles.
+    let underlay=fallback||external;
+    if(underlay&&complete&&!flipping&&coverage&&view.z>=.31){
+      const {level,left,right,up,down}=coverage;
+      const [x,y,len]=tileBox(level,left,up);
+      underlay=x>0||y>0||x+len*(right-left+1)<innerWidth||y+len*(down-up+1)<innerHeight;
+    }
     const ratio=ctx.canvas.width/innerWidth;
     const floor=n=>Math.round(n*ratio)/ratio;
-    if(atlas.naturalWidth&&(fallback||external)){
+    if(atlas.naturalWidth&&underlay){
       ctx.save();
       const scale=Math.SQRT1_2*view.z;
       ctx.transform(scale,-scale/2,scale,scale/2,cx-view.u*view.z,cy-view.v*view.z);
@@ -89,13 +108,17 @@ export function cityTiles(places,ready,fail){
       const span=(innerWidth*.36+innerHeight*.72+240)/view.z;
       const x0=Math.max(0,Math.floor((px+12000-span)/5)),y0=Math.max(0,Math.floor((py+12000-span)/5));
       const w=Math.min(4800,Math.ceil((px+12000+span)/5))-x0,h=Math.min(4800,Math.ceil((py+12000+span)/5))-y0;
-      ctx.imageSmoothingEnabled=true;
+      ctx.imageSmoothingEnabled=false;
       if(w>0&&h>0)ctx.drawImage(atlas,x0,y0,w,h,x0*5-12000,y0*5-12000,w*5,h*5);
       ctx.restore();
     }
-    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingEnabled=false;
     ctx.imageSmoothingQuality='low';
-    if(preview?.image.naturalWidth&&(fallback||external)&&view.z>preview.z*.32){
+    if(preview?.home&&starter.naturalWidth&&underlay&&view.z>preview.z*.32){
+      const w=1100*view.z/preview.z,h=970*view.z/preview.z;
+      ctx.drawImage(starter,cx+(preview.u-view.u)*view.z-w/2,cy+(preview.v-view.v)*view.z-h/2,w,h);
+    }
+    if(!preview?.home&&preview?.image.naturalWidth&&underlay&&view.z>preview.z*.32){
       const w=preview.image.naturalWidth*view.z/preview.z,h=preview.image.naturalHeight*view.z/preview.z;
       const x=cx+(preview.u-view.u)*view.z,y=cy+(preview.v-view.v)*view.z;
       ctx.drawImage(preview.image,x-w/2,y-h/2,w,h);
@@ -126,8 +149,7 @@ export function cityTiles(places,ready,fail){
         const entry=cache.get(tile.key);
         if(!entry)continue;
         const {i,j,z,bitmap,roads,vehicles}=entry;
-        const len=size*view.z/z;
-        const x=cx-view.u*view.z+i*len,y=cy-view.v*view.z+j*len;
+        const [x,y,len]=tileBox(tile.level,i,j);
         if(x>innerWidth||y>innerHeight||x+len<0||y+len<0)continue;
         const box=[floor(x),floor(y),floor(x+len)-floor(x),floor(y+len)-floor(y)];
         ctx.drawImage(bitmap,...box);
@@ -150,11 +172,14 @@ export function cityTiles(places,ready,fail){
       }
       ctx.globalAlpha=1;
     }
-    if((!complete||flipping||external)&&last!==next)layer(last,1,false);
+    if(!complete||flipping||(external&&underlay)){
+      if(last!==next)layer(last,1,false);
+      if(!complete&&!flipping&&next.length)layer([...cache.values()].filter(t=>t.art===style&&t.z===next[0].z&&!keySet.has(t.key)),1,false);
+    }
     layer(next,fade,true);
     if(update){motion.vehicles=[...cars.values()];motion.lights=lights;motion.deckIds=[...deckIds]}
     if(complete&&!flipping&&!external)last=next;
     return complete&&(view.z>=.31?next.length>0:!!atlas.naturalWidth);
   }
-  return {request,draw,motion,focus,hasPreview:()=>!!preview?.image.naturalWidth};
+  return {request,draw,motion,focus,hasPreview:()=>!!preview?.image.naturalWidth||!!(preview?.home&&starter.naturalWidth)};
 }

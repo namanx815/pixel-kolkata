@@ -32,3 +32,5 @@ Thumbs.db
 /examples/bbd-bagh/*.png
 /playwright-report/
 /test-results/
+/render-check/
+/map-tools/reports/

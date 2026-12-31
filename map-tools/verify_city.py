@@ -41,7 +41,7 @@ meta={
   'format':'Each .dat file contains gzip-compressed JSON. Feature identifiers start with n for node, w for way and r for relation. Append the number to https://www.openstreetmap.org/way/ or the matching type.',
   'cells':'2 km grid by footprint bounding box centre. Names are floor(x/2000)_floor(y/2000).dat. Features over 390 m in either dimension go in wide.dat. Rows are [kind, OSM identifier, height code or bridge flag, flat list of alternating x and y].',
   'files':[f.name for f in cells],
-  'places.geojson':'21 featured map focus points and source links. English and Bengali display names are editorial.',
+  'places.geojson':f'{len(place_list)} featured map focus points and source links. English and Bengali display names are editorial.',
   'search.dat':'[name, category, x, y, OSM ID, Bengali name, alternative name]. One representative feature per name and category. Street focus points are indicative.',
   'courtyards.json':'Interior rings by OSM relation identifier, flat x and y pairs.',
   'metro.dat':'Two arrays of track segments and station points. Incomplete coverage is possible. Excludes service status.',

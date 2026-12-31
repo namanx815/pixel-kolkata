@@ -444,6 +444,195 @@
           22.5505545
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "w1191727433",
+      "properties": {
+        "name": "Kumartuli",
+        "source_url": "https://www.openstreetmap.org/way/1191727433",
+        "evidence_ids": [
+          "osm:w1191727433"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://www.sahapedia.org/kolkatas-potters-colony-kumortuli"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3590257,
+          22.6002023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "r8257895",
+      "properties": {
+        "name": "Rabindra Sarobar",
+        "source_url": "https://www.openstreetmap.org/relation/8257895",
+        "evidence_ids": [
+          "osm:r8257895"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://joljyantokolkata.livingwatersmuseum.org/story/rabindra-sarobar/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3562447,
+          22.5103522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w377331085",
+      "properties": {
+        "name": "Lake Town Clock Tower",
+        "source_url": "https://www.openstreetmap.org/way/377331085",
+        "evidence_ids": [
+          "osm:w377331085"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://www.business-standard.com/article/beyond-business/kolkata-s-big-ben-115110601005_1.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4067017,
+          22.600112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w850238301",
+      "properties": {
+        "name": "The 42",
+        "source_url": "https://www.openstreetmap.org/way/850238301",
+        "evidence_ids": [
+          "osm:w850238301"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://besconsultants.net/blogs/projects/the-42-at-chowringhee-kolkata"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3497588,
+          22.5483872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "n11256960241",
+      "properties": {
+        "name": "Kole Market",
+        "source_url": "https://www.openstreetmap.org/node/11256960241",
+        "evidence_ids": [
+          "osm:n11256960241"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://calcuttachronicle.co.in/fresh-veggies-at-koley-market/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.368205,
+          22.5662308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w1158240745",
+      "properties": {
+        "name": "Rose Garden",
+        "source_url": "https://www.openstreetmap.org/way/1158240745",
+        "evidence_ids": [
+          "osm:w1158240745"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://ecoparknewtown.com/thematic/rosegarden"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4690023,
+          22.6033899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w362952820",
+      "properties": {
+        "name": "ITC Royal Bengal",
+        "source_url": "https://www.openstreetmap.org/way/362952820",
+        "evidence_ids": [
+          "osm:w362952820"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://nsearchives.nseindia.in/annual_reports/AR_29739_ITCHOTELS_2025_2026_A_9370927_11072026133005.pdf#page=2"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3980961,
+          22.5443598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w193478074",
+      "properties": {
+        "name": "Godrej Waterside",
+        "source_url": "https://www.openstreetmap.org/way/193478074",
+        "evidence_ids": [
+          "osm:w193478074"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://www.godrejproperties.com/backoffice/data_content/projects/godrej_waterside_kolkata/ebrochure/Godrej_Waterside_Kolkata_Brochure1.pdf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4376235,
+          22.5733917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w425988283",
+      "properties": {
+        "name": "Urbana Tower 3",
+        "source_url": "https://www.openstreetmap.org/way/425988283",
+        "evidence_ids": [
+          "osm:w425988283"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://urbana.co.in/upload/Urbana%20News%20letter_FINAL.pdf#page=1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4134306,
+          22.5122304
+        ]
+      }
     }
   ],
   "attribution": "© OpenStreetMap contributors",

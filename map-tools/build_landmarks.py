@@ -1,4 +1,5 @@
 """Blender 5.3 background build. Geometry is in local metres. Heights and details are illustrative."""
+import sys
 import bpy
 import bmesh
 import math
@@ -178,15 +179,16 @@ def victoria():
     cylinder(0,0,24.7,18.4,3,'ivory',32)
     dome(0,0,27.7,15.7,True)
 
-def facade(ring,h,wall,hero=False):
+def facade(ring,h,wall,hero=False,interior=False):
     # Build narrow relief on both sides of the actual contour, facing out.
     sign=1 if sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(ring,ring[1:]+ring[:1]))>0 else -1
+    if interior:sign=-sign
     for (x,y),(xx,yy) in zip(ring,ring[1:]+ring[:1]):
         length=hypot(xx-x,yy-y)
         if length<3:continue
         a=atan2(yy-y,xx-x)
         story=5 if hero else 4.2
-        levels=max(1,round(h/story))
+        levels=3 if hero else max(1,round(h/story))
         rise=h/levels
         def block(t,offset,z,w,d,height,c):
             box(x+t*(xx-x)+sign*offset*sin(a),y+t*(yy-y)-sign*offset*cos(a),z,w,d,height,c,a)
@@ -205,12 +207,49 @@ def facade(ring,h,wall,hero=False):
                     block(t,.12,z+.83,1.85,.3,rise*.54,'glass')
                     block(t,.29,z+.65,2.22,.5,.25,'trim')
                     if k%2==0:block(t,.32,z+.9,.17,.14,rise*.5,'shade')
-        if hero and length>150:
-            for off in range(-3,4):
-                block(.5+off*4/length,.87,.25,1.6,1.74,h+1.6,'red')
-                block(.5+off*4/length,.87,h+1.3,2.2,2.2,.9,'trim')
-            block(.5,.5,h+2,32,5,1.2,'cream')
-            for j in range(9):block(.5,.67,h+3.2+j*.55,31-3.3*j,3.6,.6,'brick')
+        # The long face overlooking the tank has a six-column portico.
+        # The other long edge backs onto the north side of the block.
+        if hero and length>150 and y+yy<sum(pt[1] for pt in ring)*2/len(ring):
+            def pos(along,outward):
+                return (x+(.5+along/length)*(xx-x)+sign*outward*sin(a),
+                        y+(.5+along/length)*(yy-y)-sign*outward*cos(a))
+            outer=3.25
+            for i in range(6):
+                u=-16.25+6.5*i
+                block(.5+u/length,outer,.2,2.25,1.8,6.3,'brick')
+                block(.5+u/length,outer,5.75,2.42,2.02,.74,'cream')
+                bx,by=pos(u,outer)
+                lathe(bx,by,6.6,[(0,1.03),(.43,1.03),(.68,.86),(.88,.77),(10.25,.63),
+                                  (10.42,.86),(10.6,.72),(11.24,1.04),(11.46,1.04)],'ivory',16)
+                block(.5+u/length,outer,18.02,2.34,2.32,.52,'cream')
+            block(.5,2,6.35,39,5,.55,'trim')
+            block(.5,2,18.45,39,5,.76,'brick')
+            block(.5,2,19.2,40,5.3,.57,'cream')
+            # Solid triangular gable instead of stacked ledges.
+            v=[(*pos(u,t),z) for t in (0,4.5) for u,z in ((-19,19.75),(19,19.75),(0,25.1))]
+            face(v[:3],'brick');face(v[3:][::-1],'brick')
+            for j in range(3):
+                k=(j+1)%3
+                face([v[j],v[k],v[k+3],v[j+3]],'cream')
+            for side in [-1,1]:
+                for i in range(24):
+                    u=side*(i+.5)*.805
+                    block(.5+u/length,4.58,25.08-abs(u)*.28,1.02,.58,.44,'trim')
+            # Silhouette of Minerva flanked by smaller rooftop figures.
+            for offset in (0,-23,23,-67,67):
+                bx,by=pos(offset,4 if offset==0 else .2)
+                z=25.2 if offset==0 else 19.9
+                height=1 if not offset else .75
+                block(.5+offset/length,4 if not offset else .2,z,2.6,1.85,.6,'cream')
+                lathe(bx,by,z+.58,[(a*height,b*height) for a,b in [(0,.81),(1.9,.49),(2.7,.72),(2.95,.27),(3.3,.42),(3.68,.4),(3.95,.05)]],'ivory',10)
+            for u in (-80,-42,42,80):
+                block(.5+u/length,.35,6.42,7.8,1.21,12.5,'red')
+                for j in (-2,0,2):
+                    bx,by=pos(u+j,1.03)
+                    cylinder(bx,by,6.9,.47,11.6,'cream',12)
+                block(.5+u/length,.3,18.54,8.5,2,1,'trim')
+                block(.5+u/length,.3,19.54,7.3,1.69,1.74,'brick')
+                block(.5+u/length,.3,21.21,7.8,1.85,.49,'cream')
 
 def tree(x,y,size):
     cylinder(x,y,.2,.33*size,4*size,'earth',6)
@@ -314,9 +353,15 @@ def setup_site(code):
             hero=key=='r5408972'
             wall='brick' if hero else rng.choice(['cream','ash','rose','ivory','shade'])
             h=19 if hero else abs(height) or rng.choice([10,13,16,18,22,26])
+            # Keep the small service blocks below the Writers’ Building cornice.
+            if key in {'w363681624','w363681626','w363681645','w363681653'}:h=6
             begin(('Writers’ Building' if hero else 'Building')+' | OSM '+key)
             profile_mesh(ring,courts,.17,h,wall,'brick' if hero else 'roof')
             facade(ring,h,wall,hero)
+            if hero:
+                for court in courts:
+                    # Windows face into each open courtyard.
+                    facade(court,h,'brick',True,interior=True)
             if not hero:
                 for _ in range(5):
                     x,y=(rng.uniform(min(axis)+3,max(axis)-3) for axis in zip(*ring))
@@ -468,6 +513,7 @@ rows=[]
 for key in ['wide','-2_0','-3_0','-2_-1','-2_-2','-3_-1','-3_-2','-2_1','-3_1']:
     with gzip.open(DATA/(key+'.dat')) as f:rows.extend(json.load(f))
 for code in ['victoria','bbd-bagh']:
+    if '--' in sys.argv and code not in sys.argv[sys.argv.index('--')+1:]:continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     parts=defaultdict(lambda:([],[],[]))
     routes=[]

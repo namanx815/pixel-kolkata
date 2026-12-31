@@ -12,7 +12,7 @@ def save(path,obj):
 search={row[4]:row for row in read(data/'search.dat')}
 features=[]
 byid={p['id']:p for p in rows}
-assert len(rows)==len(byid)==21
+assert len(rows)==len(byid)>=23
 mapped={}
 for path in data.glob('*.dat'):
     if path.stem in ['metro','search']:continue

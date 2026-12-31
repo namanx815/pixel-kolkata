@@ -1,3 +1,4 @@
+import {clockDial} from './street-sculpture.js';
 import {car, project, unproject} from './city.js';
 import {icon} from './ui.js';
 import {drawTrains} from './metro.js';
@@ -7,7 +8,7 @@ const $ = selector => document.querySelector(selector);
 const time = new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const uuid = () => crypto.randomUUID();
-let visitor=uuid();
+export let visitor=uuid();
 try{
   visitor=localStorage.getItem('pixel-guest')||visitor;
   localStorage.setItem('pixel-guest',visitor);
@@ -18,7 +19,7 @@ async function request(url, method='GET', body) {
     headers:{'X-Pixel-Visitor':visitor,...(body?{'Content-Type':'application/json'}:{})},
     body:body ? JSON.stringify(body) : undefined
   });
-  const payload=await response.json();
+  const payload=await response.json().catch(()=>{throw Error('Service unavailable. Try again when connected.')});
   if(!response.ok)throw new Error(payload.error || 'Request failed');
   return payload;
 }
@@ -86,12 +87,13 @@ function weather(){
     const auto=mode.value==='auto';
     const wet=auto?(code>=51||fresh&&c.precipitation>0):mode.value==='rain';
     const fog=auto?[45,48].includes(code):mode.value==='fog';
+    const haze=auto?fresh&&reading.haze:mode.value==='haze';
     const sunset=auto?dusk:mode.value==='sunset';
     const gray=auto?code===3:mode.value==='overcast';
     state.dark=auto?dim&&!sunset:mode.value==='night';
     state.rain=wet?(code>=80?1:.7):0;
     tint.style.background=state.dark?'linear-gradient(#1024519e,#0d214985)':sunset?
-      'linear-gradient(#fc914636,#ffbf6138)':fog?'linear-gradient(#e0eeeaba,#dbe4e441)':
+      'linear-gradient(#fc914636,#ffbf6138)':haze?'linear-gradient(#ebd39c94,#efdfc236)':fog?'linear-gradient(#e0eeeaba,#dbe4e441)':
       wet?'#21375856':gray?'#45608025':'transparent';
     $('#time').textContent=time.format(new Date()).toLowerCase();
     const temp=fresh?Math.round(c.temperature_2m)+'°':'';
@@ -105,6 +107,7 @@ function weather(){
     $('#sunHours').textContent='Sunrise '+time.format(rise)+'  ·  Sunset '+time.format(set);
     $('#sunDetail').textContent=$('#sunHours').textContent;
     document.documentElement.dataset.light=state.dark?'night':sunset?'dusk':'day';
+    $('#tint').dataset.atmosphere=wet?'rain':haze?'haze':fog?'fog':'clear';
     $('#reading').textContent=fresh?
       temp+'C · '+desc+wind+' · '+time.format(c.time*1000)+' IST':
       checked?'Weather is unavailable. Following Kolkata daylight and retrying in 10 minutes.':'Checking current weather…';
@@ -127,6 +130,21 @@ function weather(){
     checked=true;
     apply();
   }
+  async function airQuality(){
+    try{
+      const c=await request('air');
+      if(!Number.isFinite(c.us_aqi)||Math.abs(Date.now()/1000-c.time)>10800)throw Error();
+      const aqi=Math.round(c.us_aqi);
+      $('#airShort').textContent='AQI '+aqi;
+      $('#air').textContent='US AQI '+aqi+' · '+(aqi<=50?'Good':aqi<=100?'Moderate':aqi<=150?'Unhealthy for sensitive groups':aqi<=200?'Unhealthy':aqi<=300?'Very unhealthy':'Hazardous')+
+        (Number.isFinite(c.pm2_5)?' · PM₂.₅ '+Math.round(c.pm2_5)+' µg/m³':'')+' · Model estimate at '+time.format(c.time*1000)+' IST';
+    }catch{$('#airShort').textContent='';$('#air').textContent='Air quality unavailable. Try refreshing.'}
+  }
+  $('#retryWeather').onclick=async e=>{
+    const b=e.currentTarget;b.disabled=true;b.textContent='Checking conditions…';
+    try{await Promise.all([update(),airQuality()])}finally{b.disabled=false;b.textContent='Refresh weather and air'}
+  };
+  airQuality();setInterval(airQuality,1800000);
   mode.onchange=apply;
   apply();
   update();
@@ -135,6 +153,7 @@ function weather(){
   return state;
 }
 
+import {drawTrams} from './trams.js';
 function animate(map,state){
   const sky=$('#sky').getContext('2d');
   const vehicles=$('#motion').getContext('2d');
@@ -146,7 +165,7 @@ function animate(map,state){
     const frame=map.frame();
     if(!frame||!map.view())return;
     const t=motion.matches?0:ms/1000;
-    const factor=1/Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(2400000/(innerWidth*innerHeight))));
+    const factor=Math.max(1,innerWidth/1440,innerHeight/1080);
     const width=Math.ceil(innerWidth/factor),height=Math.ceil(innerHeight/factor);
     for(const layer of [sky,vehicles]){
       if(layer.canvas.width!==width||layer.canvas.height!==height){
@@ -159,7 +178,8 @@ function animate(map,state){
     if($('#map').getAttribute('aria-busy')==='pan')return;
     const {z}=map.view();
     const [cx,cy]=map.screen(0,0);
-    if(z>.6){
+    const roadsVisible=$('#traffic').getAttribute('aria-pressed')!=='true';
+    if(z>.6&&roadsVisible){
       vehicles.setTransform(z/factor,0,0,z/factor,cx/factor,cy/factor);
       for(const {x,y,dx,dy,len,size,seed} of frame.vehicles){
         const n=Math.max(1,Math.round(len/(size>10?24:size<6?51:31)));
@@ -179,6 +199,7 @@ function animate(map,state){
         }
       }
     }
+    if(roadsVisible&&z>.6)drawTrams(vehicles,t,z,cx,cy,factor);
     if(frame.roads){
       vehicles.setTransform(1,0,0,1,0,0);
       vehicles.globalCompositeOperation='destination-in';
@@ -195,7 +216,7 @@ function animate(map,state){
       vehicles.drawImage(sky.canvas,0,0);
       sky.clearRect(0,0,width,height);
     }
-    if(frame.decks&&z>.55){
+    if(roadsVisible&&frame.decks&&z>.55){
       bridgeTraffic(sky,frame.deckIds,t,z,cx,cy,factor,state.dark);
       composite(frame.decks);
     }
@@ -206,13 +227,33 @@ function animate(map,state){
     }
     if(state.dark){
       sky.fillStyle='#ffda8b';
-      for(const [x,y] of frame.lights){
+      for(const [x,y,pole] of frame.lights){
         const px=(x*z+cx)/factor,py=(y*z+cy)/factor;
         if(px<0||py<0||px>width||py>height)continue;
+        if(pole){
+          const radius=Math.min(28,4+z*2.7);
+          const glow=sky.createRadialGradient(px,py,0,px,py,radius);
+          glow.addColorStop(0,'#ffcf61b0');glow.addColorStop(1,'#ffb64e00');
+          sky.globalAlpha=.98;sky.fillStyle=glow;
+          sky.fillRect(px-radius,py-radius,radius*2,radius*2);sky.fillStyle='#ffda8b';
+        }
         sky.globalAlpha=.22;sky.fillRect(px-2,py-2,6,6);
         sky.globalAlpha=.92;sky.fillRect(px,py,2,2);
       }
       sky.globalAlpha=1;
+    }
+    const clock=map.clock;
+    if(clock&&z>=1.5){
+      const [px,py]=map.screen(...project(clock.x,clock.y));
+      if(px>-9*z&&px<innerWidth+9*z&&py>0&&py-42*z<innerHeight){
+        sky.save();sky.setTransform(z/factor,0,0,z/factor,px/factor,py/factor);
+        if(state.dark){
+          const halo=sky.createRadialGradient(-.58,-26.2,.7,-.58,-26.2,5.4);
+          halo.addColorStop(0,'#ffbd51cf');halo.addColorStop(1,'#ffbe5500');
+          sky.fillStyle=halo;sky.fillRect(-6,-32,12,12);
+        }
+        clockDial(sky,state.dark,(Math.floor(Date.now()/60000)+330)%720);sky.restore();
+      }
     }
     if(state.rain){
       sky.strokeStyle='#daeeff99';
@@ -236,14 +277,24 @@ function setupModels(map){
     const id=++sequence;
     if(!modal.open)modal.showModal();
     document.querySelectorAll('[data-model]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.model===name)));
+    const progress=$('#modelProgress'),retry=$('#modelRetry');
+    progress.hidden=false;progress.value=3;retry.hidden=true;
+    retry.onclick=()=>openModel(name);
     note.textContent='Loading 3D model…';
     $('#modelActions').hidden=true;
     try{
+      if(!viewer){
+        const gl=document.createElement('canvas').getContext('webgl2');
+        if(!gl)throw Error('WebGL unavailable');
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
       const {createViewer}=await import('./viewer.bundle.js');
       if(id!==sequence)return;
-      viewer??=createViewer(container);
-      await viewer.show(name);
+      if(!viewer){container.replaceChildren();viewer=createViewer(container)}
+      progress.value=12;
+      await viewer.show(name,value=>{if(id===sequence)progress.value=value},map.selected()?.id==='r5408972');
       if(id!==sequence)return;
+      progress.hidden=true;
       note.textContent='Drag to orbit · Scroll or pinch to zoom';
       $('#modelActions').hidden=false;
     }catch(error){
@@ -253,7 +304,9 @@ function setupModels(map){
       image.src='models/'+name+'-3d.png';
       container.replaceChildren(image);
       viewer=null;
-      note.textContent='Showing the Blender render. Interactive 3D is unavailable.';
+      progress.hidden=true;retry.hidden=false;
+      note.textContent=(error.message==='WebGL unavailable'?'WebGL 2 is unavailable.':'The 3D model could not load.')+' Showing a static render.';
+      image.onerror=()=>{note.textContent='The 3D view and render are unavailable. Please retry.'};
     }
   }
   $('#modelButton').onclick=()=>openModel(['r5408972','w52097620'].includes(map.selected()?.id)?'bbd-bagh':'victoria');
@@ -283,12 +336,13 @@ export function installLive(map){
     const id=++reportVersion;
     const reports=$('#reports'), markers=$('#roadPins');
     try{
-      const {items,canPost}=await request('traffic');
+      const {items,canPost,own}=await request('traffic');
+      $('#withdraw').hidden=!own;
       if(id!==reportVersion)return;
       $('#addReport').disabled=!canPost;
       reports.replaceChildren();
       markers.replaceChildren();
-      if(!items.length)reports.innerHTML='<p>No community reports in the last 30 minutes.</p>';
+      if(!items.length)reports.innerHTML='<p>No road has enough matching reports yet.</p>';
       for(const item of items) {
         const line=document.createElement('div');
         line.className='bar';
@@ -299,17 +353,8 @@ export function installLive(map){
           if(innerWidth<680)close();
         };
         const age=document.createElement('small');
-        age.textContent=time.format(item.created);
+        age.textContent=item.votes+' reports · '+time.format(item.created);
         line.append(jump,age);
-        if(item.mine){
-          const remove=document.createElement('button');
-          remove.textContent='Withdraw';
-          remove.onclick=async()=>{
-            try{await request('traffic','DELETE');loadTraffic();}
-            catch{map.notify('Could not withdraw this report.');}
-          };
-          line.append(remove);
-        }
         reports.append(line);
         const pin=jump.cloneNode(true);
         pin.dataset.x=item.x;
@@ -322,6 +367,10 @@ export function installLive(map){
     }catch{reports.innerHTML='<p>Community reports are temporarily unavailable.</p>';markers.replaceChildren();}
   }
   setInterval(()=>{if(!document.hidden&&!$('#trafficBox').hidden)loadTraffic();},30000);
+  $('#withdraw').onclick=async()=>{
+    try{await request('traffic','DELETE');map.notify('Report withdrawn');loadTraffic()}
+    catch{map.notify('Could not withdraw this report.')}
+  };
   $('#addReport').onclick=()=>{
     picking='traffic';
     $('#trafficBox').hidden=true;
@@ -335,20 +384,23 @@ export function installLive(map){
     $('#roadPins').hidden=false;
     loadTraffic();
   };
-  for(const choice of document.querySelectorAll('#choices button')){
-    choice.onclick=async()=>{
-      const options=[...document.querySelectorAll('#choices button')];
-      options.forEach(button=>button.disabled=true);
-      try{
-        await request('traffic','POST',{...reportSpot,condition:choice.textContent});
-        $('#reportForm').close();
-        map.notify('Road report shared for 30 minutes');
-      }catch{
-        $('#reportForm').close();
-        map.notify('Road report could not be saved.');
-      }finally{options.forEach(button=>button.disabled=false);}
-    };
-  }
+  const options=[...document.querySelectorAll('#choices button')];
+  const send=$('#sendRoad');
+  for(const choice of options)choice.onclick=()=>{
+    options.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
+    send.disabled=false;
+  };
+  send.onclick=async()=>{
+    send.disabled=true;
+    const condition=options.find(b=>b.getAttribute('aria-pressed')==='true')?.textContent;
+    options.forEach(b=>b.disabled=true);
+    try{
+      await request('traffic','POST',{...reportSpot,condition});
+      $('#reportForm').close();
+      map.notify('Report received. It expires in 30 minutes.');
+    }catch(error){$('#roadError').textContent=error.message;send.disabled=false}
+    finally{options.forEach(b=>b.disabled=false)}
+  };
   function recenter(){
     if($('#trafficBox').hidden||!map.view())return;
     const {u,v,z}=map.view();
@@ -358,12 +410,7 @@ export function installLive(map){
     const point=new URLSearchParams({lat,lon,zoom});
     if(point.toString()===trafficPoint)return;
     trafficPoint=point.toString();
-    const frame=document.createElement('iframe');
-    frame.title='Waze live road conditions in Kolkata';
-    frame.src='https://embed.waze.com/iframe?'+trafficPoint;
-    frame.allowFullscreen=true;
-    $('#trafficMap').replaceChildren(frame);
-    $('#trafficLink').href='https://www.waze.com/live-map?'+trafficPoint;
+    $('#trafficLink').href='https://waze.com/ul?ll='+lat+','+lon+'&z='+zoom+'&utm_source=pixel_kolkata';
   }
 
   function stopPicking(){
@@ -378,7 +425,7 @@ export function installLive(map){
     for(const popup of document.querySelectorAll('.popup'))popup.hidden=true;
     pins.hidden=true;
     $('#roadPins').hidden=true;
-    $('#trafficMap').replaceChildren();
+    queueMicrotask(map.remember);
     trafficPoint='';
   }
   function open(button,panel){
@@ -388,19 +435,30 @@ export function installLive(map){
     $(panel).hidden=false;
     $(button).setAttribute(button==='#conditions'?'aria-expanded':'aria-pressed','true');
     if(panel==='#trafficBox'){
+      const layer=$('#motion'),context=layer.getContext('2d');
+      context.resetTransform();context.clearRect(0,0,layer.width,layer.height);
       $('#roadPins').hidden=false;
-      loadTraffic();
-      recenter();
+      $('#reports').textContent='Checking road reports…';
+      loadTraffic();recenter();
     }
     if(panel==='#memoryBox'){
       pins.hidden=false;
       if(!draft)load();
     }
   }
+  $('#weatherMode').addEventListener('change',map.remember);
+  function restore(parts){
+    const mode=$('#weatherMode'),filter=parts.find(k=>k.startsWith('wx-'))?.slice(3);
+    mode.value=[...mode.options].some(o=>o.value===filter)?filter:'auto';mode.onchange();
+    close();
+    if(parts.includes('traffic'))open('#traffic','#trafficBox');
+    if(parts.includes('memories'))open('#memories','#memoryBox');
+  }
   $('#conditions').onclick=()=>open('#conditions','#weatherBox');
   $('#memories').onclick=()=>open('#memories','#memoryBox');
   $('#traffic').onclick=()=>open('#traffic','#trafficBox');
-  $('#syncTraffic').onclick=()=>{trafficPoint='';recenter();};
+  $('#syncTraffic').onclick=()=>{trafficPoint='';recenter();map.notify('Waze link updated for the current map centre')};
+  $('#trafficLink').addEventListener('click',recenter);
   document.querySelectorAll('.shut').forEach(button=>button.onclick=close);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').open)close();});
 
@@ -434,9 +492,22 @@ export function installLive(map){
           }catch{remove.disabled=false;map.notify('Could not delete. Please try again.');}
         };
         footer.append(remove);
+      }else{
+        const flag=document.createElement('button');flag.textContent='Report';
+        flag.onclick=async()=>{
+          if(!confirm('Hide this memory and send it for review?'))return;
+          flag.disabled=true;
+          try{
+            await request('memories/report','POST',{id:item.id});
+            entries=entries.filter(entry=>entry.id!==item.id);render();
+            map.notify('Thank you. This memory is hidden for review.');
+          }catch(err){flag.disabled=false;map.notify(err.message)}
+        };
+        footer.append(flag);
       }
       article.append(title,message,footer);
       posts.append(article);
+      if(item.flagged)continue;
       const pin=document.createElement('button');
       pin.title=item.place;
       pin.setAttribute('aria-label','Read memory at '+item.place);
@@ -464,8 +535,8 @@ export function installLive(map){
       const next=append?[...entries,...payload.items]:payload.items;
       $('#older').hidden=!payload.more;
       $('#addMemory').disabled=!payload.canPost;
-      $('#addMemory').title=payload.canPost?'':'Sign in to post a memory';
-      if(quiet && entries.length && entries.map(m=>m.id).join()===next.map(m=>m.id).join())return;
+      $('#addMemory').title=payload.canPost?'':'Posting is unavailable in this browser';
+      if(quiet && entries.length && entries.map(m=>m.id+':'+m.flagged).join()===next.map(m=>m.id+':'+m.flagged).join())return;
       entries=next;
       render();
     }catch{
@@ -505,6 +576,8 @@ export function installLive(map){
     if(picking==='traffic'){
       stopPicking();
       reportSpot={x,y};
+      send.disabled=true;$('#roadError').textContent='';
+      options.forEach(b=>b.setAttribute('aria-pressed','false'));
       $('#reportForm').showModal();
       return;
     }
@@ -559,5 +632,5 @@ export function installLive(map){
     $('#pick').firstChild.textContent='Tap the spot that needs correcting ';
     $('#pick').hidden=false;$('#map').classList.add('picking');
   }
-  return {paint,recenter,feedback,picking:()=>picking};
+  return {paint,recenter,feedback,restore,picking:()=>picking};
 }

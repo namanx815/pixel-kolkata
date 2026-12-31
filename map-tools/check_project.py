@@ -23,7 +23,7 @@ def main():
 
     for path in [*Path(__file__).parent.glob("*.py"), ROOT / "examples/bbd-bagh/build_bbd_bagh.py"]:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-    for path in [APP / "viewer.js", *sorted((APP / "dist").glob("*/*.js"))]:
+    for path in [APP / "viewer.js", APP / "deep-zoom.js", *sorted((APP / "worker").glob("*.js")), *sorted((APP / "dist").glob("*/*.js"))]:
         run(node, "--check", str(path))
 
     for project, prefix in [(ROOT, "kolkata"), (ROOT / "pixel-city-kit", "city")]:
@@ -47,6 +47,7 @@ def main():
     if not manifest.get("attribution") or not manifest.get("licence"):
         sys.exit("Missing map attribution.")
     run(sys.executable, "-X", "utf8", ".agents/skills/kolkata-qa/scripts/check_map.py")
+    run(sys.executable, "-X", "utf8", "map-tools/check_scenery.py")
     run(node, "map-tools/check_train_service.mjs")
     run(sys.executable, "-X", "utf8", "pixel-city-kit/tools/check_city.py", "--demo")
     print("PASS  Application syntax, migrations, agent workflows and map checks")

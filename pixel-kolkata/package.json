@@ -2,9 +2,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:zoom": "esbuild deep-zoom.js --bundle --minify --format=esm --outfile=dist/client/deep-zoom.bundle.js",
+    "build:worker": "esbuild worker/index.js --bundle --format=esm --platform=browser --outfile=dist/server/index.js",
     "build:viewer": "esbuild viewer.js --bundle --minify --format=esm --outfile=dist/client/viewer.bundle.js"
   },
   "devDependencies": {
+    "openseadragon": "6.1.1",
     "esbuild": "0.25.11",
     "three": "0.180.0"
   }

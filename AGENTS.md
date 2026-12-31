@@ -45,7 +45,8 @@ A `$kolkata-…` shortcut loads the matching workflow in the current chat. To re
 
 ## Shared conventions
 
-- The map, controls and data live in `pixel-kolkata/dist/client/`. The server is `pixel-kolkata/dist/server/index.js`, with D1 migrations in `pixel-kolkata/drizzle/`.
+- The map, controls and data live in `pixel-kolkata/dist/client/`. Edit `pixel-kolkata/worker/` and run `npm run build:worker` from the application directory to generate `pixel-kolkata/dist/server/index.js`, with D1 migrations in `pixel-kolkata/drizzle/`.
+- See [development](docs/development.md) for rebuilding the scenery, OpenSeadragon and preview layers. Keep checks against raw extracts separate from portable offline validation.
 - Change `pixel-kolkata/viewer.js` for WebGL work, then run `npm run build:viewer` from the site directory. The generated bundle is served from the client directory.
 - The Blender generator, map compilers and validators live in `map-tools/`. Inspect paths and outputs before running a generator. Some scripts rewrite checked-in assets or expect extracts that may be absent.
 - For Kolkata's building and street layers, use the dated regional PBF with `extract_facilities.py` and `extract_streets.py` from `map-tools/`. Run `build_network.py`, `build_structures.py` and then `build_streets.py` to refresh the derived JSON. Review changes to station service and elevated sections against evidence. Run `check_facilities_and_metro.py`, then test the street-level artwork and update affected previews. Keep raw extracts and release archives outside the hosted checkout.

@@ -19,7 +19,7 @@ with sync_playwright() as p:
           const p=places[i];
           const [u,y]=city.project(p.x,p.y);
           const drawing=city.art[p.id];
-          const v=y-(drawing?drawing[4]*(drawing[5]-.45):p.id==='r17304258'?18:10);
+          const v=y-(p.lift??(drawing?drawing[4]*(drawing[5]-.45):p.id==='r17304258'?18:10));
           const image=await city.renderCity({u,v,z:p.z*.62},1100,970,places,true,1);
           const blob=await image.convertToBlob({type:'image/webp',quality:.88});
           return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(blob)})

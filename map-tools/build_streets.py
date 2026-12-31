@@ -20,7 +20,7 @@ for k,(t,g) in rows.items():
     if abs(pt.x)<12000 and abs(pt.y)<12000:shops[k]=(pt,kind)
 data={'source':'street-source.jsonl.gz · '+profiles['meta']['snapshot'],'attribution':profiles['meta']['attribution'],
       'licence':profiles['meta']['licence'],'provider':profiles['meta']['source'],
-      'method':'Rail spans use bridge-tagged subway ways on the five routes. Tunnel ways are excluded. A station building is used only where it contains the source stop. Canopy cross-sections, pier spacing, heights and trains are illustrative. Unnamed shop art includes generic street activity. Storefront context uses matching way IDs or a unique containing outline, not business names. No live vehicle locations.',
+      'method':'Rail spans use bridge-tagged subway ways on the five routes. Tunnel ways are excluded. A station building is used only where it contains the source stop. Canopy cross-sections, pier spacing, heights and trains are illustrative. Frontages use matching way IDs or a unique containing outline. See public-realm.json for named signs and mapped kiosks. Pedestrians and parked bikes are illustrative. No live vehicle locations.',
       'spans':[],'stops':[],'fronts':{},'shops':[],'roads':{}}
 elevated={}
 for line in n['lines']:
