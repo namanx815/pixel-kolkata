@@ -38,6 +38,8 @@ for p in rows:
     features.append({'type':'Feature','id':k,'properties':props,'geometry':{'type':'Point','coordinates':[round(88.38+x/102840,7),round(22.56-y/110740,7)]}})
 save(data/'places.geojson',{'type':'FeatureCollection','features':features,'attribution':'© OpenStreetMap contributors','licence':'ODbL 1.0'})
 meta=json.loads((data/'map.json').read_bytes())
+meta['venues.json']={'scope':'Airport, grounds, golf, parks and northern map extension. See venues.json meta for the separate source snapshot and methods.','extent':'The base atlas spans ±12000 m. The airport layer also covers x 4450 to 8800 and y -13900 to -12000.','references':'design-sources.json'}
+meta['arteries.json']='Simplified avenue geometry for illustrative low-zoom illumination. Aviation paths excluded.'
 meta['landmark_review']={'outline_or_way':len(mapped),'matching_place_index':len(rows)-len(mapped),'scope':'Comparison against the local extract. Building checks use the overall outline, including courtyards. Street and area pins indicate a focus within the feature. Decorative models approximate actual geometry.','changes':['Eden Gardens now uses the outer stands','Prinsep Ghat now uses the James Prinsep memorial','Biswa Bangla Gate now uses the viewing gallery and crossing arches'],'evidence':'places.geojson'}
 save(data/'map.json',meta)
 print('Map checks',len(mapped),'geometries and',len(rows)-len(mapped),'index matches, all passed.')

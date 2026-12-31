@@ -633,6 +633,216 @@
           22.5122304
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "w219243641",
+      "properties": {
+        "name": "Kolkata Airport",
+        "source_url": "https://www.openstreetmap.org/way/219243641",
+        "evidence_ids": [
+          "osm:w219243641"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://rmjm.com/portfolio/nscb-international-airport/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4393154,
+          22.6421745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w657521034",
+      "properties": {
+        "name": "Mohun Bagan Ground",
+        "source_url": "https://www.openstreetmap.org/way/657521034",
+        "evidence_ids": [
+          "osm:w657521034"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/Mohun_Bagan_Ground"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3422423,
+          22.5619144
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w623549475",
+      "properties": {
+        "name": "East Bengal Ground",
+        "source_url": "https://www.openstreetmap.org/way/623549475",
+        "evidence_ids": [
+          "osm:w623549475"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://en.wikipedia.org/wiki/East_Bengal_Ground"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3437495,
+          22.5594582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w102784456",
+      "properties": {
+        "name": "Mohammedan Sporting Ground",
+        "source_url": "https://www.openstreetmap.org/way/102784456",
+        "evidence_ids": [
+          "osm:w102784456"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://mohammedansc.in/history"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3458596,
+          22.5623659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w162339433",
+      "properties": {
+        "name": "Central Park",
+        "source_url": "https://www.openstreetmap.org/way/162339433",
+        "evidence_ids": [
+          "osm:w162339433"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://timesofindia.indiatimes.com/city/kolkata/camera-fee-will-not-be-charged-twice-at-banabitan/articleshow/98032132.cms"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4163477,
+          22.5865848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w30990628",
+      "properties": {
+        "name": "Tollygunge Club",
+        "source_url": "https://www.openstreetmap.org/way/30990628",
+        "evidence_ids": [
+          "osm:w30990628"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://tollygungeclub.org/golf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3422326,
+          22.4934838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w31295382",
+      "properties": {
+        "name": "Royal Calcutta Golf Club",
+        "source_url": "https://www.openstreetmap.org/way/31295382",
+        "evidence_ids": [
+          "osm:w31295382"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://rcgc.in/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.355107,
+          22.4929601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w1553210364",
+      "properties": {
+        "name": "Calcutta Cricket and Football Club",
+        "source_url": "https://www.openstreetmap.org/way/1553210364",
+        "evidence_ids": [
+          "osm:w1553210364"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the matching OSM ID in the local place index",
+        "note_source": "https://www.ccfc1792.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3637806,
+          22.5333068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w469883540",
+      "properties": {
+        "name": "Mohor Kunja",
+        "source_url": "https://www.openstreetmap.org/way/469883540",
+        "evidence_ids": [
+          "osm:w469883540"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://www.telegraphindia.com/my-kolkata/news/kolkata-municipal-corporation-chalks-overhaul-plan-for-mohor-kunja/cid/1873851"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3448483,
+          22.5437638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "w35875337",
+      "properties": {
+        "name": "Deshapriya Park",
+        "source_url": "https://www.openstreetmap.org/way/35875337",
+        "evidence_ids": [
+          "osm:w35875337"
+        ],
+        "basis": "estimate",
+        "method": "Focus checked against the mapped outline or way in the local OSM extract",
+        "note_source": "https://dks1928.com/public/index.php/history"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3535123,
+          22.5184071
+        ]
+      }
     }
   ],
   "attribution": "© OpenStreetMap contributors",

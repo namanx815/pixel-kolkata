@@ -226,6 +226,119 @@
       "references": [
         "https://museumsofindia.gov.in/repository/record/vmh_kol-R1373-C2213-507"
       ]
+    },
+    {
+      "ids": [
+        "w28223030",
+        "r2072813",
+        "r2425698",
+        "w28223028"
+      ],
+      "description": "Salt Lake Stadium uses the mapped stadium and pitch. The two overlapping building relations are suppressed. Seats, running lanes, open canopy and roof lighting are illustrated.",
+      "references": [
+        "https://en.wikipedia.org/wiki/Salt_Lake_Stadium",
+        "https://timesofindia.indiatimes.com/city/kolkata/enjoy-soccer-days-of-blackouts-are-gone/articleshow/19209395.cms"
+      ]
+    },
+    {
+      "ids": [
+        "w219243641",
+        "w64689452",
+        "w372403771"
+      ],
+      "description": "The CCU terminal outline, aerodrome, taxiways, runway centre lines, jet bridges, stands and aprons come from OSM. Aircraft identifiers and movements are fictional. Roof bays, lighting and markings are visual approximations.",
+      "references": [
+        "https://rmjm.com/portfolio/nscb-international-airport/"
+      ]
+    },
+    {
+      "ids": [
+        "w657521034",
+        "w102784453"
+      ],
+      "description": "Mohun Bagan Ground. The course or field uses mapped geometry. Stands, flags and finishes are illustrative.",
+      "references": [
+        "https://en.wikipedia.org/wiki/Mohun_Bagan_Ground"
+      ]
+    },
+    {
+      "ids": [
+        "w623549475",
+        "w102784455"
+      ],
+      "description": "East Bengal Ground. The course or field uses mapped geometry. Stands, flags and finishes are illustrative.",
+      "references": [
+        "https://en.wikipedia.org/wiki/East_Bengal_Ground"
+      ]
+    },
+    {
+      "ids": [
+        "w102784456",
+        "w654688138"
+      ],
+      "description": "Mohammedan Sporting Ground. The course or field uses mapped geometry. Stands, flags and finishes are illustrative.",
+      "references": [
+        "https://mohammedansc.in/history"
+      ]
+    },
+    {
+      "ids": [
+        "w162339433",
+        "w23104338",
+        "w23104342"
+      ],
+      "description": "Central Park lake, paths and park boundary. Planting and bridge appearance are illustrative.",
+      "references": [
+        "https://timesofindia.indiatimes.com/city/kolkata/camera-fee-will-not-be-charged-twice-at-banabitan/articleshow/98032132.cms"
+      ]
+    },
+    {
+      "ids": [
+        "w30990628"
+      ],
+      "description": "Tollygunge Club. The course or field uses mapped geometry. Stands, flags and finishes are illustrative.",
+      "references": [
+        "https://tollygungeclub.org/golf"
+      ]
+    },
+    {
+      "ids": [
+        "w31295382"
+      ],
+      "description": "Royal Calcutta Golf Club. The course or field uses mapped geometry. Stands, flags and finishes are illustrative.",
+      "references": [
+        "https://rcgc.in/"
+      ]
+    },
+    {
+      "ids": [
+        "w1553210364",
+        "w121988216"
+      ],
+      "description": "CC&FC grounds with an oval, cricket square, swimming pool and tennis courts. Playing surfaces and markings are illustrated.",
+      "references": [
+        "https://www.ccfc1792.com/"
+      ]
+    },
+    {
+      "ids": [
+        "w469883540"
+      ],
+      "description": "Mohor Kunja uses the actual garden boundaries, with decorative planting.",
+      "references": [
+        "https://www.telegraphindia.com/my-kolkata/news/kolkata-municipal-corporation-chalks-overhaul-plan-for-mohor-kunja/cid/1873851"
+      ]
+    },
+    {
+      "ids": [
+        "w35875337",
+        "w118514018"
+      ],
+      "description": "The adjoining DKS plot is mapped as a single building. The illustration interprets its tennis courts, pool and clubhouse as a sports campus. Positions and equipment are approximate.",
+      "references": [
+        "https://dks1928.com/public/index.php/history",
+        "https://timesofindia.indiatimes.com/city/kolkata/pre-independence-s-kolkata-club-celebrates-97th-anniv-with-new-wing/articleshow/119174908.cms"
+      ]
     }
   ]
 }

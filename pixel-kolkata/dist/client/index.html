@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="live.css">
   <link rel="stylesheet" href="hud.css">
   <link rel="stylesheet" href="access.css">
+  <link rel="stylesheet" href="venue-ui.css">
 </head>
 <body>
   <main aria-label="Interactive map of Kolkata">
@@ -66,6 +67,7 @@
       <button id="illustrations" title="Switch to Base Map (L)" aria-pressed="true"><i data-icon="layers"></i><span id="artLabel">AI Art</span></button>
       <button id="labels" title="Place and street names (N)" aria-label="Place and street names" aria-pressed="true"><i data-icon="tag"></i><span>Labels</span></button>
       <button id="metro" title="Metro routes and stations (M)" aria-label="Metro routes and stations" aria-pressed="false"><i data-icon="metro"></i><span>Metro</span></button>
+      <button id="flights" aria-pressed="false" title="Simulated aircraft at Kolkata Airport"><i data-icon="plane"></i><span>Flights</span></button>
       <button id="traffic" aria-pressed="false"><i data-icon="car"></i>Traffic</button>
       <button id="places" aria-pressed="true"><i data-icon="places"></i><span>Places</span><i data-icon="check"></i></button>
     </aside>
@@ -173,6 +175,13 @@
     <h2 id="placeTitle"></h2><p id="placeNote"></p>
     <a id="learn" target="_blank" rel="noopener">Read more</a> <button id="cardLanguage" lang="bn">বাংলা</button>
   </article>
+  <div class="panel" id="airPanel" role="group" aria-label="Simulated airport activity" hidden>
+    <span id="flightMode"><i data-icon="plane"></i><span>CCU · Simulated</span></span>
+    <button id="airTerminal">Terminal</button>
+    <button id="airField">Airfield</button>
+    <button id="airClose" title="Turn off simulated flights" aria-label="Turn off simulated flights">×</button>
+  </div>
+  <button id="locator" class="panel" title="Jump on the city map" aria-label="City locator. Click a location or press Enter for the whole city."><canvas width="300" height="324" aria-hidden="true"></canvas><span>▲ N</span></button>
   <aside id="mapControls" aria-label="Map navigation">
     <button id="compass" class="panel" title="North and city overview" aria-label="North points to the upper left. Show entire city"><span>N</span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 1L20 14H8Z" fill="#fe7858"/><path d="M14 27L20 14H8Z" fill="#fff3d5"/></svg></button>
     <button id="overview" class="panel" title="Fit whole city (0)" aria-label="Fit whole city"><i data-icon="fit"></i></button>
@@ -202,6 +211,7 @@
     <p>Metro routes and stops were reviewed on 30 December 2026. Dashes mark tunnels. Trains and countdowns are simulations. Check <a href="https://mtp.indianrailways.gov.in/ministry/about-us" target="_blank" rel="noopener">Metro Railway Kolkata</a> before travelling.</p>
     <p>Shop signs use mapped businesses. The exact entrance, façade and opening status are unverified. Lamps include mapped poles and estimated spacing on streets marked as lit. Some dividers are inferred between opposing one-way roads. Monuments are stylized. See the <a href="data/public-realm.json">street details and sources</a>.</p>
     <p>Buildings and monuments use local references. Market stalls, garden layouts and play equipment illustrate each setting. See the <a href="data/design-sources.json">design references</a> and <a href="data/scenery.json">mapped scenery</a>.</p>
+    <p>Flights at Kolkata Airport are simulated. PK numbers are fictional and do not show live services. Aircraft follow mapped taxiway and runway paths. The stadium and stands are illustrated from mapped ground and pitch outlines. See <a href="data/venues.json">venue geometry</a>, the <a href="https://rmjm.com/portfolio/nscb-international-airport/">terminal designers</a> and <a href="https://timesofindia.indiatimes.com/city/kolkata/enjoy-soccer-days-of-blackouts-are-gone/articleshow/19209395.cms">stadium lighting reference</a>.</p>
     <p>Pan, zoom and tiles use <a href="openseadragon-license.txt">OpenSeadragon</a>.</p>
     <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0 via <a href="https://download.geofabrik.de/asia/india/eastern-zone.html">Geofabrik</a>. Explore the <a href="data/map.json">map sources</a>, <a href="data/network.json">Metro</a>, <a href="data/structures.json">buildings</a>, <a href="data/crossings.json">bridges</a> and <a href="data/extras.json">tram tracks and local places</a>.</p>
     <h2>Weather and travel</h2>

@@ -48,6 +48,7 @@ def main():
         sys.exit("Missing map attribution.")
     run(sys.executable, "-X", "utf8", ".agents/skills/kolkata-qa/scripts/check_map.py")
     run(sys.executable, "-X", "utf8", "map-tools/check_scenery.py")
+    run(sys.executable, "-X", "utf8", "map-tools/check_venues.py")
     run(node, "map-tools/check_train_service.mjs")
     run(sys.executable, "-X", "utf8", "pixel-city-kit/tools/check_city.py", "--demo")
     print("PASS  Application syntax, migrations, agent workflows and map checks")

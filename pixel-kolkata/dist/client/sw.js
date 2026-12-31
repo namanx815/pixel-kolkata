@@ -1,7 +1,7 @@
-const cacheName='pixel-kolkata-shell-20261231-v9';
+const cacheName='pixel-kolkata-shell-20270101-v10';
 const shell=['./','index.html','first-map.js','boot.js','app.js','ui.js','city.js','trams.js','metro.js','live.js',
   'crossings.js','structures.js','rail-service.js','tiles.js','deep-zoom.bundle.js','heritage-blocks.js','public-realm.js','data/public-realm.json','tiles-worker.js','vehicles.js','elevated.js',
-  'street-art.js','street-sculpture.js','gardens.js','skyline.js','bazaars.js','data/scenery.json','places.json','style.css','hud.css','access.css','live.css','dmsans.woff2','jersey.woff2',
+  'street-art.js','street-sculpture.js','gardens.js','skyline.js','bazaars.js','grounds.js','venues.js','air-traffic.js','venue-ui.css','data/venues.json','data/arteries.json','locator.js','locator.webp','data/scenery.json','places.json','style.css','hud.css','access.css','live.css','dmsans.woff2','jersey.woff2',
   'bengali.woff2','data/courtyards.json','data/structures.json','data/streets.json','data/crossings.json',
   'data/network.json','data/extras.json','start.webp','thumbs/w36165294.webp','share.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{

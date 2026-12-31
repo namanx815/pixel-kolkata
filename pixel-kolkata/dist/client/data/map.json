@@ -196,8 +196,8 @@
     "verifiability": "3 · stable OSM IDs and extract hash"
   },
   "landmark_review": {
-    "outline_or_way": 23,
-    "matching_place_index": 7,
+    "outline_or_way": 32,
+    "matching_place_index": 8,
     "scope": "Comparison against the local extract. Building checks use the overall outline, including courtyards. Street and area pins indicate a focus within the feature. Decorative models approximate actual geometry.",
     "changes": [
       "Eden Gardens now uses the outer stands",
@@ -205,5 +205,11 @@
       "Biswa Bangla Gate now uses the viewing gallery and crossing arches"
     ],
     "evidence": "places.geojson"
-  }
+  },
+  "venues.json": {
+    "scope": "Airport, grounds, golf, parks and northern map extension. See venues.json meta for the separate source snapshot and methods.",
+    "extent": "The base atlas spans ±12000 m. The airport layer also covers x 4450 to 8800 and y -13900 to -12000.",
+    "references": "design-sources.json"
+  },
+  "arteries.json": "Simplified avenue geometry for illustrative low-zoom illumination. Aviation paths excluded."
 }

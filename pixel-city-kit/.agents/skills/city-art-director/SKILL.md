@@ -18,3 +18,5 @@ Compare identical camera positions with art enabled and disabled. Review at dist
 Use unbranded windows or doors for unknown buildings. Reserve signs, counters and freestanding kiosks for matching mapped features. Never select a business type from a random seed. For elongated landmarks or compounds, draw each visible wall on the traced edge, preserve negative spaces and scale a focal ornament to its own building rather than the compound. Check front, base and night views against the same camera.
 
 For street scenes, draw a market only at a mapped produce shop or documented market. Keep the shape of courtyards and check the edges of each stall against the final street and building mask. Show the arrangement as an illustration. Derive garden styles from documented themes, preserve mapped paths and distinguish real trees from decorative plantings.
+
+For sports grounds, find the exterior shell and playing field separately. Deduplicate overlapping building relations before drawing the stands. Orient field markings to the actual pitch and verify whether lighting comes from masts or a roof. Check at club, district and city scales.

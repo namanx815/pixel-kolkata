@@ -8,6 +8,12 @@ Explore Kolkata in an isometric map with Bengali and English labels. Follow a tr
 
 Try [Lake Town Clock Tower](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#lake-town-clock-tower), [The 42](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#the-42), [Kole Market](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#kole-market) and [Eco Park’s Rose Garden](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#rose-garden). The clock shows Kolkata time. Buildings, planting and market scenes are illustrations. The [design references](pixel-kolkata/dist/client/data/design-sources.json) describe their sources and limitations.
 
+### Explore Kolkata Airport and the stadiums
+
+Open [the integrated terminal](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#kolkata-airport) and switch to [the full airfield](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#ccu-airfield) to see both runways. Use **Layers → Flights** to return to the airport. Aircraft movements and PK numbers are fictional. The map is for exploration only.
+
+Visit [Salt Lake Stadium](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#salt-lake-stadium), [Mohun Bagan Ground](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#mohun-bagan-ground) or [Central Park](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#central-park). Press **0** for the numbered city overview. On larger screens, click the locator in the lower right to jump to another neighbourhood.
+
 ## Try the map locally
 
 Run the following commands with Python 3.11 or newer.

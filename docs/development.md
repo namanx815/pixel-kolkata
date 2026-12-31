@@ -10,6 +10,8 @@ Run the commands below from the repository root. The checked-in client is ready 
 | Map drawing, tile cache and workers | [city.js](../pixel-kolkata/dist/client/city.js), [tiles.js](../pixel-kolkata/dist/client/tiles.js), [tiles-worker.js](../pixel-kolkata/dist/client/tiles-worker.js) |
 | Buildings and street life | [structures.js](../pixel-kolkata/dist/client/structures.js), [street-art.js](../pixel-kolkata/dist/client/street-art.js), [vehicles.js](../pixel-kolkata/dist/client/vehicles.js) |
 | Skyline, monuments, markets and parks | [skyline.js](../pixel-kolkata/dist/client/skyline.js), [street-sculpture.js](../pixel-kolkata/dist/client/street-sculpture.js), [bazaars.js](../pixel-kolkata/dist/client/bazaars.js), [gardens.js](../pixel-kolkata/dist/client/gardens.js) |
+| Airport and sport | [venues.js](../pixel-kolkata/dist/client/venues.js), [grounds.js](../pixel-kolkata/dist/client/grounds.js), [air-traffic.js](../pixel-kolkata/dist/client/air-traffic.js) |
+| Overview and navigation | [locator.js](../pixel-kolkata/dist/client/locator.js), [venue-ui.css](../pixel-kolkata/dist/client/venue-ui.css) |
 | Transport | [rail-service.js](../pixel-kolkata/dist/client/rail-service.js), [metro.js](../pixel-kolkata/dist/client/metro.js), [elevated.js](../pixel-kolkata/dist/client/elevated.js), [crossings.js](../pixel-kolkata/dist/client/crossings.js) |
 | Weather and community | [live.js](../pixel-kolkata/dist/client/live.js), [Worker](../pixel-kolkata/worker/index.js), [migrations](../pixel-kolkata/drizzle/) |
 
@@ -46,6 +48,7 @@ python map-tools/check_anchors.py
 For browser checks, start [the static preview](../README.md#try-the-map-locally) on port 8794. The test uses installed Chrome through Playwright and intercepts API requests locally. Run each test in a separate invocation to avoid competing for the same browser resources.
 
 ```sh
+python map-tools/check_airport.py
 python map-tools/check_heritage.py
 python map-tools/check_offline.py
 python map-tools/smoke_explore.py
@@ -74,5 +77,13 @@ The map compilers overwrite checked-in assets. Work on a branch with a clean che
 5. Check the diff, transport tests and source offsets. Review tunnel portals, short connecting spans and station buildings in the browser. Regenerate affected previews with `python map-tools/build_previews.py <OSM-ID>` against the local preview.
 6. To regenerate the full preview and thumbnail set with installed Chrome, run `node map-tools/build_pixel_art.mjs <directory-with-puppeteer-core>` from the root against the static preview on port 8794. The directory argument is a Node project with puppeteer-core installed. Run `python map-tools/validate_places.py` and review the resulting files.
 7. Keep the source attribution and ODbL notice with any redistributed map database. Review [the OpenStreetMap copyright guidance](https://www.openstreetmap.org/copyright) before redistribution.
+
+### Airport and sports layers
+
+Run `python map-tools/extract_venues.py` and then `python map-tools/build_venues.py` from the root after compiling the base cells. These tools use the PBF checksum in `structures.json`. The older base atlas and the newer venue extract have different snapshot dates. Check each against its own metadata. Keep `venues-source.jsonl.gz` outside Git.
+
+The airport extends past the original northern edge. `data/venues.json` holds the additional context, venue polygons, mapped stands, golf and park paths. `data/arteries.json` contains simplified streets for the low-zoom night view. For existing atlas cells, exclude runway and taxiway IDs at runtime as well as in the compiler. Preserve independent public road traffic. Keep the on-screen simulation notice and the shared layer state consistent.
+
+Run `python map-tools/check_venues.py` offline. The separate browser check exercises aircraft, navigation, mobile framing and airport road separation. Append OSM IDs to the pixel art build command to regenerate selected previews only, or pass `--locator` for the small overview.
 
 The separate [B.B.D. Bagh study](../examples/bbd-bagh/bbd-bagh-quality.md) includes its own input, Blender script and sample GeoJSON. It is independent of the city-wide generation path.

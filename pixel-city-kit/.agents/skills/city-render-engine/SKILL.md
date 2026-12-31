@@ -14,3 +14,5 @@ For a new build, render a small original local scene first. Add pan, cursor-cent
 Measure initial preview, detailed tile completion, long jumps, warm panning and low-memory behavior separately. Report device, viewport, pixel ratio and frame-time distribution. Exercise reduced motion and interrupted transitions. Recheck the preview against current geometry after artwork changes.
 
 When using OpenSeadragon with procedural tiles, choose a padded world from the local bounds. Convert the isometric origin to image-width units. Use a zero-rotation viewport and the same tile source for visible ranges and screen rectangles. Carry the level to each worker. Test cursor and pinch anchoring, tile coverage at negative coordinates, shared-link restoration, alignment with vehicle masks, and cold and warm timings separately.
+
+Compare the full site boundary to the tile and camera limits, especially at outer terminals. Preserve the same projected geometry in worker tiles, the low-zoom overview and the locator map. Clip decorative lighting to coverage, cache static lights separately from moving vehicles and test the view after restoring a shared link.

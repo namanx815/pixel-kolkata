@@ -1,3 +1,4 @@
+import {distantVenues} from './venues.js';
 import {visibleTiles,tileBox,prepareDraw} from './deep-zoom.bundle.js';
 import {project,unproject} from './city.js';
 const size=512,margin=64;
@@ -118,7 +119,7 @@ export function cityTiles(places,ready,fail){
       const w=1100*view.z/preview.z,h=970*view.z/preview.z;
       ctx.drawImage(starter,cx+(preview.u-view.u)*view.z-w/2,cy+(preview.v-view.v)*view.z-h/2,w,h);
     }
-    if(!preview?.home&&preview?.image.naturalWidth&&underlay&&view.z>preview.z*.32){
+    if(!preview?.home&&preview?.image.naturalWidth&&underlay&&view.z>=.31&&view.z>preview.z*.32){
       const w=preview.image.naturalWidth*view.z/preview.z,h=preview.image.naturalHeight*view.z/preview.z;
       const x=cx+(preview.u-view.u)*view.z,y=cy+(preview.v-view.v)*view.z;
       ctx.drawImage(preview.image,x-w/2,y-h/2,w,h);
@@ -177,6 +178,7 @@ export function cityTiles(places,ready,fail){
       if(!complete&&!flipping&&next.length)layer([...cache.values()].filter(t=>t.art===style&&t.z===next[0].z&&!keySet.has(t.key)),1,false);
     }
     layer(next,fade,true);
+    if(!next.length&&view.z<.31)distantVenues(ctx,view,center,style);
     if(update){motion.vehicles=[...cars.values()];motion.lights=lights;motion.deckIds=[...deckIds]}
     if(complete&&!flipping&&!external)last=next;
     return complete&&(view.z>=.31?next.length>0:!!atlas.naturalWidth);

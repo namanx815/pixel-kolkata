@@ -1,3 +1,4 @@
+import {venuePass,replaced,airways,crossingDeck} from './venues.js';
 import {marketDay,marketFront} from './bazaars.js';
 import {parkGround,plantBeds,parkItems} from './gardens.js';
 import {clockTower} from './street-sculpture.js';
@@ -401,6 +402,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
     overview??=image('overview.webp');
     await overview.decode();
     paintOverview(ctx,s);
+    venuePass(ctx,{l,r,t,b,s},[],illustrated,true);
     return canvas;
   }
   const [x,y]=unproject(u,v);
@@ -413,6 +415,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
   if(cache.size>42) for(const key of cache.keys()) if(!keys.includes(key)) cache.delete(key);
   const layers={b:[],lane:[],path:[],street:[],avenue:[],rail:[],canal:[],water:[],green:[],pitch:[]};
   for (const chunk of chunks) for(const item of chunk){
+    if(airways.has(item.id))continue;
     const pad=buildings[item.id]?.design?135:80;
     if(item.left>r+pad||item.right<l-pad||item.bottom<t-pad||item.top>b+306) continue;
     layers[item.kind].push(item);
@@ -420,7 +423,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
   const area={l,r,t,b,s};
   const nearby=realm?.query(area)||[];
   const objects=[],footprints=new Map();
-  const corners=[[-limit,-limit],[limit,-limit],[limit,limit],[-limit,limit]];
+  const corners=[[-limit,-limit],[4450,-limit],[4450,-13900],[8800,-13900],[8800,-limit],[limit,-limit],[limit,limit],[-limit,limit]];
   path(ctx,corners.flatMap(p=>project(...p)));
   ctx.closePath();
   ctx.clip();
@@ -433,6 +436,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
     ctx.save();ctx.clip();stroke(ctx,'#619451',7);stroke(ctx,'#e5de9b',2.4);ctx.restore();
   }
   for (const kind of ['green','pitch','water','canal']) {
+    if(kind==='water')venuePass(ctx,area,objects,illustrated);
     if(kind==='pitch'&&realm)plantBeds(ctx,nearby,area,objects);
     for(const f of layers[kind]) {
     path(ctx,f.pts);
@@ -473,12 +477,13 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
     ctx.setLineDash([4,5]);stroke(ctx,'#ffe6ab',.75);ctx.setLineDash([]);
   }
 
+  for(const f of layers.path)if(f.id==='w23104342'||f.id==='w1201618663')crossingDeck(ctx,f);
   roadMarks(ctx,nearby,area);
   roadScene(ctx,area,layers,canvas);
   const courtIds=new Set(['w363681624','w363681626','w363681645','w363681653']);
   const courtHouses=[];
   for(const obj of layers.b) {
-    if(['r17304258','w1257433858'].includes(obj.id)||stationBuildings.has(obj.id))continue;
+    if(replaced.has(obj.id)||['r17304258','w1257433858'].includes(obj.id)||stationBuildings.has(obj.id))continue;
     if(illustrated&&art[obj.id]){
       footprints.set(obj.id,obj);
       path(ctx,obj.pts);
@@ -540,7 +545,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
     const i=(ay*canvas.width+ax)*4,red=mask[i],green=mask[i+1],blue=mask[i+2];
     // Structural highlights and anti-aliased cables can share one channel
     // with bare earth. A planting site must match the entire terrain colour.
-    if(red===233&&(green!==212||blue!==178)||red===153&&(green!==201||blue!==101)||
+    if(red===134&&(green!==180||blue!==91)||red===233&&(green!==212||blue!==178)||red===153&&(green!==201||blue!==101)||
        red===166&&(green!==200||blue!==94)||red===222&&(green<162||green>184||blue<111||blue>142)||
        red===176&&(green!==213||blue!==115)||red===63&&(green!==168||blue!==187))return -1;
     return red;
@@ -560,7 +565,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
       if(chance<.08)ctx.fillRect(px+1,py-1,3,.5);
       continue;
     }
-    if(red!==153&&red!==233&&red!==166&&red!==176)continue;
+    if(red!==153&&red!==233&&red!==166&&red!==176&&!(red===134&&ground(px+.5,py+.5)===134))continue;
     const grass=red!==233;
     if (illustrated&&s>.4) {
       ctx.fillStyle=grass?(chance>.4?'#83b958':'#c5dd70'):(chance>.5?'#e0caa4':'#f2dfc0');
@@ -571,7 +576,7 @@ export async function renderCity(view,width,height,places,illustrated,pixel=1.45
         ctx.fillRect(px,py,1.7,1.6);
       }
     }
-    const density=red===153 ? .26+.17*Math.sin(px*.067+Math.sin(py*.054)*2) : red===233?.145:red===166?.096:.015;
+    const density=red===153 ? .26+.17*Math.sin(px*.067+Math.sin(py*.054)*2) : red===233?.145:red===166?.096:red===134?.145:.015;
     if(chance>density*(illustrated?1:.35)||!outsideRail(px,py)) continue;
     const size=(7+hash(i+2,j)*10)*(red===233?.83:1);
     oval(ctx,px+size*.24,py,size*.54,size*.23,'#28422d47');

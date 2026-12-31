@@ -64,7 +64,8 @@ def classify(t, points):
     if t.get('leisure') in ('pitch','stadium','track','golf_course'):return 'pitch'
     if t.get('natural') in ('wood','scrub','wetland','grassland') or t.get('landuse') in ('forest','grass','meadow','recreation_ground','cemetery','orchard','village_green') or t.get('leisure') in ('garden','park','playground','nature_reserve'):
         return 'green'
-    if t.get('aeroway') in ('taxiway','runway'):return 'avenue'
+    # Civil aviation paths are rendered from venues.json, outside the road graph.
+    if t.get('aeroway') in ('taxiway','runway'):return None
 
 def position(points):
     if len(points)==1:

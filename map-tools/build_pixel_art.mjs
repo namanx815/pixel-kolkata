@@ -9,7 +9,20 @@ try{
   const page=await browser.newPage();
   await page.goto('http://127.0.0.1:8794/places.json');
   const save=async (path,data)=>writeFile(join(dir,path),Buffer.from(data.split(',')[1],'base64'));
-  for(const sheet of ['landmarks','heritage']){
+  // Optional OSM IDs support targeted preview updates without rebuilding the atlases.
+  const selected=new Set(process.argv.slice(3));
+  const full=!selected.size;
+  if(full||selected.delete('--locator')){
+    const mini=await page.evaluate(async()=>{
+      const atlas=new Image();atlas.src='overview.webp';await atlas.decode();
+      const c=document.createElement('canvas');c.width=c.height=300;
+      const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(atlas,0,0,300,300);
+      return c.toDataURL('image/webp',.86);
+    });
+    await save('locator.webp',mini);
+
+  }
+  for(const sheet of full?['landmarks','heritage']:[]){
     const data=await page.evaluate(async sheet=>{
       const img=new Image();img.src=sheet+'.png';await img.decode();
       const c=document.createElement('canvas');c.width=Math.ceil(img.width/2);c.height=Math.ceil(img.height/2);
@@ -36,7 +49,9 @@ try{
     await save(sheet+'.webp',data);console.log(sheet,data.length);
   }
   const places=await page.evaluate(async()=>{window.engine=await import('./city.js');return window.places=await (await fetch('./places.json')).json()});
+  for(const id of selected)if(!places.some(p=>p.id===id))throw Error('Unknown landmark '+id);
   for(const p of places){
+    if(!full&&!selected.has(p.id))continue;
     const out=await page.evaluate(async p=>{
       const [u,y]=engine.project(p.x,p.y),drawing=engine.art[p.id];
       const v=y-(p.lift??(drawing?drawing[4]*(drawing[5]-.45):p.id==='r17304258'?18:10));

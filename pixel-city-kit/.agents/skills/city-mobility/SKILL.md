@@ -20,3 +20,5 @@ Determine available modes from local maps or licensed route data. Verify driving
 Tie movement to continuous paths with consistent travel speed in metres and per-route identity across tile boundaries. Check turn direction and stop handling. Resolve both road surface and foreground visibility, including headlamps, underpasses, overhead structures, trees and buildings. Keep visibility masks in sync with the same camera and scale as the displayed tiles.
 
 Test a narrow road and a local crossing at street zoom, in both layers and during panning. Include a grade-separated example when present. Verify that vehicles do not jump, duplicate or cut across corners. Report unavailable feed coverage separately from animation results.
+
+Classify airport runways, taxiways, airbridges and parking positions separately from road traffic. Check the compiled road index and actual vehicle paths for older misclassified records. Verify the full aerodrome extent and preserve access roads. Use a visible simulation label and fictional identifiers whenever live flight data is unavailable. Keep reduced motion and shared layer state working.

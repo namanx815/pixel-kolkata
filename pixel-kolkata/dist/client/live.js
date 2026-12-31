@@ -1,3 +1,4 @@
+import {drawAir} from './air-traffic.js';
 import {clockDial} from './street-sculpture.js';
 import {car, project, unproject} from './city.js';
 import {icon} from './ui.js';
@@ -154,6 +155,36 @@ function weather(){
 }
 
 import {drawTrams} from './trams.js';
+// Simplified OSM arterial paths only. The cached strokes are decorative night
+// illumination and never become traffic reports or new routing data.
+let paths,loadingPaths,cityGlow;
+function streetGlow(c,z,cx,cy,factor){
+  if(z>=.31)return;
+  if(!paths){
+    loadingPaths??=fetch('data/arteries.json').then(r=>r.json()).then(data=>{
+      paths=new Path2D();
+      for(const points of Object.values(data)){
+        const [a,...tail]=points;
+        paths.moveTo(...project(...a));
+        for(const p of tail)paths.lineTo(...project(...p));
+      }
+    }).catch(()=>{paths=new Path2D()});
+    return;
+  }
+  const cacheKey=[z,cx,cy,c.canvas.width,c.canvas.height].join('/');
+  if(cityGlow?.key!==cacheKey){
+    const canvas=document.createElement('canvas');canvas.width=c.canvas.width;canvas.height=c.canvas.height;
+    const g=canvas.getContext('2d');
+    g.setTransform(z/factor,0,0,z/factor,cx/factor,cy/factor);g.lineJoin=g.lineCap='round';
+    g.beginPath();
+    for(const p of [[-12000,-12000],[12000,-12000],[12000,12000],[-12000,12000]])g.lineTo(...project(...p));
+    g.closePath();g.clip();
+    g.strokeStyle='#ffb13b36';g.lineWidth=Math.min(25,2.4/z);g.stroke(paths);
+    g.strokeStyle='#ffda81ac';g.lineWidth=Math.min(12,.88/z);g.stroke(paths);
+    cityGlow={key:cacheKey,canvas};
+  }
+  c.drawImage(cityGlow.canvas,0,0);
+}
 function animate(map,state){
   const sky=$('#sky').getContext('2d');
   const vehicles=$('#motion').getContext('2d');
@@ -226,6 +257,7 @@ function animate(map,state){
       else sky.clearRect(0,0,width,height);
     }
     if(state.dark){
+      streetGlow(sky,z,cx,cy,factor);
       sky.fillStyle='#ffda8b';
       for(const [x,y,pole] of frame.lights){
         const px=(x*z+cx)/factor,py=(y*z+cy)/factor;
@@ -255,6 +287,7 @@ function animate(map,state){
         clockDial(sky,state.dark,(Math.floor(Date.now()/60000)+330)%720);sky.restore();
       }
     }
+    drawAir(sky,t,z,cx,cy,factor,state.dark,$('#flights').getAttribute('aria-pressed')==='true',$('#labels').getAttribute('aria-pressed')==='true');
     if(state.rain){
       sky.strokeStyle='#daeeff99';
       sky.lineWidth=1/factor;
