@@ -1,10 +1,26 @@
-#airPanel{position:absolute;right:var(--gap);top:calc(var(--top) + 66px);display:flex;gap:4px;align-items:center;z-index:7;border-radius:20px;padding:5px 6px 5px 13px;font-size:13px}
+#airPanel{position:absolute;right:var(--gap);top:calc(var(--top) + 66px);display:flex;flex-direction:column;align-items:stretch;z-index:7;border-radius:20px;padding:5px 6px;font-size:13px}
 #airPanel[hidden],body:has(#layerMenu:not([hidden])) #airPanel,body:has(.popup:not([hidden])) #airPanel,body:has(#settings:not([hidden])) #airPanel,body:has(#finder.expanded) #airPanel{display:none}
 #airPanel button{font-size:13px;min-height:34px;padding:5px 11px;border-radius:15px}
 #airPanel button[aria-pressed=true]{color:#14292e;background:#ffdb80}
 #airPanel #airClose{width:35px;font-size:20px;padding:3px}
 #flightMode{display:inline-flex;align-items:center;color:#ffd671;font-weight:700;gap:6px;margin-right:5px}
 #flightMode svg{width:17px;height:17px}
+.airControls{display:flex;align-items:center;justify-content:space-between;gap:3px}
+#flightMode{margin-left:6px}
+#airPanel .airControls+.airControls{border-top:1px solid #fff2;padding-top:4px;margin-top:4px}
+#airPanel .airControls+.airControls button{min-height:30px;font-size:12px;padding:4px 9px}
+#flightSummary,#simCaption{margin-left:auto;color:#ffe2a1}
+#simCaption{font-size:11px;padding:0 5px}
+#flightSummary:after{content:"▾";padding-left:5px}
+#flightSummary[aria-expanded=true]:after{content:"▴"}
+#airPanel [hidden]{display:none}
+#flightBoard{position:absolute;top:calc(100% + 5px);right:0;min-width:100%;width:min(315px,96vw);box-sizing:border-box;padding:13px 15px;border-radius:17px;white-space:normal;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.4;max-height:45dvh;overflow:auto;background:#14282ef5;color:#fff5de}
+#flightBoard p{margin:6px 0;color:#d4e0df}
+#flightBoard a,#flightRows span:first-child{color:#ffdb80}
+#flightRows{padding:0;margin:8px 0;max-height:min(24dvh,220px);overflow:auto;overscroll-behavior:contain}
+#flightRows:empty{display:none}
+#flightRows li{display:grid;grid-template-columns:1fr 1.2fr 1fr;padding:6px 0;border-top:1px solid #fff2}
+#flightRows span:last-child{text-align:right}
 #locator{position:absolute;display:block;z-index:5;right:calc(var(--gap) + 66px);bottom:calc(var(--above) + 5px);width:134px;height:145px;overflow:hidden;padding:4px;border:1px solid #fff5;border-radius:16px;cursor:crosshair;box-shadow:0 4px 14px #11232645}
 #locator canvas{width:100%;height:100%;display:block;border-radius:12px}
 #locator span{position:absolute;top:8px;left:8px;background:#102d35e8;color:#ffe49b;border-radius:7px;padding:3px 6px;font-size:10px}
@@ -16,7 +32,8 @@ body:has(.popup:not([hidden])) #locator,body:has(#pick:not([hidden])) #locator,b
 @media(max-width:680px){
   #airPanel{top:calc(var(--top) + 158px);right:auto;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;padding:4px 5px 4px 10px;max-width:97vw}
   #airPanel button{font-size:12px;min-height:36px;padding:4px 8px}
+  #flightBoard{right:50%;transform:translateX(50%)}
   #flightMode i{display:none}
   #markers .tag.waymark{font-size:11px}
 }
-@media(max-height:550px){#airPanel{top:auto;bottom:calc(var(--above) + 7px);left:46%;right:auto;transform:translateX(-50%)}}
+@media(max-height:550px){#flightBoard{top:auto;bottom:calc(100% + 5px);max-height:40dvh}#airPanel{top:auto;bottom:calc(var(--above) + 7px);left:46%;right:auto;transform:translateX(-50%)}}

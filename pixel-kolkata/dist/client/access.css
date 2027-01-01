@@ -128,7 +128,7 @@ body.metro-mode{--above:calc(var(--bottom) + 155px)}
 body:has(#finder.expanded) #cityStatus{visibility:hidden}
 #mapControls .panel:hover,#conditions:hover,#more:hover,#brand:hover,#layers[aria-expanded=true]:hover{background-color:#25414a}
 #layers[aria-expanded=true]:hover{color:#fffaf0}
-body:has(#map[aria-busy="pan"]) :is(#motion,#sky){visibility:hidden}
+
 #scene canvas{image-rendering:pixelated}
 #mapControls button,.tag,.panel button,#layers,#dismissInfo,#exitModel,#previous,#next{touch-action:manipulation}
 @media(max-width:360px){#brand{padding-inline:7px}#tools #layers{padding-inline:6px}}

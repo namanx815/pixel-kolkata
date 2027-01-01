@@ -114,7 +114,7 @@ function controlTower(c){
   for(let i=-12;i<=12;i+=4)line(c,i,-65,i*.7,-54,'#dfe6d6',.92);
   oval(c,0,-65,16,5,cream);bar(c,-.55,-80,1.1,15,ink);oval(c,0,-80,1.36,1.36,'#f7754a');c.restore();
 }
-function airfield(c,d,objects,art){
+function airfieldGround(c,d,art){
   if(near(d,northBox)){
     c.save();flat(c,border,'#e9d4b2');c.clip();
     for(const o of north)if(near(d,o.box,8)){
@@ -135,6 +135,8 @@ function airfield(c,d,objects,art){
     if(art)oval(c,x,y,17,8,'#e4ddd0');
   }
   c.restore();
+}
+function terminalBuildings(c,d,objects,art){
   for(const t of air.terminals)if(near(d,t.bounds,48)){
     c.save();c.translate(12,8);flat(c,t.p,'#25395155');c.restore();flat(c,t.p,ink);
     objects.push({depth:t.bounds.b-2,draw:()=>terminal(c,t,d.s,art)});
@@ -144,10 +146,50 @@ function airfield(c,d,objects,art){
     rim(c,p,5.5,'#515767');c.save();c.translate(0,-5);
     rim(c,p,5.3,'#536477');rim(c,p,3.4,'#e3e1cf');c.restore();
   }
+}
+function tower(c,d,objects){
   if(air.tower){
     const [x,y]=iso(air.tower.path[0]);
     if(x>d.l-24&&x<d.r+24&&y>d.t-5&&y<d.b+88)objects.push({depth:y,draw:()=>controlTower(c)});
   }
+}
+// Isolate the small, finely ribbed roofs from the much larger airfield
+// so repeated zooms do not tessellate thousands of shapes on the UI thread.
+// Detail tiles still render their own geometry at the requested scale.
+const airBox=bounds([...border,...site]);
+const terminalBox=bounds([...airport.terminals,...airport.bridges].flatMap(a=>a.p));
+function raster(box,scale,paint){
+  const l=Math.floor(box.l-48),t=Math.floor(box.t-48);
+  const width=Math.ceil((box.r+48-l)*scale),height=Math.ceil((box.b+48-t)*scale);
+  const canvas=new OffscreenCanvas(width,height);
+  const c=canvas.getContext('2d',{willReadFrequently:true});
+  c.setTransform(scale,0,0,scale,-l*scale,-t*scale);
+  paint(c,{...box,s:scale});
+  return {image:canvas.transferToImageBitmap(),l,t,w:width/scale,h:height/scale};
+}
+export function airportPreview(art){
+  const field=raster(airBox,.44,(c,d)=>airfieldGround(c,d,art));
+  const roofs=raster(terminalBox,2.5,(c,d)=>{
+    const objects=[];
+    terminalBuildings(c,d,objects,art);
+    for(const o of objects)o.draw();
+  });
+  return {field,roofs,art};
+}
+export function airportVisible({u,v,z},[cx,cy]){
+  return near({l:u-cx/z,t:v-cy/z,r:u+(innerWidth-cx)/z,b:v+(innerHeight-cy)/z},airBox,100);
+}
+export function paintAirport(c,{u,v,z},[cx,cy],preview){
+  c.save();c.setTransform(c.canvas.width/innerWidth,0,0,c.canvas.height/innerHeight,0,0);
+  c.translate(cx,cy);c.scale(z,z);c.translate(-u,-v);
+  c.imageSmoothingEnabled=true;
+  for(const part of [preview.field,preview.roofs]){
+    const {image,l,t,w,h}=part;
+    c.imageSmoothingQuality=z*w<image.width*.5?'medium':'low';
+    c.drawImage(image,l,t,w,h);
+  }
+  if(air.tower)controlTower(c);
+  c.restore();
 }
 // Keep mature trees along the edges of the green and off marked fairways.
 const parcels=Object.entries(areas).map(([id,p])=>({id,p:p.map(iso),box:bounds(p.map(iso))}));
@@ -226,8 +268,14 @@ function clubPark(c,o,art,s){
   flat(c,p,({bunker:'#f7d89a',fairway:'#98c758',water_hazard:'#429eae',tee:'#95c654',green:'#bfd968',pool:'#49cce5'})[k]);
   stroke(c,k==='bunker'?'#be985d':k==='pool'?'#f1efdb':'#679740',1.4);
 }
-export function venuePass(c,d,objects,art,overview=false){
-  airfield(c,d,objects,art);
+export function venuePass(c,d,objects,art,overview=false,skipAirport=false){
+  if(!skipAirport){
+    airfieldGround(c,d,art);
+    if(near(d,extent,130)){
+      terminalBuildings(c,d,objects,art);
+      tower(c,d,objects);
+    }
+  }
   for(const g of parcels)if(near(d,g.box))pathGarden(c,g,d.s);
   for(const o of gardens)if(near(d,o.box,24))clubPark(c,o,art,d.s);
   for(const g of grounds)if(near(d,g.box,64)){
@@ -242,9 +290,9 @@ export function crossingDeck(c,road){
   stroke(c,'#454e4a',6.2);stroke(c,'#f1c889',4.85);stroke(c,'#aa693a',2.8);
   c.setLineDash([.35,1.4]);stroke(c,'#ffdc9a',2.8);c.restore();
 }
-export function distantVenues(c,view,[cx,cy],art){
+export function distantVenues(c,view,[cx,cy],art,width=innerWidth,height=innerHeight,skipAirport=false){
   const {z,u,v}=view;
   c.save();c.translate(cx,cy);c.scale(z,z);c.translate(-u,-v);
-  venuePass(c,{s:z,l:u-cx/z,t:v-cy/z,r:u+(innerWidth-cx)/z,b:v+(innerHeight-cy)/z},[],art,true);
+  venuePass(c,{s:z,l:u-cx/z,t:v-cy/z,r:u+(width-cx)/z,b:v+(height-cy)/z},[],art,true,skipAirport);
   c.restore();
 }

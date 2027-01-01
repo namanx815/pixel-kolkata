@@ -10,7 +10,9 @@ Try [Lake Town Clock Tower](https://pixel-kolkata.inquisitiveash16384.chatgpt.si
 
 ### Explore Kolkata Airport and the stadiums
 
-Open [the integrated terminal](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#kolkata-airport) and switch to [the full airfield](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#ccu-airfield) to see both runways. Use **Layers → Flights** to return to the airport. Aircraft movements and PK numbers are fictional. The map is for exploration only.
+Open [the integrated terminal](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#kolkata-airport) and switch to [the full airfield](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#ccu-airfield) to see both runways. Use **Layers → Flights** to return to the airport.
+
+**Live** lists recent [ADSB.lol](https://www.adsb.lol/docs/open-data/api) observations within 100 nautical miles of CCU, including overflights. Only aircraft inside the city map appear on the canvas. Ground coverage varies and reports can be delayed. **Simulated** shows fictional PK flights on mapped taxiways and runways. The map is for exploration only.
 
 Visit [Salt Lake Stadium](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#salt-lake-stadium), [Mohun Bagan Ground](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#mohun-bagan-ground) or [Central Park](https://pixel-kolkata.inquisitiveash16384.chatgpt.site/#central-park). Press **0** for the numbered city overview. On larger screens, click the locator in the lower right to jump to another neighbourhood.
 
@@ -25,6 +27,8 @@ python -m http.server 8794 --bind 127.0.0.1 --directory pixel-kolkata/dist/clien
 ```
 
 Open [the local map](http://127.0.0.1:8794/) in a modern browser. Press **M** for the Metro, **/** to search and **L** to switch styles. The compiled map cells, model assets and viewer are included. The static preview runs without npm, Blender or a new map download. Weather, visitor counts and community features require the Worker described in the [development guide](docs/development.md).
+
+To try live flight data locally with Node.js 20 or newer, run `node map-tools/preview_airport.mjs` from the repository root and open [the airport preview](http://127.0.0.1:8795/#kolkata-airport). This preview disables community writes.
 
 <br clear="right">
 

@@ -33,6 +33,7 @@ Commit the source and regenerated bundle together. The client loads the existing
 ```sh
 python map-tools/check_project.py
 node map-tools/check_community.mjs
+node map-tools/check_flights.mjs
 ```
 
 This checks application syntax, both teams' workflow references, migrations in an empty in-memory SQLite database, landmarks, geometry cells, GLB headers, train timing, crossings and the portable city example.
@@ -49,6 +50,9 @@ For browser checks, start [the static preview](../README.md#try-the-map-locally)
 
 ```sh
 python map-tools/check_airport.py
+python map-tools/check_airport_zoom.py
+python map-tools/check_flight_ui.py
+python map-tools/measure_airport.py
 python map-tools/check_heritage.py
 python map-tools/check_offline.py
 python map-tools/smoke_explore.py
@@ -79,6 +83,10 @@ The map compilers overwrite checked-in assets. Work on a branch with a clean che
 7. Keep the source attribution and ODbL notice with any redistributed map database. Review [the OpenStreetMap copyright guidance](https://www.openstreetmap.org/copyright) before redistribution.
 
 ### Airport and sports layers
+
+The [flight endpoint](../pixel-kolkata/worker/flights.js) requests a fixed region around CCU. It shares responses for 45 seconds per Worker instance and respects provider retry delays. The [flight controls](../pixel-kolkata/dist/client/flight-feed.js) stop polling when hidden and discard positions older than 90 seconds. The flight list includes overflights, so counts can exceed the number visible over the city. Data comes from [ADSB.lol](https://www.adsb.lol/docs/open-data/api) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). For higher traffic, review provider limits and configure any optional `ADSB_LOL_API_KEY` as a Worker secret.
+
+The airport zoom test holds back detail tiles and checks both terminal roofs, with and without a ready preview worker. It also verifies that the lights stay centred on aircraft stands. Run the timing probe on its own to measure short wheel bursts and full terminal-to-airfield trips. Compare results on the same device and viewport.
 
 Run `python map-tools/extract_venues.py` and then `python map-tools/build_venues.py` from the root after compiling the base cells. These tools use the PBF checksum in `structures.json`. The older base atlas and the newer venue extract have different snapshot dates. Check each against its own metadata. Keep `venues-source.jsonl.gz` outside Git.
 

@@ -14,6 +14,19 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)[:180]))
 
+    # Check that a real module worker accepts the first preview request.
+    page.add_init_script("""
+      window.airportPreviews = [];
+      window.Worker = class extends Worker {
+        constructor(...args){
+          super(...args);
+          this.addEventListener('message',({data})=>{
+            if(data.airport)window.airportPreviews.push(!!data.preview);
+          });
+        }
+      };
+    """)
+
     def view(name):
         page.wait_for_timeout(1450)
         page.wait_for_selector('#map[aria-busy=false]')
@@ -25,6 +38,8 @@ with sync_playwright() as pw:
 
     page.goto(base+'#kolkata-airport')
     view('ccu-night-final')
+    page.wait_for_function("window.airportPreviews.length>0")
+    assert page.evaluate("window.airportPreviews.every(Boolean)")
     assert page.locator('#flights').get_attribute('aria-pressed')=='true'
     count = page.evaluate("""async()=>{
       const {renderCity,project}=await import('./city.js');

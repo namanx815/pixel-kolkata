@@ -94,7 +94,7 @@ for i,(t,p) in rows.items():
         if regions[key].covers(Point(p[len(p)//2])):
             parks.append([i,'walk',p,key]);break
 meta={k:manifest[k] for k in ['attribution','licence','snapshot','sha256','source']}
-meta['method']='Airport perimeter and aviation geometry, pitches, park walks and golf features use OpenStreetMap. The airport edge extends beyond the original northern map boundary. Lights, architectural details, seating, player and plane positions are illustrations. The adjoining DKS compound is interpreted as an open sports campus with estimated court and clubhouse layouts. Aircraft are simulated. Unsuitable for flight planning or navigation.'
+meta['method']='Airport perimeter and aviation geometry, pitches, park walks and golf features use OpenStreetMap. The airport edge extends beyond the original northern map boundary. Lights, architectural details, seating, player positions and simulated aircraft are illustrations. The adjoining DKS compound is interpreted as an open sports campus with estimated court and clubhouse layouts. Live positions come from a separate time-limited feed. Unsuitable for flight planning or navigation.'
 # Retain road IDs for testing and a compact, simplified atlas for night lighting.
 air_ids = {i for i,(t,p) in rows.items() if t.get('aeroway') in ('runway','taxiway')}
 arteries = {}

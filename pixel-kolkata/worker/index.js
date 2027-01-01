@@ -1,3 +1,4 @@
+import {flightResponse} from './flights.js';
 import {roadPoint,allowed,summaries,personal,cleanPost,prune} from './trust.js';
 import {shareRoute} from './share.js';
 let air,lastPrune=0;
@@ -198,6 +199,10 @@ export default {
     if(!url.pathname.startsWith('/api/')) {
       if(env.ASSETS)return env.ASSETS.fetch(request);
       return new Response('Not found',{status:404});
+    }
+    if(url.pathname==='/api/flights'){
+      if(request.method!=='GET')return new Response(null,{status:405,headers:{Allow:'GET'}});
+      return flightResponse(env);
     }
     if(ctx?.waitUntil&&Date.now()-lastPrune>3600000){
       lastPrune=Date.now();ctx.waitUntil(prune(env.DB,lastPrune).catch(()=>{lastPrune=0}));

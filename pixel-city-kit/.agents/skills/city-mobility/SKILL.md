@@ -22,3 +22,5 @@ Tie movement to continuous paths with consistent travel speed in metres and per-
 Test a narrow road and a local crossing at street zoom, in both layers and during panning. Include a grade-separated example when present. Verify that vehicles do not jump, duplicate or cut across corners. Report unavailable feed coverage separately from animation results.
 
 Classify airport runways, taxiways, airbridges and parking positions separately from road traffic. Check the compiled road index and actual vehicle paths for older misclassified records. Verify the full aerodrome extent and preserve access roads. Use a visible simulation label and fictional identifiers whenever live flight data is unavailable. Keep reduced motion and shared layer state working.
+
+Keep observed flights and simulation in separate modes. Use a fixed regional query, a shared server cache and the provider’s retry interval. Expire positions by observation time and pause polling when the layer is closed or the page is hidden. Show the coverage radius, timestamp and source. List regional overflights separately from positions within the map and keep off-map aircraft away from terminal stands.

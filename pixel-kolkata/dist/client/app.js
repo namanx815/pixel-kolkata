@@ -1,3 +1,4 @@
+import {feed,initFlights,setFlights,flightLanguage} from './flight-feed.js';
 import {locator} from './locator.js';
 import {adjust,zoomSpring,engineVersion} from './deep-zoom.bundle.js';
 import {buildings,facilities,heightOf} from './structures.js';
@@ -26,11 +27,17 @@ const fitZoom = () => Math.max(.004,Math.min((innerWidth-32)/33942,
 const clamp = (x,min,max) => Math.max(min,Math.min(max,x));
 const nameOf = p => bengali && p.bn ? p.bn : p.name;
 let bengali=false;
+let openingView=!location.hash;
 let target=places[0];
 let view, metroData, directory, queryTimer, noticeTimer, redrawTimer;
 let animation=0;
 let live,queued=0,flying=false;
-function queueFrame(){if(!queued)queued=requestAnimationFrame(()=>{queued=0;paint()})}
+function queueFrame(){
+  if(!queued&&!flying&&!wheelFrame)queued=requestAnimationFrame(()=>{
+    queued=0;
+    if(!flying&&!wheelFrame)paint();
+  });
+}
 const tiles=cityTiles(places,queueFrame,message=>{console.error(message);$('#loading').hidden=true;$('#mapFailure').hidden=false});
 let labelIndex=[],nameCells=new Map();
 const businessIds=new Set();
@@ -167,14 +174,17 @@ function labels(){
   const boxes=[];
   if (on('#labels')) {
     const candidates=target?[target]:[];
-    if(on('#labels')) {
+    // Preserve the current destination and the full accessible place list.
+    // The opening view stays quiet until the visitor starts exploring.
+    const limit=on('#metro')?Infinity:openingView||on('#flights')?1:view.z<.31?(mobile()?2:3):mobile()?3:5;
+    if((!openingView&&!on('#flights'))||on('#metro')) {
       if(on('#metro')&&metroData) {
         const stops=stationList().filter(s=>s.id!==target?.id);
         const termini=new Set(metroData.lines.flatMap(l=>[l.stops[0],l.stops.at(-1)]));
         for(const s of stops.filter(s=>s.transfer))candidates.push(s);
         for(const s of stops)if(!s.transfer && (view.z>.085 || termini.has(s.id)))candidates.push(s);
       }else for(const place of places)if(place!==target)candidates.push(place);
-      if(view.z>.09&&!on('#metro')){
+      if(view.z>=.31&&!on('#metro')&&!on('#flights')){
         const [cx,cy]=unproject(view.u,view.v);
         const reach=(innerWidth*.36+innerHeight*.72)/view.z;
         const nearby=[];
@@ -192,6 +202,7 @@ function labels(){
       }
     }
     for(const p of candidates){
+      if(boxes.length>=limit)break;
       const active=p===target;
       if(p.secondary && !active && boxes.length>=(mobile()?3:6))continue;
       const [x,y0]=screen(...project(p.x,p.y));
@@ -264,7 +275,7 @@ function paint() {
   }
   paintMetro();
   if(view&&!flying)locator(view,viewport(),go);
-  if(view&&on('#flights')){
+  if(view&&on('#flights')&&(on('#airField')!==(view.z<.31)||on('#airTerminal')!==(view.z>=.31))){
     $('#airField').setAttribute('aria-pressed',String(view.z<.31));
     $('#airTerminal').setAttribute('aria-pressed',String(view.z>=.31));
   }
@@ -293,7 +304,7 @@ function hashView(){
   if(places.includes(target))params.push(slug(target.name));
   else if(target?.id)params.push(target.id);
   else if(target?.custom && !target.private)params.push('pin',target.x.toFixed(2),target.y.toFixed(2));
-  if(on('#flights'))params.push('flights');
+  if(on('#flights')){params.push('flights');if(feed.simulated)params.push('sim')}
   else if(target===airport)params.push('no-flights');
   if(on('#metro')){params.push('metro');if(metroFilter())params.push('line-'+metroFilter())}
   if(!on('#illustrations'))params.push('plain');
@@ -309,10 +320,11 @@ function remember(value=hashView()) {
 }
 let panRequest=0;
 function changed(delay=80){
+  openingView=false;
   animation++;
   flying=false;
   view.whole=false;
-  canvas.setAttribute('aria-busy','pan');
+  if(canvas.getAttribute('aria-busy')!=='pan')canvas.setAttribute('aria-busy','pan');
   constrain();
   if(performance.now()-panRequest>95){panRequest=performance.now();tiles.request(view,viewport(),on('#illustrations'))}
   queueFrame();
@@ -321,7 +333,12 @@ function changed(delay=80){
     const [x,y]=screen(...project(target.x,target.y));
     if(x<-40||x>innerWidth+40||y<0||y>innerHeight){target=null;markSelected();updateMetro()}
   }
-  redrawTimer=setTimeout(()=>{refresh();remember();},delay);
+  // Long frames must not settle the map between two pointer or spring steps.
+  if(!pointers.size&&!wheelFrame)redrawTimer=setTimeout(settle,delay);
+}
+function settle(){
+  if(canvas.getAttribute('aria-busy')!=='pan')return;
+  refresh();remember();
 }
 function markSelected(reveal=false){
   const card=$('#placeInfo');
@@ -344,7 +361,9 @@ function markSelected(reveal=false){
     if(active && reveal) button.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest',inline:'nearest'});
   }
 }
-function flights(value){
+initFlights(()=>{remember();queueFrame()});
+function flights(value,simulated){
+  setFlights(value,simulated);
   $('#flights').setAttribute('aria-pressed',String(value));
   $('#airPanel').hidden=!value;
   if(value&&on('#metro')){
@@ -356,6 +375,7 @@ function fullAirfield(record=true){
   return go(null,record,{u,v,z:Math.max(fitZoom(),Math.min(.283,(innerWidth-44)/4080,(innerHeight-(mobile()?315:217))/2100))});
 }
 async function go(place,record=true,customView=null) {
+  if(record||location.hash)openingView=false;
   cancelZoom();
   if(place===airport)flights(true);
   else if(place||!customView)flights(false);
@@ -396,7 +416,7 @@ async function go(place,record=true,customView=null) {
   if(id!==animation)return;
   flying=false;view=next;
   if(record){
-    if (customView||on('#traffic')||on('#memories')||!on('#places')||$('#weatherMode').value!=='auto'||on('#metro')||bengali||!on('#illustrations')||!on('#labels')||(place&&!places.includes(place))) remember();
+    if (customView||feed.simulated||on('#traffic')||on('#memories')||!on('#places')||$('#weatherMode').value!=='auto'||on('#metro')||bengali||!on('#illustrations')||!on('#labels')||(place&&!places.includes(place))) remember();
     else remember(place?slug(place.name):'city');
   }
   canvas.setAttribute('aria-busy','true');
@@ -404,7 +424,9 @@ async function go(place,record=true,customView=null) {
   live?.recenter();
 }
 async function jumpHash(){
+  cancelZoom();
   const raw=location.hash.slice(1);
+  if(raw)openingView=false;
   const text=['laketown','lake-town','laketown-clock-tower','kolkata-time-zone-tower','clock-tower'].includes(raw)?'lake-town-clock-tower':raw;
   if (text==='city')return go(null,false);
   if(text==='ccu-airfield'){flights(true);return fullAirfield(false)}
@@ -413,7 +435,7 @@ async function jumpHash(){
     const [lat,lon,z]=parts.map(Number);
     const [u,v]=project((lon-88.38)*102840,(22.56-lat)*110740);
     view={u,v,z};
-    target=featured.get(parts[3])||null;
+    target=parts[3]==='flights'?null:featured.get(parts[3])||null;
     $('#illustrations').setAttribute('aria-pressed',String(!parts.includes('plain')));
     $('#labels').setAttribute('aria-pressed',String(!parts.includes('hidden')));
     if(parts.includes('bn')!==bengali)$('#language').click();
@@ -429,7 +451,7 @@ async function jumpHash(){
     }
     target=places.find(p=>p.id===parts[3])||byId.get(parts[3])||target;
     $('#metro').setAttribute('aria-pressed',String(parts.includes('metro')));
-    flights(!on('#metro')&&(parts.includes('flights')||(target===airport&&!parts.includes('no-flights'))));
+    flights(!on('#metro')&&(parts.includes('flights')||(target===airport&&!parts.includes('no-flights'))),parts.includes('sim'));
     if(on('#metro')){
       metroData=await networkReady||await loadNetwork();
       target=metroData.stops[parts[3]]||target;
@@ -444,7 +466,7 @@ async function jumpHash(){
   return go(featured.get(text)||places[0],false);
 }
 
-let wheelFrame=0,spring;
+let wheelFrame=0,spring,wheelX,wheelY;
 function cancelZoom(){
   if(wheelFrame)cancelAnimationFrame(wheelFrame);
   wheelFrame=0;spring=null;
@@ -461,20 +483,25 @@ canvas.onwheel=e=>{
   const factor=Math.exp(-clamp(d,-240,240)*.0028);
   if(reduced.matches)return zoom(factor,e.clientX,e.clientY);
   const goal=clamp((spring?.target.value||view.z)*factor,fitZoom(),12);
-  cancelZoom();
-  spring=zoomSpring(view.z);
+  // Trackpad bursts update a single spring. Cancelling a pending frame for
+  // every wheel event can prevent any camera movement until input stops.
+  spring??=zoomSpring(view.z);
   spring.springTo(goal);
-  const [x,y]=[e.clientX,e.clientY];
-  function step(){
-    spring.update();
-    const z=spring.current.value;
-    adjust(view,viewport(),0,0,z,x,y);
-    changed(55);
-    if(Math.abs(goal-z)>1e-7)wheelFrame=requestAnimationFrame(step);
-    else cancelZoom();
-  }
-  wheelFrame=requestAnimationFrame(step);
+  wheelX=e.clientX;wheelY=e.clientY;
+  if(!wheelFrame)wheelFrame=requestAnimationFrame(wheelStep);
 };
+function wheelStep(){
+  spring.update();
+  const z=spring.current.value;
+  adjust(view,viewport(),0,0,z,wheelX,wheelY);
+  changed();
+  if(Math.abs(spring.target.value-z)>1e-7){
+    paint();
+    wheelFrame=requestAnimationFrame(wheelStep);
+  }else{
+    cancelZoom();settle();
+  }
+}
 function gesture(){
   const [a,b]=pointers.values();
   if(!b)return {...a,d:0};
@@ -514,7 +541,7 @@ canvas.onpointerup=e=>{
 };
 canvas.onlostpointercapture=e=>{
   pointers.delete(e.pointerId);
-  if(!pointers.size)canvas.classList.remove('dragging');
+  if(!pointers.size){canvas.classList.remove('dragging');settle()}
 };
 canvas.ondblclick=e=>zoom(2,e.clientX,e.clientY);
 $('#brand').onclick=()=>go(places[0]);
@@ -633,7 +660,7 @@ $('#compass').onclick=()=>go(null);
 $('#language').onclick=()=>{
   bengali=!bengali;document.documentElement.lang=bengali?'bn':'en';
   $('#flights span').textContent=bengali?'উড়ান':'Flights';
-  $('#flightMode span').textContent=bengali?'CCU · কাল্পনিক':'CCU · Simulated';
+  flightLanguage(bengali);
   $('#airTerminal').textContent=bengali?'টার্মিনাল':'Terminal';
   $('#airField').textContent=bengali?'বিমানক্ষেত্র':'Airfield';
   $('#layers span').textContent=bengali?'স্তর':'Layers';

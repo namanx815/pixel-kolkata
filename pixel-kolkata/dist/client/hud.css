@@ -142,7 +142,7 @@ body:has(#pick:not([hidden])) #placeInfo,body:has(#finder.expanded) #placeInfo{d
   #pick{bottom:40%}
 }
 
-#map[aria-busy=pan]~#motion,#map[aria-busy=pan]~#sky{visibility:hidden}
+#map[aria-busy=pan]~#motion{visibility:hidden}
 #mapControls #compass svg{transform:rotate(-63.435deg)}
 #modelLight[aria-pressed=true]{color:var(--yellow)}
 @media(max-width:370px){#tools #language span{font-size:.64rem}}

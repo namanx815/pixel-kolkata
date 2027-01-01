@@ -1,7 +1,18 @@
+import {airportPreview} from './venues.js';
 import {renderCity} from './city.js';
 let places;
 self.onmessage=async({data:task})=>{
   if(task.places){places=task.places;return}
+  if(task.airport){
+    try{
+      const preview=airportPreview(task.art);
+      self.postMessage({airport:true,preview},[preview.field.image,preview.roofs.image]);
+    }catch{
+      // Keep direct vector drawing available on devices with small canvases.
+      self.postMessage({airport:true,failed:true});
+    }
+    return;
+  }
   const {key,i,j,z,art,size,margin,q=1}=task;
   try{
     const u=(i+.5)*size/z,v=(j+.5)*size/z;

@@ -1,4 +1,5 @@
-// All paths and stand coordinates are in metres. Animated flights are fictional.
+// Simulation follows mapped paths in metres. Observations use their actual ground position.
+import {feed} from './flight-feed.js';
 import {air,roofLights} from './venues.js';
 import {iso} from './grounds.js';
 import {oval,poly,bar,line} from './street-sculpture.js';
@@ -48,7 +49,24 @@ const parked=air.stands.map(({at:[x,y],facing:[u,v],ref},j)=>{
   return [x,y,(u-x)/len,(v-y)/len,ref,j];
 });
 const lamps=new Map();
-let runwayGlow;
+let runwayGlow,fieldLights;
+// At airfield scale the entire lighting grid fits in one small world-aligned
+// texture. Pan and zoom that texture instead of repainting every individual lamp.
+function fieldTexture(){
+  if(fieldLights)return fieldLights;
+  const scale=.3;
+  let l=Infinity,r=-Infinity,top=Infinity,b=-Infinity;
+  for(const [x,y] of strings){l=Math.min(l,x);r=Math.max(r,x);top=Math.min(top,y);b=Math.max(b,y)}
+  l-=80;top-=80;r+=80;b+=80;
+  const buf=document.createElement('canvas');
+  buf.width=Math.ceil((r-l)*scale);buf.height=Math.ceil((b-top)*scale);
+  const g=buf.getContext('2d');
+  for(const [x,y,col,r] of strings)glow(g,(x-l)*scale,(y-top)*scale,col,r*3.4);
+  for(const [a,b] of parked){
+    const [x,y]=iso([a,b]);glow(g,(x-l)*scale,(y-top)*scale,'#ffdb9d',30*scale);
+  }
+  return fieldLights={buf,l,top,scale};
+}
 function glow(c,x,y,tone,size){
   if(!lamps.has(tone)){
     const buf=document.createElement('canvas');buf.width=buf.height=32;
@@ -81,8 +99,25 @@ function jet(c,x,y,dx,dy,z,color,t,night,alt){
   const tailX=x-14*ax*unit,tailY=y-14*ay*.58*unit;
   poly(c,[tailX-3*ax*unit,tailY,tailX-5*ax*unit,tailY-6*unit,tailX-2*ax*unit,tailY-6*unit,tailX+3*ax*unit,tailY],color,'#19304a',.6);
 }
-export function drawAir(c,t,z,cx,cy,factor,night,flights,labels){
-  if(z<.06)return;
+// A stand has one permanent heading. Reuse a small sprite at normal zoom,
+// preserving beacon phase. Draw full vector outlines for tight close-ups.
+const standSprites=new Map();
+function parkedJet(c,x,y,dx,dy,z,color,t,night,index){
+  const blink=night&&t%1.5<.2;
+  const key=index*3+(night?blink?2:1:0);
+  let sprite=standSprites.get(key);
+  if(!sprite){
+    const buf=new OffscreenCanvas(144,144);
+    jet(buf.getContext('2d',{willReadFrequently:true}),72,72,dx,dy,3,color,blink?0:1,night,0);
+    sprite=buf.transferToImageBitmap();
+    standSprites.set(key,sprite);
+  }
+  const r=Math.max(.52,z)*24;
+  c.drawImage(sprite,x-r,y-r,2*r,2*r);
+}
+export function drawAir(c,t,z,cx,cy,factor,night,flights,labels,moving=false){
+  const observed=flights&&!feed.simulated;
+  if(z<.06&&!observed)return;
   const visible=(x,y,m)=>x>-m&&x<innerWidth+m&&y>-m&&y<innerHeight+m;
   c.save();c.setTransform(1/factor,0,0,1/factor,0,0);
   if(night&&z>.35){
@@ -92,52 +127,94 @@ export function drawAir(c,t,z,cx,cy,factor,night,flights,labels){
     }
   }
   const [u,v]=iso([6650,-10440]);
-  if(!visible(cx+z*u,cy+z*v,3400*z)){c.restore();return}
-  if(night){
-    const key=[z,cx,cy,c.canvas.width,c.canvas.height].join('/');
-    if(runwayGlow?.key!==key){
-      const buf=document.createElement('canvas');buf.width=c.canvas.width;buf.height=c.canvas.height;
-      const g=buf.getContext('2d');g.scale(1/factor,1/factor);
+  const airfield=z>=.06&&visible(cx+z*u,cy+z*v,3400*z);
+  if(!airfield&&!observed){c.restore();return}
+  if(airfield&&night&&(z<=.48||moving&&z<=.66)){
+    const {buf,l,top,scale}=fieldTexture();
+    c.drawImage(buf,cx+l*z,cy+top*z,buf.width*z/scale,buf.height*z/scale);
+  }else if(airfield&&night){
+    const key=[z,cx,cy,factor,c.canvas.width,c.canvas.height].join('/');
+    const ratio=runwayGlow?z/runwayGlow.z:0;
+    const left=runwayGlow?cx-runwayGlow.cx*ratio:0,top=runwayGlow?cy-runwayGlow.cy*ratio:0;
+    const reuse=runwayGlow?.factor===factor&&(moving||Math.abs(ratio-1)<.0001)&&ratio>.76&&ratio<1.32&&left<=0&&top<=0&&
+      left+runwayGlow.buf.width*factor*ratio>=innerWidth&&top+runwayGlow.buf.height*factor*ratio>=innerHeight;
+    if(!reuse&&runwayGlow?.key!==key){
+      const buf=runwayGlow?.buf||document.createElement('canvas');
+      const margin=96;
+      if(buf.width!==c.canvas.width+2*margin||buf.height!==c.canvas.height+2*margin){
+        buf.width=c.canvas.width+2*margin;buf.height=c.canvas.height+2*margin;
+      }
+      const g=buf.getContext('2d');
+      g.resetTransform();g.clearRect(0,0,buf.width,buf.height);
+      g.setTransform(1/factor,0,0,1/factor,margin,margin);
       for(const [u,v,col,r] of strings){
         const x=cx+z*u,y=cy+z*v;
-        if(visible(x,y,16))glow(g,x,y,col,Math.min(11,r*(2.4+z*1.9),r*z*19));
+        if(visible(x,y,margin*factor+16))glow(g,x,y,col,Math.min(11,r*(2.4+z*1.9),r*z*19));
       }
       for(const [a,b] of parked){
         const [i,j]=iso([a,b]);const x=cx+z*i,y=cy+z*j;
-        if(visible(x,y,130))glow(g,x,y,'#ffdb9d',Math.min(124,30*z));
+        if(visible(x,y,margin*factor+130))glow(g,x,y,'#ffdb9d',Math.min(124,30*z));
       }
-      runwayGlow={key,buf};
+      // The world origin is inside the padded buffer. Project it back to
+      // screen space once, including when a reused texture changes scale.
+      runwayGlow={key,buf,z,factor,cx:cx+margin*factor,cy:cy+margin*factor};
     }
-    c.drawImage(runwayGlow.buf,0,0,c.canvas.width*factor,c.canvas.height*factor);
+    const scale=z/runwayGlow.z;
+    c.drawImage(runwayGlow.buf,cx-runwayGlow.cx*scale,cy-runwayGlow.cy*scale,
+      runwayGlow.buf.width*factor*scale,runwayGlow.buf.height*factor*scale);
   }
   if(flights){
-    const boxes=[];
-    const airportTag=document.querySelector('#label-w219243641');
-    const reserved=airportTag?.getBoundingClientRect();
-    const plane=(a,b,dx,dy,name,k,alt=0)=>{
+    const positions=[];
+    const plane=(a,b,dx,dy,name,k,alt=0,stand=false)=>{
       const [i,j]=iso([a,b]),x=cx+z*i,y=cy+z*j-alt*z;
       if(!visible(x,y,170))return;
       const color=colors[k%colors.length];
-      jet(c,x,y,dx,dy,z,color,t+k*.13,night,alt*z);
-      if(!labels||z<.14)return;
-      const top=y-Math.max(22,Math.min(170,14*z+13));
-      if(reserved&&x+35>reserved.left&&x-35<reserved.right&&top+12>reserved.top&&top-12<reserved.bottom)return;
-      if(x<39||x>innerWidth-39||top<84||top>innerHeight-72||boxes.some(([a,b])=>Math.abs(x-a)<76&&Math.abs(top-b)<Math.min(48,23+z*9)))return;
-      boxes.push([x,top]);
-      c.fillStyle='#12252de8';c.beginPath();c.roundRect(x-33,top-10,66,19,9);c.fill();
-      oval(c,x-23,top-.5,4,4,'#fff9de');oval(c,x-23,top-.5,3,3,color);
-      c.font='700 11px system-ui';c.textAlign='center';c.fillStyle='#fff8dc';c.fillText(name,x+4,top+3.5);
+      if(dx===null||z<.06){
+        oval(c,x,y,4.5,4.5,'#fff5cd');oval(c,x,y,3,3,color);
+      }else if(stand&&z<=2.5){
+        parkedJet(c,x,y,dx,dy,z,color,t+k*.13,night,k);
+      }else jet(c,x,y,dx,dy,z,color,t+k*.13,night,alt*z);
+      if(labels&&z>=.14)positions.push({x,y,color,name});
     };
-    const roll=(t+24)%87;
-    if(roll<71){
-      const d=roll*roll*.77;
-      plane(...runway.sample(d),'PK 102',1,Math.max(0,d-2120)*.12);
+    if(observed){
+      const now=Date.now();
+      for(const a of feed.mapped){
+        if(now-a.observed>90000)continue;
+        const angle=a.track*Math.PI/180;
+        plane(a.x,a.y,a.track==null?null:Math.sin(angle),-Math.cos(angle),a.callsign,a.ground?2:0);
+      }
+    }else{
+      const roll=(t+24)%87;
+      if(roll<71){
+        const d=roll*roll*.77;
+        plane(...runway.sample(d),'PK 102',1,Math.max(0,d-2120)*.12);
+      }
+      const n=(t+10)%(taxi.distance/10+8);
+      if(n*10<taxi.distance)plane(...taxi.sample(n*10),'PK 205',2);
+      for(const [x,y,dx,dy,ref,k] of parked){
+        if(z<.34&&k%2||z<.16&&k%4)continue;
+        plane(x,y,dx,dy,'PK '+(310+Number.parseInt(ref)),k,0,true);
+      }
     }
-    const n=(t+10)%(taxi.distance/10+8);
-    if(n*10<taxi.distance)plane(...taxi.sample(n*10),'PK 205',2);
-    for(const [x,y,dx,dy,ref,k] of parked){
-      if(z<.34&&k%2||z<.16&&k%4)continue;
-      plane(x,y,dx,dy,'PK '+(310+Number.parseInt(ref)),k);
+    if(positions.length){
+      // Resolve callouts after all jets have been projected so nearby wings
+      // never cover text. Moving aircraft have priority over parked aircraft.
+      const limit=innerWidth<=680?3:9;
+      const boxes=[],unit=Math.min(10,Math.max(.52,z));
+      const reserved=document.getElementById('label-w219243641')?.getBoundingClientRect();
+      c.font='700 11px system-ui';c.textAlign='center';
+      for(const p of positions){
+        if(boxes.length>=limit)break;
+        const {x,y,name,color}=p,top=y-Math.max(22,14*unit+13);
+        if(!name||x<39||x>innerWidth-39||top<(innerWidth<=680?268:84)||top>innerHeight-72)continue;
+        if(reserved&&x+35>reserved.left&&x-35<reserved.right&&top+12>reserved.top&&top-12<reserved.bottom)continue;
+        if(boxes.some(([a,b])=>Math.abs(x-a)<76&&Math.abs(top-b)<Math.min(48,23+z*9)))continue;
+        if(positions.some(q=>q!==p&&Math.abs(x-q.x)<33+16*unit&&Math.abs(top-q.y)<10+10*unit))continue;
+        boxes.push([x,top]);
+        c.fillStyle='#12252de8';c.beginPath();c.roundRect(x-33,top-10,66,19,9);c.fill();
+        oval(c,x-23,top-.5,4,4,'#fff9de');oval(c,x-23,top-.5,3,3,color);
+        c.fillStyle='#fff8dc';c.fillText(name,x+4,top+3.5,49);
+      }
     }
   }
   c.restore();

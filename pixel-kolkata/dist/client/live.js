@@ -162,13 +162,16 @@ function streetGlow(c,z,cx,cy,factor){
   if(z>=.31)return;
   if(!paths){
     loadingPaths??=fetch('data/arteries.json').then(r=>r.json()).then(data=>{
-      paths=new Path2D();
-      for(const points of Object.values(data)){
-        const [a,...tail]=points;
-        paths.moveTo(...project(...a));
-        for(const p of tail)paths.lineTo(...project(...p));
-      }
-    }).catch(()=>{paths=new Path2D()});
+      paths=Object.values(data).map(points=>{
+        const path=new Path2D();
+        let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+        for(const p of points){
+          const [x,y]=project(...p);
+          path.lineTo(x,y);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+        }
+        return {path,l,r,t,b};
+      });
+    }).catch(()=>{paths=[]});
     return;
   }
   const cacheKey=[z,cx,cy,c.canvas.width,c.canvas.height].join('/');
@@ -179,8 +182,13 @@ function streetGlow(c,z,cx,cy,factor){
     g.beginPath();
     for(const p of [[-12000,-12000],[12000,-12000],[12000,12000],[-12000,12000]])g.lineTo(...project(...p));
     g.closePath();g.clip();
-    g.strokeStyle='#ffb13b36';g.lineWidth=Math.min(25,2.4/z);g.stroke(paths);
-    g.strokeStyle='#ffda81ac';g.lineWidth=Math.min(12,.88/z);g.stroke(paths);
+    const visible=new Path2D();
+    for(const {path,l,r,t,b} of paths){
+      if(r*z+cx<-10||l*z+cx>innerWidth+10||b*z+cy<-10||t*z+cy>innerHeight+10)continue;
+      visible.addPath(path);
+    }
+    g.strokeStyle='#ffb13b36';g.lineWidth=Math.min(25,2.4/z);g.stroke(visible);
+    g.strokeStyle='#ffda81ac';g.lineWidth=Math.min(12,.88/z);g.stroke(visible);
     cityGlow={key:cacheKey,canvas};
   }
   c.drawImage(cityGlow.canvas,0,0);
@@ -189,6 +197,9 @@ function animate(map,state){
   const sky=$('#sky').getContext('2d');
   const vehicles=$('#motion').getContext('2d');
   let last=0;
+  function airportFrame(t,z,cx,cy,factor,moving){
+    drawAir(sky,t,z,cx,cy,factor,state.dark,$('#flights').getAttribute('aria-pressed')==='true',$('#labels').getAttribute('aria-pressed')==='true',moving);
+  }
   function tick(ms){
     requestAnimationFrame(tick);
     if(document.hidden||$('#viewer').open||$('#map').getAttribute('aria-busy')!=='false'||ms-last<15)return;
@@ -287,7 +298,7 @@ function animate(map,state){
         clockDial(sky,state.dark,(Math.floor(Date.now()/60000)+330)%720);sky.restore();
       }
     }
-    drawAir(sky,t,z,cx,cy,factor,state.dark,$('#flights').getAttribute('aria-pressed')==='true',$('#labels').getAttribute('aria-pressed')==='true');
+    airportFrame(t,z,cx,cy,factor,false);
     if(state.rain){
       sky.strokeStyle='#daeeff99';
       sky.lineWidth=1/factor;
@@ -301,6 +312,18 @@ function animate(map,state){
     }
   }
   requestAnimationFrame(tick);
+  // Keep map-space airfield detail in sync even without a current road mask.
+  // The camera paint drives this work, so it never runs twice per frame.
+  return function duringMove(){
+    if($('#map').getAttribute('aria-busy')==='false'||!map.view())return;
+    const factor=Math.max(1,innerWidth/1440,innerHeight/1080);
+    const width=Math.ceil(innerWidth/factor),height=Math.ceil(innerHeight/factor);
+    if(sky.canvas.width!==width||sky.canvas.height!==height){
+      sky.canvas.width=width;sky.canvas.height=height;
+    }
+    sky.resetTransform();sky.clearRect(0,0,width,height);
+    airportFrame(motion.matches?0:performance.now()/1000,map.view().z,...map.screen(0,0),factor,true);
+  };
 }
 
 function setupModels(map){
@@ -355,10 +378,11 @@ export function installLive(map){
   const pins=$('#pins'), composer=$('#composer'), posts=$('#posts'), feed=$('#feed');
   let entries=[],loading=false,draft=null,picking=false,trafficPoint='';
   countVisitors();
-  animate(map,weather());
+  const duringMove=animate(map,weather());
   setupModels(map);
 
   function paint(){
+    duringMove();
     for(const pin of document.querySelectorAll('#pins button,#roadPins button')){
       const [x,y]=map.screen(...project(+pin.dataset.x,+pin.dataset.y));
       pin.style.left=x+'px';pin.style.top=y+'px';
